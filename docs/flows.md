@@ -18,7 +18,7 @@ A working implementation of all five flows is the SEQTRAK driver in
 | Parameter change | `F0 43 1n 7F 1C 0C ah am al dd.. F7` | `protocol.json` messages |
 | Dump request | `F0 43 2n 7F 1C 0C ah am al F7` | |
 | Bulk dump | `F0 43 0n 7F 1C bh bl 0C ah am al dd.. cc F7` | |
-| Identity request | `F0 7E 7F 06 01 F7` | `protocol.json` identity |
+| Identity request | `F0 7E 0n 06 01 F7` | `protocol.json` identity |
 
 - **Byte count** `(bh << 7) | bl` = block size + 4. Header and footer have size 0, so their count is 4.
 - **Checksum** `cc = (0 - (sum of the bytes from bh up to the last data byte)) & 7F`. Whether the sum includes the
