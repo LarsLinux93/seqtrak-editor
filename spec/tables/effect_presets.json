@@ -1,0 +1,1737 @@
+{
+ "source": "Data List pp.104-107",
+ "single": [
+  {
+   "category": "FILTER",
+   "no": 1,
+   "name": "LPF - NO RESONANCE",
+   "effect_type": "CONTROL FILTER",
+   "slider_params": [
+    "Cutoff",
+    "Resonance",
+    "Output Level"
+   ],
+   "page": 104
+  },
+  {
+   "category": "FILTER",
+   "no": 2,
+   "name": "LPF - LOW RESONANCE",
+   "effect_type": "CONTROL FILTER",
+   "slider_params": [
+    "Cutoff",
+    "Resonance",
+    "Output Level"
+   ],
+   "page": 104
+  },
+  {
+   "category": "FILTER",
+   "no": 3,
+   "name": "LPF - MID RESONANCE",
+   "effect_type": "CONTROL FILTER",
+   "slider_params": [
+    "Cutoff",
+    "Resonance",
+    "Output Level"
+   ],
+   "page": 104
+  },
+  {
+   "category": "FILTER",
+   "no": 4,
+   "name": "LPF - HIGH RESONANCE",
+   "effect_type": "CONTROL FILTER",
+   "slider_params": [
+    "Cutoff",
+    "Resonance",
+    "Output Level"
+   ],
+   "page": 104
+  },
+  {
+   "category": "FILTER",
+   "no": 5,
+   "name": "HPF - NO RESONANCE",
+   "effect_type": "CONTROL FILTER",
+   "slider_params": [
+    "Cutoff",
+    "Resonance",
+    "Output Level"
+   ],
+   "page": 104
+  },
+  {
+   "category": "FILTER",
+   "no": 6,
+   "name": "HPF - LOW RESONANCE",
+   "effect_type": "CONTROL FILTER",
+   "slider_params": [
+    "Cutoff",
+    "Resonance",
+    "Output Level"
+   ],
+   "page": 104
+  },
+  {
+   "category": "FILTER",
+   "no": 7,
+   "name": "HPF - MID RESONANCE",
+   "effect_type": "CONTROL FILTER",
+   "slider_params": [
+    "Cutoff",
+    "Resonance",
+    "Output Level"
+   ],
+   "page": 104
+  },
+  {
+   "category": "FILTER",
+   "no": 8,
+   "name": "HPF - HIGH RESONANCE",
+   "effect_type": "CONTROL FILTER",
+   "slider_params": [
+    "Cutoff",
+    "Resonance",
+    "Output Level"
+   ],
+   "page": 104
+  },
+  {
+   "category": "REVERB",
+   "no": 1,
+   "name": "SMALL ROOM 1",
+   "effect_type": "SPX ROOM",
+   "slider_params": [
+    "Dry/Wet",
+    "Reverb Time",
+    "LPF Cutoff Frequency"
+   ],
+   "page": 104
+  },
+  {
+   "category": "REVERB",
+   "no": 2,
+   "name": "SMALL ROOM 2",
+   "effect_type": "SPX ROOM",
+   "slider_params": [
+    "Dry/Wet",
+    "Reverb Time",
+    "LPF Cutoff Frequency"
+   ],
+   "page": 104
+  },
+  {
+   "category": "REVERB",
+   "no": 3,
+   "name": "MID ROOM",
+   "effect_type": "SPX ROOM",
+   "slider_params": [
+    "Dry/Wet",
+    "Reverb Time",
+    "LPF Cutoff Frequency"
+   ],
+   "page": 104
+  },
+  {
+   "category": "REVERB",
+   "no": 4,
+   "name": "SMALL HALL",
+   "effect_type": "SPX HALL",
+   "slider_params": [
+    "Dry/Wet",
+    "Reverb Time",
+    "LPF Cutoff Frequency"
+   ],
+   "page": 104
+  },
+  {
+   "category": "REVERB",
+   "no": 5,
+   "name": "MID HALL",
+   "effect_type": "SPX HALL",
+   "slider_params": [
+    "Dry/Wet",
+    "Reverb Time",
+    "LPF Cutoff Frequency"
+   ],
+   "page": 104
+  },
+  {
+   "category": "REVERB",
+   "no": 6,
+   "name": "STAGE",
+   "effect_type": "SPX STAGE",
+   "slider_params": [
+    "Dry/Wet",
+    "Reverb Time",
+    "LPF Cutoff Frequency"
+   ],
+   "page": 104
+  },
+  {
+   "category": "REVERB",
+   "no": 7,
+   "name": "GATED REVERB",
+   "effect_type": "GATED REVERB",
+   "slider_params": [
+    "Dry/Wet",
+    "Room Size",
+    "LPF Cutoff Frequency"
+   ],
+   "page": 104
+  },
+  {
+   "category": "REVERB",
+   "no": 8,
+   "name": "REVERSE REVERB",
+   "effect_type": "REVERSE REVERB",
+   "slider_params": [
+    "Dry/Wet",
+    "Room Size",
+    "LPF Cutoff Frequency"
+   ],
+   "page": 104
+  },
+  {
+   "category": "DELAY",
+   "no": 1,
+   "name": "TEMPO DELAY 4th",
+   "effect_type": "TEMPO DELAY STEREO",
+   "slider_params": [
+    "Dry/Wet",
+    "Delay Time",
+    "Feedback"
+   ],
+   "page": 104
+  },
+  {
+   "category": "DELAY",
+   "no": 2,
+   "name": "PING PONG DELAY 4th",
+   "effect_type": "TEMPO CROSS DELAY",
+   "slider_params": [
+    "Dry/Wet",
+    "Delay Time L>R & Delay Time R>L",
+    "Feedback"
+   ],
+   "page": 104
+  },
+  {
+   "category": "DELAY",
+   "no": 3,
+   "name": "TEMPO DELAY 8th DOT",
+   "effect_type": "TEMPO DELAY STEREO",
+   "slider_params": [
+    "Dry/Wet",
+    "Delay Time",
+    "Feedback"
+   ],
+   "page": 104
+  },
+  {
+   "category": "DELAY",
+   "no": 4,
+   "name": "TEMPO DELAY 8th",
+   "effect_type": "TEMPO DELAY STEREO",
+   "slider_params": [
+    "Dry/Wet",
+    "Delay Time",
+    "Feedback"
+   ],
+   "page": 104
+  },
+  {
+   "category": "DELAY",
+   "no": 5,
+   "name": "PING PONG DELAY 8th",
+   "effect_type": "TEMPO CROSS DELAY",
+   "slider_params": [
+    "Dry/Wet",
+    "Delay Time L>R & Delay Time R>L",
+    "Feedback"
+   ],
+   "page": 104
+  },
+  {
+   "category": "DELAY",
+   "no": 6,
+   "name": "TEMPO DELAY 16th",
+   "effect_type": "TEMPO DELAY STEREO",
+   "slider_params": [
+    "Dry/Wet",
+    "Delay Time",
+    "Feedback"
+   ],
+   "page": 104
+  },
+  {
+   "category": "DELAY",
+   "no": 7,
+   "name": "ANALOG DELAY MODERN",
+   "effect_type": "ANALOG DELAY MODERN",
+   "slider_params": [
+    "Dry/Wet",
+    "Delay Time",
+    "Feedback"
+   ],
+   "page": 104
+  },
+  {
+   "category": "DELAY",
+   "no": 8,
+   "name": "ANALOG DELAY RETRO",
+   "effect_type": "ANALOG DELAY RETRO",
+   "slider_params": [
+    "Dry/Wet",
+    "Delay Time",
+    "Feedback"
+   ],
+   "page": 104
+  },
+  {
+   "category": "COMPRESSOR",
+   "no": 1,
+   "name": "COMP - SETTING 1",
+   "effect_type": "UNI COMP DOWN",
+   "slider_params": [
+    "Ratio",
+    "Threshold",
+    "Make Up Gain"
+   ],
+   "page": 104
+  },
+  {
+   "category": "COMPRESSOR",
+   "no": 2,
+   "name": "COMP - SETTING 2",
+   "effect_type": "UNI COMP DOWN",
+   "slider_params": [
+    "Ratio",
+    "Threshold",
+    "Make Up Gain"
+   ],
+   "page": 104
+  },
+  {
+   "category": "COMPRESSOR",
+   "no": 3,
+   "name": "COMP - SETTING 3",
+   "effect_type": "UNI COMP DOWN",
+   "slider_params": [
+    "Ratio",
+    "Threshold",
+    "Make Up Gain"
+   ],
+   "page": 104
+  },
+  {
+   "category": "COMPRESSOR",
+   "no": 4,
+   "name": "COMP - SETTING 4",
+   "effect_type": "UNI COMP DOWN",
+   "slider_params": [
+    "Ratio",
+    "Threshold",
+    "Make Up Gain"
+   ],
+   "page": 104
+  },
+  {
+   "category": "COMPRESSOR",
+   "no": 5,
+   "name": "COMP - SETTING 5",
+   "effect_type": "UNI COMP DOWN",
+   "slider_params": [
+    "Ratio",
+    "Threshold",
+    "Make Up Gain"
+   ],
+   "page": 104
+  },
+  {
+   "category": "COMPRESSOR",
+   "no": 6,
+   "name": "COMP - SETTING 6",
+   "effect_type": "UNI COMP DOWN",
+   "slider_params": [
+    "Ratio",
+    "Threshold",
+    "Make Up Gain"
+   ],
+   "page": 104
+  },
+  {
+   "category": "COMPRESSOR",
+   "no": 7,
+   "name": "COMP - SETTING 7",
+   "effect_type": "UNI COMP DOWN",
+   "slider_params": [
+    "Ratio",
+    "Threshold",
+    "Make Up Gain"
+   ],
+   "page": 104
+  },
+  {
+   "category": "COMPRESSOR",
+   "no": 8,
+   "name": "COMP - SETTING 8",
+   "effect_type": "UNI COMP DOWN",
+   "slider_params": [
+    "Ratio",
+    "Threshold",
+    "Make Up Gain"
+   ],
+   "page": 104
+  },
+  {
+   "category": "DISTORTION",
+   "no": 1,
+   "name": "WAVE FOLDER – SATURATION",
+   "effect_type": "WAVE FOLDER",
+   "slider_params": [
+    "Dry/Wet",
+    "Fold",
+    "Input Level"
+   ],
+   "page": 104
+  },
+  {
+   "category": "DISTORTION",
+   "no": 2,
+   "name": "AMP SIMULATOR 2 – SETTING 1",
+   "effect_type": "AMP SIMULATOR 2",
+   "slider_params": [
+    "Dry/Wet",
+    "Overdrive",
+    "LPF Cutoff Frequency"
+   ],
+   "page": 104
+  },
+  {
+   "category": "DISTORTION",
+   "no": 3,
+   "name": "AMP SIMULATOR 2 – SETTING 2",
+   "effect_type": "AMP SIMULATOR 2",
+   "slider_params": [
+    "Dry/Wet",
+    "Overdrive",
+    "LPF Cutoff Frequency"
+   ],
+   "page": 104
+  },
+  {
+   "category": "DISTORTION",
+   "no": 4,
+   "name": "JAZZ COMBO",
+   "effect_type": "JAZZ COMBO",
+   "slider_params": [
+    "Distortion",
+    "Depth",
+    "Treble"
+   ],
+   "page": 104
+  },
+  {
+   "category": "DISTORTION",
+   "no": 5,
+   "name": "AMP SIMULATOR 1",
+   "effect_type": "AMP SIMULATOR 1",
+   "slider_params": [
+    "Dry/Wet",
+    "Overdrive",
+    "Presence"
+   ],
+   "page": 104
+  },
+  {
+   "category": "DISTORTION",
+   "no": 6,
+   "name": "SMALL STEREO",
+   "effect_type": "SMALL STEREO",
+   "slider_params": [
+    "Dist Drive",
+    "Dist Tone",
+    "Dist Presence"
+   ],
+   "page": 104
+  },
+  {
+   "category": "DISTORTION",
+   "no": 7,
+   "name": "BIT CRUSHER",
+   "effect_type": "BIT CRUSHER",
+   "slider_params": [
+    "Sample Rate",
+    "Bit",
+    "Dry/Wet"
+   ],
+   "page": 104
+  },
+  {
+   "category": "DISTORTION",
+   "no": 8,
+   "name": "DIGITAL TURNTABLE",
+   "effect_type": "DIGITAL TURNTABLE",
+   "slider_params": [
+    "Noise Level",
+    "Click Level",
+    "Dry Send to Noise"
+   ],
+   "page": 104
+  },
+  {
+   "category": "MODULATION",
+   "no": 1,
+   "name": "SPX CHORUS",
+   "effect_type": "SPX CHORUS",
+   "slider_params": [
+    "Dry/Wet",
+    "LFO Speed",
+    "LFO Depth"
+   ],
+   "page": 104
+  },
+  {
+   "category": "MODULATION",
+   "no": 2,
+   "name": "TEMPO FLANGER",
+   "effect_type": "TEMPO FLANGER",
+   "slider_params": [
+    "Dry/Wet",
+    "LFO Speed",
+    "LFO Depth"
+   ],
+   "page": 104
+  },
+  {
+   "category": "MODULATION",
+   "no": 3,
+   "name": "TEMPO PHASER",
+   "effect_type": "TEMPO PHASER",
+   "slider_params": [
+    "LFO Depth",
+    "LFO Speed",
+    "Feedback Level"
+   ],
+   "page": 104
+  },
+  {
+   "category": "MODULATION",
+   "no": 4,
+   "name": "ENSEMBLE DETUNE",
+   "effect_type": "ENSEMBLE DETUNE",
+   "slider_params": [
+    "Dry/Wet",
+    "Detune",
+    "Spread"
+   ],
+   "page": 104
+  },
+  {
+   "category": "MODULATION",
+   "no": 5,
+   "name": "AUTO PAN",
+   "effect_type": "AUTO PAN",
+   "slider_params": [
+    "L/R Depth",
+    "LFO Speed",
+    "LFO Wave"
+   ],
+   "page": 104
+  },
+  {
+   "category": "MODULATION",
+   "no": 6,
+   "name": "TREMOLO",
+   "effect_type": "TREMOLO",
+   "slider_params": [
+    "AM Depth",
+    "LFO Speed",
+    "PM Depth"
+   ],
+   "page": 104
+  },
+  {
+   "category": "MODULATION",
+   "no": 7,
+   "name": "VCM AUTO WAH",
+   "effect_type": "VCM AUTO WAH",
+   "slider_params": [
+    "Speed",
+    "Resonance Offset",
+    "Output"
+   ],
+   "page": 104
+  },
+  {
+   "category": "MODULATION",
+   "no": 8,
+   "name": "RING MODULATOR",
+   "effect_type": "RING MODULATOR",
+   "slider_params": [
+    "Dry/Wet",
+    "Osc Freq",
+    "LFO Depth"
+   ],
+   "page": 104
+  },
+  {
+   "category": "DUCKER",
+   "no": 1,
+   "name": "DUCKER - SETTING 1",
+   "effect_type": "UNI COMP DOWN",
+   "slider_params": [
+    "Side Chain Level",
+    "Attack",
+    "Release"
+   ],
+   "page": 105
+  },
+  {
+   "category": "DUCKER",
+   "no": 2,
+   "name": "DUCKER - SETTING 2",
+   "effect_type": "UNI COMP DOWN",
+   "slider_params": [
+    "Side Chain Level",
+    "Attack",
+    "Release"
+   ],
+   "page": 105
+  },
+  {
+   "category": "DUCKER",
+   "no": 3,
+   "name": "DUCKER - SETTING 3",
+   "effect_type": "UNI COMP DOWN",
+   "slider_params": [
+    "Side Chain Level",
+    "Attack",
+    "Release"
+   ],
+   "page": 105
+  },
+  {
+   "category": "DUCKER",
+   "no": 4,
+   "name": "DUCKER - SETTING 4",
+   "effect_type": "UNI COMP DOWN",
+   "slider_params": [
+    "Side Chain Level",
+    "Attack",
+    "Release"
+   ],
+   "page": 105
+  },
+  {
+   "category": "DUCKER",
+   "no": 5,
+   "name": "DUCKER - SETTING 5",
+   "effect_type": "UNI COMP DOWN",
+   "slider_params": [
+    "Side Chain Level",
+    "Attack",
+    "Release"
+   ],
+   "page": 105
+  },
+  {
+   "category": "DUCKER",
+   "no": 6,
+   "name": "DUCKER - SETTING 6",
+   "effect_type": "UNI COMP DOWN",
+   "slider_params": [
+    "Side Chain Level",
+    "Attack",
+    "Release"
+   ],
+   "page": 105
+  },
+  {
+   "category": "DUCKER",
+   "no": 7,
+   "name": "DUCKER - SETTING 7",
+   "effect_type": "UNI COMP DOWN",
+   "slider_params": [
+    "Side Chain Level",
+    "Attack",
+    "Release"
+   ],
+   "page": 105
+  },
+  {
+   "category": "DUCKER",
+   "no": 8,
+   "name": "DUCKER - SETTING 8",
+   "effect_type": "UNI COMP DOWN",
+   "slider_params": [
+    "Side Chain Level",
+    "Attack",
+    "Release"
+   ],
+   "page": 105
+  },
+  {
+   "category": "OTHER",
+   "no": 1,
+   "name": "BEAT REPEAT",
+   "effect_type": "BEAT REPEAT",
+   "slider_params": [
+    "Repeat & Length",
+    "Gate Time",
+    "Freeze"
+   ],
+   "page": 105
+  },
+  {
+   "category": "OTHER",
+   "no": 2,
+   "name": "TALKING MODULATOR",
+   "effect_type": "TALKING MODULATOR",
+   "slider_params": [
+    "Vowel",
+    "Move Speed",
+    "Drive"
+   ],
+   "page": 105
+  },
+  {
+   "category": "OTHER",
+   "no": 3,
+   "name": "ROTARY SPEAKER 1 - SLOW",
+   "effect_type": "ROTARY SPEAKER 1",
+   "slider_params": [
+    "Speed Control",
+    "Rotor/Horn Balance",
+    "Mic L-R Angle"
+   ],
+   "page": 105
+  },
+  {
+   "category": "OTHER",
+   "no": 4,
+   "name": "ROTARY SPEAKER 2 - FAST",
+   "effect_type": "ROTARY SPEAKER 2",
+   "slider_params": [
+    "Speed Control",
+    "Rotor/Horn Balance",
+    "Modulation Depth"
+   ],
+   "page": 105
+  },
+  {
+   "category": "OTHER",
+   "no": 5,
+   "name": "HARMONIC ENHANCER",
+   "effect_type": "HARMONIC ENHANCER",
+   "slider_params": [
+    "Mix Level",
+    "Drive",
+    "HPF Cutoff Frequency"
+   ],
+   "page": 105
+  },
+  {
+   "category": "OTHER",
+   "no": 6,
+   "name": "AUTO SYNTH",
+   "effect_type": "AUTO SYNTH",
+   "slider_params": [
+    "Mod Depth",
+    "AM Depth",
+    "Delay Level"
+   ],
+   "page": 105
+  },
+  {
+   "category": "OTHER",
+   "no": 7,
+   "name": "SLICE",
+   "effect_type": "SLICE",
+   "slider_params": [
+    "Dry/Wet",
+    "Gate Time",
+    "Divide Type"
+   ],
+   "page": 105
+  },
+  {
+   "category": "OTHER",
+   "no": 8,
+   "name": "VINYL BREAK",
+   "effect_type": "VINYL BREAK",
+   "slider_params": [
+    "Break",
+    "Speed",
+    "Speed Adjust"
+   ],
+   "page": 105
+  }
+ ],
+ "send": [
+  {
+   "category": "REVERB",
+   "no": 1,
+   "name": "HD ROOM",
+   "effect_type": "HD ROOM",
+   "slider_params": [
+    "Reverb Time",
+    "Room Size",
+    "Hi Damp Freq"
+   ],
+   "page": 105
+  },
+  {
+   "category": "REVERB",
+   "no": 2,
+   "name": "R3 ROOM",
+   "effect_type": "R3 ROOM",
+   "slider_params": [
+    "Reverb Time",
+    "Diffusion",
+    "LPF Cutoff Frequency"
+   ],
+   "page": 105
+  },
+  {
+   "category": "REVERB",
+   "no": 3,
+   "name": "R3 HALL",
+   "effect_type": "R3 HALL",
+   "slider_params": [
+    "Reverb Time",
+    "Diffusion",
+    "LPF Cutoff Frequency"
+   ],
+   "page": 105
+  },
+  {
+   "category": "REVERB",
+   "no": 4,
+   "name": "HD HALL",
+   "effect_type": "HD HALL",
+   "slider_params": [
+    "Reverb Time",
+    "Room Size",
+    "Hi Damp Freq"
+   ],
+   "page": 105
+  },
+  {
+   "category": "REVERB",
+   "no": 5,
+   "name": "R3 PLATE",
+   "effect_type": "R3 PLATE",
+   "slider_params": [
+    "Reverb Time",
+    "Diffusion",
+    "LPF Cutoff Frequency"
+   ],
+   "page": 105
+  },
+  {
+   "category": "REVERB",
+   "no": 6,
+   "name": "HD PLATE",
+   "effect_type": "HD PLATE",
+   "slider_params": [
+    "Reverb Time",
+    "Plate Type",
+    "Hi Damp Freq"
+   ],
+   "page": 105
+  },
+  {
+   "category": "REVERB",
+   "no": 7,
+   "name": "SPX STAGE",
+   "effect_type": "SPX STAGE",
+   "slider_params": [
+    "Reverb Time",
+    "Diffusion",
+    "LPF Cutoff Frequency"
+   ],
+   "page": 105
+  },
+  {
+   "category": "REVERB",
+   "no": 8,
+   "name": "REV-X HALL",
+   "effect_type": "REV-X HALL",
+   "slider_params": [
+    "Reverb Time",
+    "Room Size",
+    "LPF Cutoff Frequency"
+   ],
+   "page": 105
+  },
+  {
+   "category": "DELAY",
+   "no": 1,
+   "name": "TEMPO DELAY 4th",
+   "effect_type": "TEMPO DELAY STEREO",
+   "slider_params": [
+    "Delay Time",
+    "Feedback",
+    "Feedback High Damp"
+   ],
+   "page": 105
+  },
+  {
+   "category": "DELAY",
+   "no": 2,
+   "name": "PING PONG DELAY 4th",
+   "effect_type": "TEMPO CROSS DELAY",
+   "slider_params": [
+    "Delay Time L>R & Delay Time R>L",
+    "Feedback",
+    "Feedback High Damp"
+   ],
+   "page": 105
+  },
+  {
+   "category": "DELAY",
+   "no": 3,
+   "name": "TEMPO DELAY 8th DOT",
+   "effect_type": "TEMPO DELAY STEREO",
+   "slider_params": [
+    "Delay Time",
+    "Feedback",
+    "Feedback High Damp"
+   ],
+   "page": 105
+  },
+  {
+   "category": "DELAY",
+   "no": 4,
+   "name": "TEMPO DELAY 8th",
+   "effect_type": "TEMPO DELAY STEREO",
+   "slider_params": [
+    "Delay Time",
+    "Feedback",
+    "Feedback High Damp"
+   ],
+   "page": 105
+  },
+  {
+   "category": "DELAY",
+   "no": 5,
+   "name": "PING PONG DELAY 8th",
+   "effect_type": "TEMPO CROSS DELAY",
+   "slider_params": [
+    "Delay Time L>R & Delay Time R>L",
+    "Feedback",
+    "Feedback High Damp"
+   ],
+   "page": 105
+  },
+  {
+   "category": "DELAY",
+   "no": 6,
+   "name": "TEMPO DELAY 16th",
+   "effect_type": "TEMPO DELAY STEREO",
+   "slider_params": [
+    "Delay Time",
+    "Feedback",
+    "Feedback High Damp"
+   ],
+   "page": 105
+  },
+  {
+   "category": "DELAY",
+   "no": 7,
+   "name": "ANALOG DELAY MODERN",
+   "effect_type": "ANALOG DELAY MODERN",
+   "slider_params": [
+    "Delay Time",
+    "Feedback",
+    "Delay Input Level"
+   ],
+   "page": 105
+  },
+  {
+   "category": "DELAY",
+   "no": 8,
+   "name": "ANALOG DELAY RETRO",
+   "effect_type": "ANALOG DELAY RETRO",
+   "slider_params": [
+    "Delay Time",
+    "Feedback",
+    "Delay Input Level"
+   ],
+   "page": 105
+  }
+ ],
+ "master": [
+  {
+   "category": "FILTER",
+   "no": 1,
+   "name": "LPF - NO RESONANCE",
+   "effect_type": "CONTROL FILTER",
+   "slider_params": [
+    "Cutoff",
+    "Resonance",
+    "Output Level"
+   ],
+   "page": 106
+  },
+  {
+   "category": "FILTER",
+   "no": 2,
+   "name": "LPF - LOW RESONANCE",
+   "effect_type": "CONTROL FILTER",
+   "slider_params": [
+    "Cutoff",
+    "Resonance",
+    "Output Level"
+   ],
+   "page": 106
+  },
+  {
+   "category": "FILTER",
+   "no": 3,
+   "name": "LPF - MID RESONANCE",
+   "effect_type": "CONTROL FILTER",
+   "slider_params": [
+    "Cutoff",
+    "Resonance",
+    "Output Level"
+   ],
+   "page": 106
+  },
+  {
+   "category": "FILTER",
+   "no": 4,
+   "name": "LPF - HIGH RESONANCE",
+   "effect_type": "CONTROL FILTER",
+   "slider_params": [
+    "Cutoff",
+    "Resonance",
+    "Output Level"
+   ],
+   "page": 106
+  },
+  {
+   "category": "FILTER",
+   "no": 5,
+   "name": "HPF - NO RESONANCE",
+   "effect_type": "CONTROL FILTER",
+   "slider_params": [
+    "Cutoff",
+    "Resonance",
+    "Output Level"
+   ],
+   "page": 106
+  },
+  {
+   "category": "FILTER",
+   "no": 6,
+   "name": "HPF - LOW RESONANCE",
+   "effect_type": "CONTROL FILTER",
+   "slider_params": [
+    "Cutoff",
+    "Resonance",
+    "Output Level"
+   ],
+   "page": 106
+  },
+  {
+   "category": "FILTER",
+   "no": 7,
+   "name": "HPF - MID RESONANCE",
+   "effect_type": "CONTROL FILTER",
+   "slider_params": [
+    "Cutoff",
+    "Resonance",
+    "Output Level"
+   ],
+   "page": 106
+  },
+  {
+   "category": "FILTER",
+   "no": 8,
+   "name": "HPF - HIGH RESONANCE",
+   "effect_type": "CONTROL FILTER",
+   "slider_params": [
+    "Cutoff",
+    "Resonance",
+    "Output Level"
+   ],
+   "page": 106
+  },
+  {
+   "category": "REVERB",
+   "no": 1,
+   "name": "SMALL ROOM 1",
+   "effect_type": "SPX ROOM",
+   "slider_params": [
+    "Dry/Wet",
+    "Reverb Time",
+    "LPF Cutoff Frequency"
+   ],
+   "page": 106
+  },
+  {
+   "category": "REVERB",
+   "no": 2,
+   "name": "SMALL ROOM 2",
+   "effect_type": "SPX ROOM",
+   "slider_params": [
+    "Dry/Wet",
+    "Reverb Time",
+    "LPF Cutoff Frequency"
+   ],
+   "page": 106
+  },
+  {
+   "category": "REVERB",
+   "no": 3,
+   "name": "MID ROOM",
+   "effect_type": "SPX ROOM",
+   "slider_params": [
+    "Dry/Wet",
+    "Reverb Time",
+    "LPF Cutoff Frequency"
+   ],
+   "page": 106
+  },
+  {
+   "category": "REVERB",
+   "no": 4,
+   "name": "SMALL HALL",
+   "effect_type": "SPX HALL",
+   "slider_params": [
+    "Dry/Wet",
+    "Reverb Time",
+    "LPF Cutoff Frequency"
+   ],
+   "page": 106
+  },
+  {
+   "category": "REVERB",
+   "no": 5,
+   "name": "MID HALL",
+   "effect_type": "SPX HALL",
+   "slider_params": [
+    "Dry/Wet",
+    "Reverb Time",
+    "LPF Cutoff Frequency"
+   ],
+   "page": 106
+  },
+  {
+   "category": "REVERB",
+   "no": 6,
+   "name": "STAGE",
+   "effect_type": "SPX STAGE",
+   "slider_params": [
+    "Dry/Wet",
+    "Reverb Time",
+    "LPF Cutoff Frequency"
+   ],
+   "page": 106
+  },
+  {
+   "category": "REVERB",
+   "no": 7,
+   "name": "GATED REVERB",
+   "effect_type": "GATED REVERB",
+   "slider_params": [
+    "Dry/Wet",
+    "Room Size",
+    "LPF Cutoff Frequency"
+   ],
+   "page": 106
+  },
+  {
+   "category": "REVERB",
+   "no": 8,
+   "name": "REVERSE REVERB",
+   "effect_type": "REVERSE REVERB",
+   "slider_params": [
+    "Dry/Wet",
+    "Room Size",
+    "LPF Cutoff Frequency"
+   ],
+   "page": 106
+  },
+  {
+   "category": "DELAY",
+   "no": 1,
+   "name": "TEMPO DELAY 4th",
+   "effect_type": "TEMPO DELAY STEREO",
+   "slider_params": [
+    "Dry/Wet",
+    "Delay Time",
+    "Feedback"
+   ],
+   "page": 106
+  },
+  {
+   "category": "DELAY",
+   "no": 2,
+   "name": "PING PONG DELAY 4th",
+   "effect_type": "TEMPO CROSS DELAY",
+   "slider_params": [
+    "Dry/Wet",
+    "Delay Time L>R & Delay Time R>L",
+    "Feedback"
+   ],
+   "page": 106
+  },
+  {
+   "category": "DELAY",
+   "no": 3,
+   "name": "TEMPO DELAY 8th DOT",
+   "effect_type": "TEMPO DELAY STEREO",
+   "slider_params": [
+    "Dry/Wet",
+    "Delay Time",
+    "Feedback"
+   ],
+   "page": 106
+  },
+  {
+   "category": "DELAY",
+   "no": 4,
+   "name": "TEMPO DELAY 8th",
+   "effect_type": "TEMPO DELAY STEREO",
+   "slider_params": [
+    "Dry/Wet",
+    "Delay Time",
+    "Feedback"
+   ],
+   "page": 106
+  },
+  {
+   "category": "DELAY",
+   "no": 5,
+   "name": "PING PONG DELAY 8th",
+   "effect_type": "TEMPO CROSS DELAY",
+   "slider_params": [
+    "Dry/Wet",
+    "Delay Time L>R & Delay Time R>L",
+    "Feedback"
+   ],
+   "page": 106
+  },
+  {
+   "category": "DELAY",
+   "no": 6,
+   "name": "TEMPO DELAY 16th",
+   "effect_type": "TEMPO DELAY STEREO",
+   "slider_params": [
+    "Dry/Wet",
+    "Delay Time",
+    "Feedback"
+   ],
+   "page": 106
+  },
+  {
+   "category": "DELAY",
+   "no": 7,
+   "name": "ANALOG DELAY MODERN",
+   "effect_type": "ANALOG DELAY MODERN",
+   "slider_params": [
+    "Dry/Wet",
+    "Delay Time",
+    "Feedback"
+   ],
+   "page": 106
+  },
+  {
+   "category": "DELAY",
+   "no": 8,
+   "name": "ANALOG DELAY RETRO",
+   "effect_type": "ANALOG DELAY RETRO",
+   "slider_params": [
+    "Dry/Wet",
+    "Delay Time",
+    "Feedback"
+   ],
+   "page": 106
+  },
+  {
+   "category": "COMPRESSOR",
+   "no": 1,
+   "name": "COMP - SETTING 1",
+   "effect_type": "UNI COMP DOWN",
+   "slider_params": [
+    "Ratio",
+    "Threshold",
+    "Make Up Gain"
+   ],
+   "page": 106
+  },
+  {
+   "category": "COMPRESSOR",
+   "no": 2,
+   "name": "COMP - SETTING 2",
+   "effect_type": "UNI COMP DOWN",
+   "slider_params": [
+    "Ratio",
+    "Threshold",
+    "Make Up Gain"
+   ],
+   "page": 106
+  },
+  {
+   "category": "COMPRESSOR",
+   "no": 3,
+   "name": "COMP - SETTING 3",
+   "effect_type": "UNI COMP DOWN",
+   "slider_params": [
+    "Ratio",
+    "Threshold",
+    "Make Up Gain"
+   ],
+   "page": 106
+  },
+  {
+   "category": "COMPRESSOR",
+   "no": 4,
+   "name": "COMP - SETTING 4",
+   "effect_type": "UNI COMP DOWN",
+   "slider_params": [
+    "Ratio",
+    "Threshold",
+    "Make Up Gain"
+   ],
+   "page": 106
+  },
+  {
+   "category": "COMPRESSOR",
+   "no": 5,
+   "name": "COMP - SETTING 5",
+   "effect_type": "UNI COMP DOWN",
+   "slider_params": [
+    "Ratio",
+    "Threshold",
+    "Make Up Gain"
+   ],
+   "page": 106
+  },
+  {
+   "category": "COMPRESSOR",
+   "no": 6,
+   "name": "COMP - SETTING 6",
+   "effect_type": "UNI COMP DOWN",
+   "slider_params": [
+    "Ratio",
+    "Threshold",
+    "Make Up Gain"
+   ],
+   "page": 106
+  },
+  {
+   "category": "COMPRESSOR",
+   "no": 7,
+   "name": "COMP - SETTING 7",
+   "effect_type": "UNI COMP DOWN",
+   "slider_params": [
+    "Ratio",
+    "Threshold",
+    "Make Up Gain"
+   ],
+   "page": 106
+  },
+  {
+   "category": "COMPRESSOR",
+   "no": 8,
+   "name": "COMP - SETTING 8",
+   "effect_type": "UNI COMP DOWN",
+   "slider_params": [
+    "Ratio",
+    "Threshold",
+    "Make Up Gain"
+   ],
+   "page": 106
+  },
+  {
+   "category": "DISTORTION",
+   "no": 1,
+   "name": "WAVE FOLDER - SATURATION",
+   "effect_type": "WAVE FOLDER",
+   "slider_params": [
+    "Dry/Wet",
+    "Fold",
+    "Input Level"
+   ],
+   "page": 106
+  },
+  {
+   "category": "DISTORTION",
+   "no": 2,
+   "name": "COMP DISTORTION",
+   "effect_type": "COMP DISTORTION",
+   "slider_params": [
+    "Dry/Wet",
+    "Overdrive",
+    "LPF Cutoff Frequency"
+   ],
+   "page": 106
+  },
+  {
+   "category": "DISTORTION",
+   "no": 3,
+   "name": "WAVE FOLDER",
+   "effect_type": "WAVE FOLDER",
+   "slider_params": [
+    "Dry/Wet",
+    "Fold",
+    "Input Level"
+   ],
+   "page": 106
+  },
+  {
+   "category": "DISTORTION",
+   "no": 4,
+   "name": "AMP SIMULATOR 2 - SETTING 1",
+   "effect_type": "AMP SIMULATOR 2",
+   "slider_params": [
+    "Dry/Wet",
+    "Overdrive",
+    "LPF Cutoff Frequency"
+   ],
+   "page": 106
+  },
+  {
+   "category": "DISTORTION",
+   "no": 5,
+   "name": "AMP SIMULATOR 1",
+   "effect_type": "AMP SIMULATOR 1",
+   "slider_params": [
+    "Dry/Wet",
+    "Overdrive",
+    "Presence"
+   ],
+   "page": 106
+  },
+  {
+   "category": "DISTORTION",
+   "no": 6,
+   "name": "AMP SIMULATOR 2 - SETTING 2",
+   "effect_type": "AMP SIMULATOR 2",
+   "slider_params": [
+    "Dry/Wet",
+    "Overdrive",
+    "LPF Cutoff Frequency"
+   ],
+   "page": 106
+  },
+  {
+   "category": "DISTORTION",
+   "no": 7,
+   "name": "BIT CRUSHER",
+   "effect_type": "BIT CRUSHER",
+   "slider_params": [
+    "Sample Rate",
+    "Bit",
+    "Dry/Wet"
+   ],
+   "page": 106
+  },
+  {
+   "category": "DISTORTION",
+   "no": 8,
+   "name": "DIGITAL TURNTABLE",
+   "effect_type": "DIGITAL TURNTABLE",
+   "slider_params": [
+    "Noise Level",
+    "Click Level",
+    "Dry Send to Noise"
+   ],
+   "page": 106
+  },
+  {
+   "category": "MODULATION",
+   "no": 1,
+   "name": "SPX CHORUS",
+   "effect_type": "SPX CHORUS",
+   "slider_params": [
+    "Dry/Wet",
+    "LFO Speed",
+    "LFO Depth"
+   ],
+   "page": 106
+  },
+  {
+   "category": "MODULATION",
+   "no": 2,
+   "name": "TEMPO FLANGER",
+   "effect_type": "TEMPO FLANGER",
+   "slider_params": [
+    "Dry/Wet",
+    "LFO Speed",
+    "LFO Depth"
+   ],
+   "page": 106
+  },
+  {
+   "category": "MODULATION",
+   "no": 3,
+   "name": "TEMPO PHASER",
+   "effect_type": "TEMPO PHASER",
+   "slider_params": [
+    "LFO Depth",
+    "LFO Speed",
+    "Feedback Level"
+   ],
+   "page": 106
+  },
+  {
+   "category": "MODULATION",
+   "no": 4,
+   "name": "ENSEMBLE DETUNE",
+   "effect_type": "ENSEMBLE DETUNE",
+   "slider_params": [
+    "Dry/Wet",
+    "Detune",
+    "Spread"
+   ],
+   "page": 106
+  },
+  {
+   "category": "MODULATION",
+   "no": 5,
+   "name": "AUTO PAN",
+   "effect_type": "AUTO PAN",
+   "slider_params": [
+    "L/R Depth",
+    "LFO Speed",
+    "LFO Wave"
+   ],
+   "page": 106
+  },
+  {
+   "category": "MODULATION",
+   "no": 6,
+   "name": "TREMOLO",
+   "effect_type": "TREMOLO",
+   "slider_params": [
+    "AM Depth",
+    "LFO Speed",
+    "PM Depth"
+   ],
+   "page": 106
+  },
+  {
+   "category": "MODULATION",
+   "no": 7,
+   "name": "VCM AUTO WAH",
+   "effect_type": "VCM AUTO WAH",
+   "slider_params": [
+    "Speed",
+    "Resonance Offset",
+    "Output"
+   ],
+   "page": 106
+  },
+  {
+   "category": "MODULATION",
+   "no": 8,
+   "name": "RING MODULATOR",
+   "effect_type": "RING MODULATOR",
+   "slider_params": [
+    "Dry/Wet",
+    "Osc Freq",
+    "LFO Depth"
+   ],
+   "page": 106
+  },
+  {
+   "category": "DUCKER",
+   "no": 1,
+   "name": "DUCKER - SETTING 1",
+   "effect_type": "UNI COMP DOWN",
+   "slider_params": [
+    "Side Chain Level",
+    "Attack",
+    "Release"
+   ],
+   "page": 107
+  },
+  {
+   "category": "DUCKER",
+   "no": 2,
+   "name": "DUCKER - SETTING 2",
+   "effect_type": "UNI COMP DOWN",
+   "slider_params": [
+    "Side Chain Level",
+    "Attack",
+    "Release"
+   ],
+   "page": 107
+  },
+  {
+   "category": "DUCKER",
+   "no": 3,
+   "name": "DUCKER - SETTING 3",
+   "effect_type": "UNI COMP DOWN",
+   "slider_params": [
+    "Side Chain Level",
+    "Attack",
+    "Release"
+   ],
+   "page": 107
+  },
+  {
+   "category": "DUCKER",
+   "no": 4,
+   "name": "DUCKER - SETTING 4",
+   "effect_type": "UNI COMP DOWN",
+   "slider_params": [
+    "Side Chain Level",
+    "Attack",
+    "Release"
+   ],
+   "page": 107
+  },
+  {
+   "category": "DUCKER",
+   "no": 5,
+   "name": "DUCKER - SETTING 5",
+   "effect_type": "UNI COMP DOWN",
+   "slider_params": [
+    "Side Chain Level",
+    "Attack",
+    "Release"
+   ],
+   "page": 107
+  },
+  {
+   "category": "DUCKER",
+   "no": 6,
+   "name": "DUCKER - SETTING 6",
+   "effect_type": "UNI COMP DOWN",
+   "slider_params": [
+    "Side Chain Level",
+    "Attack",
+    "Release"
+   ],
+   "page": 107
+  },
+  {
+   "category": "DUCKER",
+   "no": 7,
+   "name": "DUCKER - SETTING 7",
+   "effect_type": "UNI COMP DOWN",
+   "slider_params": [
+    "Side Chain Level",
+    "Attack",
+    "Release"
+   ],
+   "page": 107
+  },
+  {
+   "category": "DUCKER",
+   "no": 8,
+   "name": "DUCKER - SETTING 8",
+   "effect_type": "UNI COMP DOWN",
+   "slider_params": [
+    "Side Chain Level",
+    "Attack",
+    "Release"
+   ],
+   "page": 107
+  },
+  {
+   "category": "OTHER",
+   "no": 1,
+   "name": "BEAT REPEAT",
+   "effect_type": "BEAT REPEAT",
+   "slider_params": [
+    "Repeat & Length",
+    "Gate Time",
+    "Play Speed"
+   ],
+   "page": 107
+  },
+  {
+   "category": "OTHER",
+   "no": 2,
+   "name": "TALKING MODULATOR",
+   "effect_type": "TALKING MODULATOR",
+   "slider_params": [
+    "Vowel",
+    "Move Speed",
+    "Drive"
+   ],
+   "page": 107
+  },
+  {
+   "category": "OTHER",
+   "no": 3,
+   "name": "ROTARY SPEAKER 1 - SLOW",
+   "effect_type": "ROTARY SPEAKER 1",
+   "slider_params": [
+    "Speed Control",
+    "Rotor/Horn Balance",
+    "Mic L-R Angle"
+   ],
+   "page": 107
+  },
+  {
+   "category": "OTHER",
+   "no": 4,
+   "name": "ROTARY SPEAKER 2 - FAST",
+   "effect_type": "ROTARY SPEAKER 2",
+   "slider_params": [
+    "Speed Control",
+    "Rotor/Horn Balance",
+    "Modulation Depth"
+   ],
+   "page": 107
+  },
+  {
+   "category": "OTHER",
+   "no": 5,
+   "name": "HARMONIC ENHANCER",
+   "effect_type": "HARMONIC ENHANCER",
+   "slider_params": [
+    "Mix Level",
+    "Drive",
+    "HPF Cutoff Frequency"
+   ],
+   "page": 107
+  },
+  {
+   "category": "OTHER",
+   "no": 6,
+   "name": "AUTO SYNTH",
+   "effect_type": "AUTO SYNTH",
+   "slider_params": [
+    "Mod Depth",
+    "AM Depth",
+    "Delay Level"
+   ],
+   "page": 107
+  },
+  {
+   "category": "OTHER",
+   "no": 7,
+   "name": "SLICE",
+   "effect_type": "SLICE",
+   "slider_params": [
+    "Dry/Wet",
+    "Gate Time",
+    "Divide Type"
+   ],
+   "page": 107
+  },
+  {
+   "category": "OTHER",
+   "no": 8,
+   "name": "VINYL BREAK",
+   "effect_type": "VINYL BREAK",
+   "slider_params": [
+    "Break",
+    "Speed",
+    "Speed Adjust"
+   ],
+   "page": 107
+  }
+ ]
+}

@@ -1,0 +1,1620 @@
+{
+ "source": "Data List pp.61-63",
+ "types": [
+  {
+   "category": "--",
+   "name": "No Effect / Thru",
+   "msb": 0,
+   "lsb": 0,
+   "description": "",
+   "side_chain": false,
+   "assignable": {
+    "single": true,
+    "send": true,
+    "master1": false,
+    "master2": false,
+    "master3": false,
+    "master4": false
+   },
+   "page": 61
+  },
+  {
+   "category": "REVERB",
+   "name": "SPX HALL",
+   "msb": 1,
+   "lsb": 2,
+   "description": "Reverb emulating the acoustics of a concert hall derived from the Yamaha SPX1000.",
+   "side_chain": false,
+   "assignable": {
+    "single": true,
+    "send": true,
+    "master1": true,
+    "master2": true,
+    "master3": true,
+    "master4": false
+   },
+   "page": 61
+  },
+  {
+   "category": "REVERB",
+   "name": "SPX ROOM",
+   "msb": 1,
+   "lsb": 18,
+   "description": "Reverb emulating the acoustics of a room derived from the Yamaha SPX1000.",
+   "side_chain": false,
+   "assignable": {
+    "single": true,
+    "send": true,
+    "master1": true,
+    "master2": false,
+    "master3": false,
+    "master4": false
+   },
+   "page": 61
+  },
+  {
+   "category": "REVERB",
+   "name": "SPX STAGE",
+   "msb": 1,
+   "lsb": 48,
+   "description": "Reverb appropriate for a solo instrument derived from the Yamaha SPX1000.",
+   "side_chain": false,
+   "assignable": {
+    "single": true,
+    "send": true,
+    "master1": true,
+    "master2": false,
+    "master3": false,
+    "master4": false
+   },
+   "page": 61
+  },
+  {
+   "category": "REVERB",
+   "name": "EARLY REFLECTION",
+   "msb": 13,
+   "lsb": 80,
+   "description": "This effect isolates only the early reflection components of the Reverb.",
+   "side_chain": false,
+   "assignable": {
+    "single": true,
+    "send": false,
+    "master1": true,
+    "master2": false,
+    "master3": false,
+    "master4": false
+   },
+   "page": 61
+  },
+  {
+   "category": "REVERB",
+   "name": "GATED REVERB",
+   "msb": 1,
+   "lsb": 80,
+   "description": "Simulation of gated reverb.",
+   "side_chain": false,
+   "assignable": {
+    "single": true,
+    "send": false,
+    "master1": true,
+    "master2": false,
+    "master3": false,
+    "master4": false
+   },
+   "page": 61
+  },
+  {
+   "category": "REVERB",
+   "name": "REVERSE REVERB",
+   "msb": 1,
+   "lsb": 88,
+   "description": "Simulation of reverse playback of gated reverb.",
+   "side_chain": false,
+   "assignable": {
+    "single": true,
+    "send": false,
+    "master1": true,
+    "master2": false,
+    "master3": false,
+    "master4": false
+   },
+   "page": 61
+  },
+  {
+   "category": "REVERB",
+   "name": "HD HALL",
+   "msb": 1,
+   "lsb": 3,
+   "description": "Reverb emulating the acoustics of a concert hall.",
+   "side_chain": false,
+   "assignable": {
+    "single": false,
+    "send": true,
+    "master1": false,
+    "master2": false,
+    "master3": false,
+    "master4": false
+   },
+   "page": 61
+  },
+  {
+   "category": "REVERB",
+   "name": "HD ROOM",
+   "msb": 1,
+   "lsb": 19,
+   "description": "Reverb emulating the acoustics of a room.",
+   "side_chain": false,
+   "assignable": {
+    "single": false,
+    "send": true,
+    "master1": false,
+    "master2": false,
+    "master3": false,
+    "master4": false
+   },
+   "page": 61
+  },
+  {
+   "category": "REVERB",
+   "name": "HD PLATE",
+   "msb": 1,
+   "lsb": 33,
+   "description": "Reverb emulating a metal plate",
+   "side_chain": false,
+   "assignable": {
+    "single": false,
+    "send": true,
+    "master1": false,
+    "master2": false,
+    "master3": false,
+    "master4": false
+   },
+   "page": 61
+  },
+  {
+   "category": "REVERB",
+   "name": "REV-X HALL",
+   "msb": 1,
+   "lsb": 0,
+   "description": "Reverb emulating the acoustics of a concert hall using the REV-X technology.",
+   "side_chain": false,
+   "assignable": {
+    "single": false,
+    "send": true,
+    "master1": false,
+    "master2": false,
+    "master3": false,
+    "master4": false
+   },
+   "page": 61
+  },
+  {
+   "category": "REVERB",
+   "name": "REV-X ROOM",
+   "msb": 1,
+   "lsb": 16,
+   "description": "Reverb emulating the acoustics of a room using REV-X technology.",
+   "side_chain": false,
+   "assignable": {
+    "single": false,
+    "send": true,
+    "master1": false,
+    "master2": false,
+    "master3": false,
+    "master4": false
+   },
+   "page": 61
+  },
+  {
+   "category": "REVERB",
+   "name": "R3 HALL",
+   "msb": 1,
+   "lsb": 1,
+   "description": "Reverb emulating the acoustics of a concert hall using the algorithm derived from the Yamaha ProR3.",
+   "side_chain": false,
+   "assignable": {
+    "single": false,
+    "send": true,
+    "master1": false,
+    "master2": false,
+    "master3": false,
+    "master4": false
+   },
+   "page": 61
+  },
+  {
+   "category": "REVERB",
+   "name": "R3 ROOM",
+   "msb": 1,
+   "lsb": 17,
+   "description": "Reverb emulating the acoustics of a room using the algorithm derived from the Yamaha ProR3.",
+   "side_chain": false,
+   "assignable": {
+    "single": false,
+    "send": true,
+    "master1": false,
+    "master2": false,
+    "master3": false,
+    "master4": false
+   },
+   "page": 61
+  },
+  {
+   "category": "REVERB",
+   "name": "R3 PLATE",
+   "msb": 1,
+   "lsb": 32,
+   "description": "Reverb emulating a metal plate using the algorithm derived from the Yamaha ProR3.",
+   "side_chain": false,
+   "assignable": {
+    "single": false,
+    "send": true,
+    "master1": false,
+    "master2": false,
+    "master3": false,
+    "master4": false
+   },
+   "page": 61
+  },
+  {
+   "category": "REVERB",
+   "name": "SPACE SIMULATOR",
+   "msb": 1,
+   "lsb": 64,
+   "description": "Reverb that lets you set the space size by specifying the width, height, and depth.",
+   "side_chain": false,
+   "assignable": {
+    "single": false,
+    "send": true,
+    "master1": false,
+    "master2": false,
+    "master3": false,
+    "master4": false
+   },
+   "page": 61
+  },
+  {
+   "category": "DELAY",
+   "name": "CROSS DELAY",
+   "msb": 2,
+   "lsb": 0,
+   "description": "The feedback of the two delayed sounds is crossed.",
+   "side_chain": false,
+   "assignable": {
+    "single": true,
+    "send": true,
+    "master1": true,
+    "master2": false,
+    "master3": false,
+    "master4": false
+   },
+   "page": 61
+  },
+  {
+   "category": "DELAY",
+   "name": "TEMPO CROSS DELAY",
+   "msb": 2,
+   "lsb": 16,
+   "description": "Tempo-synchronized Cross delay.",
+   "side_chain": false,
+   "assignable": {
+    "single": true,
+    "send": true,
+    "master1": true,
+    "master2": true,
+    "master3": true,
+    "master4": false
+   },
+   "page": 61
+  },
+  {
+   "category": "DELAY",
+   "name": "TEMPO DELAY MONO",
+   "msb": 2,
+   "lsb": 32,
+   "description": "Tempo-synchronized Mono delay.",
+   "side_chain": false,
+   "assignable": {
+    "single": true,
+    "send": true,
+    "master1": true,
+    "master2": false,
+    "master3": false,
+    "master4": false
+   },
+   "page": 61
+  },
+  {
+   "category": "DELAY",
+   "name": "TEMPO DELAY STEREO",
+   "msb": 2,
+   "lsb": 40,
+   "description": "Tempo-synchronized Stereo delay.",
+   "side_chain": false,
+   "assignable": {
+    "single": true,
+    "send": true,
+    "master1": true,
+    "master2": false,
+    "master3": false,
+    "master4": false
+   },
+   "page": 61
+  },
+  {
+   "category": "DELAY",
+   "name": "CONTROL DELAY",
+   "msb": 2,
+   "lsb": 48,
+   "description": "Delay with delay time that is controllable in real time.",
+   "side_chain": false,
+   "assignable": {
+    "single": true,
+    "send": true,
+    "master1": true,
+    "master2": false,
+    "master3": false,
+    "master4": false
+   },
+   "page": 61
+  },
+  {
+   "category": "DELAY",
+   "name": "DELAY LR",
+   "msb": 2,
+   "lsb": 64,
+   "description": "Produces two delayed sounds in stereo: L and R.",
+   "side_chain": false,
+   "assignable": {
+    "single": true,
+    "send": true,
+    "master1": true,
+    "master2": false,
+    "master3": false,
+    "master4": false
+   },
+   "page": 61
+  },
+  {
+   "category": "DELAY",
+   "name": "DELAY LCR",
+   "msb": 2,
+   "lsb": 80,
+   "description": "Produces three delayed sounds: L, R and C (center).",
+   "side_chain": false,
+   "assignable": {
+    "single": true,
+    "send": true,
+    "master1": true,
+    "master2": false,
+    "master3": false,
+    "master4": false
+   },
+   "page": 61
+  },
+  {
+   "category": "DELAY",
+   "name": "ANALOG DELAY RETRO",
+   "msb": 2,
+   "lsb": 96,
+   "description": "Analog delay driven by bucket-brigade device (BBD) chips with short delay setting.",
+   "side_chain": false,
+   "assignable": {
+    "single": true,
+    "send": true,
+    "master1": true,
+    "master2": true,
+    "master3": true,
+    "master4": false
+   },
+   "page": 61
+  },
+  {
+   "category": "DELAY",
+   "name": "ANALOG DELAY MODERN",
+   "msb": 2,
+   "lsb": 104,
+   "description": "Analog delay driven by bucket-brigade device (BBD) chips with long delay setting.",
+   "side_chain": false,
+   "assignable": {
+    "single": true,
+    "send": true,
+    "master1": true,
+    "master2": false,
+    "master3": false,
+    "master4": false
+   },
+   "page": 61
+  },
+  {
+   "category": "FILTER",
+   "name": "CONTROL FILTER",
+   "msb": 12,
+   "lsb": 40,
+   "description": "Manually controlled filter.",
+   "side_chain": false,
+   "assignable": {
+    "single": true,
+    "send": false,
+    "master1": true,
+    "master2": true,
+    "master3": true,
+    "master4": false
+   },
+   "page": 61
+  },
+  {
+   "category": "FILTER",
+   "name": "VCM MINI FILTER",
+   "msb": 13,
+   "lsb": 41,
+   "description": "Makes the sound “fatter” and tighter. This effect emulates the characteristics of analog synthesizers.",
+   "side_chain": false,
+   "assignable": {
+    "single": true,
+    "send": false,
+    "master1": true,
+    "master2": true,
+    "master3": true,
+    "master4": false
+   },
+   "page": 61
+  },
+  {
+   "category": "FILTER",
+   "name": "LP-HP FILTER",
+   "msb": 13,
+   "lsb": 47,
+   "description": "This filter uses one parameter to control both LPF 24dB/oct and HPF 24dB/oct.",
+   "side_chain": false,
+   "assignable": {
+    "single": true,
+    "send": false,
+    "master1": true,
+    "master2": false,
+    "master3": false,
+    "master4": false
+   },
+   "page": 61
+  },
+  {
+   "category": "COMPRESSOR / DUCKER",
+   "name": "VCM COMPRESSOR 376",
+   "msb": 8,
+   "lsb": 0,
+   "description": "This effect emulates the characteristics of analog compressors— commonly used in recording studios. By squashing the dynamics, it thickens the sound, making it easier to boost in the mix, and is useful for drum and bass sounds.",
+   "side_chain": true,
+   "assignable": {
+    "single": true,
+    "send": false,
+    "master1": true,
+    "master2": false,
+    "master3": false,
+    "master4": true
+   },
+   "page": 61
+  },
+  {
+   "category": "COMPRESSOR / DUCKER",
+   "name": "CLASSIC COMPRESSOR",
+   "msb": 8,
+   "lsb": 16,
+   "description": "Conventional compressor.",
+   "side_chain": true,
+   "assignable": {
+    "single": true,
+    "send": false,
+    "master1": true,
+    "master2": false,
+    "master3": false,
+    "master4": true
+   },
+   "page": 61
+  },
+  {
+   "category": "COMPRESSOR / DUCKER",
+   "name": "MULTI BAND COMP",
+   "msb": 8,
+   "lsb": 32,
+   "description": "3-band compressor",
+   "side_chain": true,
+   "assignable": {
+    "single": true,
+    "send": false,
+    "master1": true,
+    "master2": false,
+    "master3": false,
+    "master4": true
+   },
+   "page": 61
+  },
+  {
+   "category": "COMPRESSOR / DUCKER",
+   "name": "UNI COMP DOWN",
+   "msb": 8,
+   "lsb": 48,
+   "description": "Compressor using “downward” algorithm for making loud sounds quieter.",
+   "side_chain": true,
+   "assignable": {
+    "single": true,
+    "send": false,
+    "master1": true,
+    "master2": false,
+    "master3": false,
+    "master4": true
+   },
+   "page": 61
+  },
+  {
+   "category": "COMPRESSOR / DUCKER",
+   "name": "UNI COMP UP",
+   "msb": 8,
+   "lsb": 56,
+   "description": "Compressor using “upward” algorithm for making quiet sounds louder.",
+   "side_chain": true,
+   "assignable": {
+    "single": true,
+    "send": false,
+    "master1": true,
+    "master2": false,
+    "master3": false,
+    "master4": true
+   },
+   "page": 61
+  },
+  {
+   "category": "COMPRESSOR / DUCKER",
+   "name": "PARALLEL COMP",
+   "msb": 8,
+   "lsb": 64,
+   "description": "Compressor applying parallel processing of the compressed sounds and dry sounds.",
+   "side_chain": false,
+   "assignable": {
+    "single": true,
+    "send": false,
+    "master1": true,
+    "master2": false,
+    "master3": false,
+    "master4": true
+   },
+   "page": 61
+  },
+  {
+   "category": "DISTORTION",
+   "name": "AMP SIMULATOR 1",
+   "msb": 7,
+   "lsb": 0,
+   "description": "Simulation of a guitar amplifier.",
+   "side_chain": false,
+   "assignable": {
+    "single": true,
+    "send": false,
+    "master1": true,
+    "master2": false,
+    "master3": false,
+    "master4": false
+   },
+   "page": 62
+  },
+  {
+   "category": "DISTORTION",
+   "name": "AMP SIMULATOR 2",
+   "msb": 7,
+   "lsb": 16,
+   "description": "Simulation of a guitar amplifier.",
+   "side_chain": false,
+   "assignable": {
+    "single": true,
+    "send": false,
+    "master1": true,
+    "master2": false,
+    "master3": false,
+    "master4": false
+   },
+   "page": 62
+  },
+  {
+   "category": "DISTORTION",
+   "name": "COMP DISTORTION",
+   "msb": 7,
+   "lsb": 32,
+   "description": "Since a Compressor is included in the first stage, steady distortion can be produced regardless of changes in input level.",
+   "side_chain": false,
+   "assignable": {
+    "single": true,
+    "send": false,
+    "master1": true,
+    "master2": false,
+    "master3": false,
+    "master4": false
+   },
+   "page": 62
+  },
+  {
+   "category": "DISTORTION",
+   "name": "COMP DISTORTION DELAY",
+   "msb": 7,
+   "lsb": 48,
+   "description": "Compressor, Distortion and Delay are connected in series.",
+   "side_chain": false,
+   "assignable": {
+    "single": true,
+    "send": false,
+    "master1": true,
+    "master2": false,
+    "master3": false,
+    "master4": false
+   },
+   "page": 62
+  },
+  {
+   "category": "DISTORTION",
+   "name": "US COMBO",
+   "msb": 7,
+   "lsb": 64,
+   "description": "American combo amp simulator.",
+   "side_chain": false,
+   "assignable": {
+    "single": true,
+    "send": false,
+    "master1": true,
+    "master2": false,
+    "master3": false,
+    "master4": false
+   },
+   "page": 62
+  },
+  {
+   "category": "DISTORTION",
+   "name": "JAZZ COMBO",
+   "msb": 7,
+   "lsb": 65,
+   "description": "Jazz combo amp simulator.",
+   "side_chain": false,
+   "assignable": {
+    "single": true,
+    "send": false,
+    "master1": true,
+    "master2": false,
+    "master3": false,
+    "master4": false
+   },
+   "page": 62
+  },
+  {
+   "category": "DISTORTION",
+   "name": "US HIGH GAIN",
+   "msb": 7,
+   "lsb": 66,
+   "description": "American high gain amp simulator.",
+   "side_chain": false,
+   "assignable": {
+    "single": true,
+    "send": false,
+    "master1": true,
+    "master2": false,
+    "master3": false,
+    "master4": false
+   },
+   "page": 62
+  },
+  {
+   "category": "DISTORTION",
+   "name": "BRITISH LEAD",
+   "msb": 7,
+   "lsb": 67,
+   "description": "British stack amp simulator.",
+   "side_chain": false,
+   "assignable": {
+    "single": true,
+    "send": false,
+    "master1": true,
+    "master2": false,
+    "master3": false,
+    "master4": false
+   },
+   "page": 62
+  },
+  {
+   "category": "DISTORTION",
+   "name": "MULTI FX",
+   "msb": 7,
+   "lsb": 68,
+   "description": "Multi effector for guitar.",
+   "side_chain": false,
+   "assignable": {
+    "single": true,
+    "send": false,
+    "master1": true,
+    "master2": false,
+    "master3": false,
+    "master4": false
+   },
+   "page": 62
+  },
+  {
+   "category": "DISTORTION",
+   "name": "SMALL STEREO",
+   "msb": 7,
+   "lsb": 69,
+   "description": "Stereo distortion for guitar.",
+   "side_chain": false,
+   "assignable": {
+    "single": true,
+    "send": false,
+    "master1": true,
+    "master2": false,
+    "master3": false,
+    "master4": false
+   },
+   "page": 62
+  },
+  {
+   "category": "DISTORTION",
+   "name": "BRITISH COMBO",
+   "msb": 7,
+   "lsb": 70,
+   "description": "British combo amp simulator.",
+   "side_chain": false,
+   "assignable": {
+    "single": true,
+    "send": false,
+    "master1": true,
+    "master2": false,
+    "master3": false,
+    "master4": false
+   },
+   "page": 62
+  },
+  {
+   "category": "DISTORTION",
+   "name": "BRITISH LEGEND",
+   "msb": 7,
+   "lsb": 71,
+   "description": "British stack amp simulator.",
+   "side_chain": false,
+   "assignable": {
+    "single": true,
+    "send": false,
+    "master1": true,
+    "master2": false,
+    "master3": false,
+    "master4": false
+   },
+   "page": 62
+  },
+  {
+   "category": "DISTORTION",
+   "name": "LO-FI",
+   "msb": 11,
+   "lsb": 0,
+   "description": "Degrades the audio quality of the input signal to get a lo-fi sound. as lowering the sampling frequency.",
+   "side_chain": false,
+   "assignable": {
+    "single": true,
+    "send": false,
+    "master1": true,
+    "master2": false,
+    "master3": false,
+    "master4": false
+   },
+   "page": 62
+  },
+  {
+   "category": "DISTORTION",
+   "name": "NOISY",
+   "msb": 11,
+   "lsb": 16,
+   "description": "Adds noise to the current sound.",
+   "side_chain": false,
+   "assignable": {
+    "single": true,
+    "send": false,
+    "master1": true,
+    "master2": false,
+    "master3": false,
+    "master4": false
+   },
+   "page": 62
+  },
+  {
+   "category": "DISTORTION",
+   "name": "DIGITAL TURNTABLE",
+   "msb": 11,
+   "lsb": 32,
+   "description": "Simulates the noise of an analog record.",
+   "side_chain": false,
+   "assignable": {
+    "single": true,
+    "send": false,
+    "master1": true,
+    "master2": false,
+    "master3": false,
+    "master4": false
+   },
+   "page": 62
+  },
+  {
+   "category": "DISTORTION",
+   "name": "BIT CRUSHER",
+   "msb": 11,
+   "lsb": 48,
+   "description": "Produces distortion by reducing the resolution or bandwidth of the digital sound.",
+   "side_chain": false,
+   "assignable": {
+    "single": true,
+    "send": false,
+    "master1": true,
+    "master2": true,
+    "master3": true,
+    "master4": false
+   },
+   "page": 62
+  },
+  {
+   "category": "DISTORTION",
+   "name": "WAVE FOLDER",
+   "msb": 13,
+   "lsb": 40,
+   "description": "Makes various changes to the sound over time by varying and controlling the harmonic content.",
+   "side_chain": false,
+   "assignable": {
+    "single": true,
+    "send": false,
+    "master1": true,
+    "master2": false,
+    "master3": false,
+    "master4": false
+   },
+   "page": 62
+  },
+  {
+   "category": "MODULATION",
+   "name": "G CHORUS",
+   "msb": 3,
+   "lsb": 0,
+   "description": "A Chorus Effect that produces a richer and more complex modulation than normal chorus.",
+   "side_chain": false,
+   "assignable": {
+    "single": true,
+    "send": false,
+    "master1": true,
+    "master2": false,
+    "master3": false,
+    "master4": false
+   },
+   "page": 62
+  },
+  {
+   "category": "MODULATION",
+   "name": "2 MODULATOR",
+   "msb": 3,
+   "lsb": 16,
+   "description": "A Chorus Effect consisting of pitch modulation and amplitude modulation.",
+   "side_chain": false,
+   "assignable": {
+    "single": true,
+    "send": false,
+    "master1": true,
+    "master2": false,
+    "master3": false,
+    "master4": false
+   },
+   "page": 62
+  },
+  {
+   "category": "MODULATION",
+   "name": "SPX CHORUS",
+   "msb": 3,
+   "lsb": 32,
+   "description": "An effect which uses a 3-phase LFO to add modulation and spaciousness to the sound.",
+   "side_chain": false,
+   "assignable": {
+    "single": true,
+    "send": false,
+    "master1": true,
+    "master2": false,
+    "master3": false,
+    "master4": false
+   },
+   "page": 62
+  },
+  {
+   "category": "MODULATION",
+   "name": "SYMPHONIC",
+   "msb": 3,
+   "lsb": 48,
+   "description": "A 3-phase Chorus which uses a complex LFO wave.",
+   "side_chain": false,
+   "assignable": {
+    "single": true,
+    "send": false,
+    "master1": true,
+    "master2": false,
+    "master3": false,
+    "master4": false
+   },
+   "page": 62
+  },
+  {
+   "category": "MODULATION",
+   "name": "ENSEMBLE DETUNE",
+   "msb": 3,
+   "lsb": 64,
+   "description": "Chorus effect without modulation, created by adding a slightly pitch-shifted sound.",
+   "side_chain": false,
+   "assignable": {
+    "single": true,
+    "send": false,
+    "master1": true,
+    "master2": false,
+    "master3": false,
+    "master4": false
+   },
+   "page": 62
+  },
+  {
+   "category": "MODULATION",
+   "name": "VCM FLANGER",
+   "msb": 4,
+   "lsb": 0,
+   "description": "These effects emulate the characteristics of an analog flanger used in the 1970s, recreating a warm, high-quality flanger effect.",
+   "side_chain": false,
+   "assignable": {
+    "single": true,
+    "send": false,
+    "master1": true,
+    "master2": false,
+    "master3": false,
+    "master4": false
+   },
+   "page": 62
+  },
+  {
+   "category": "MODULATION",
+   "name": "CLASSIC FLANGER",
+   "msb": 4,
+   "lsb": 16,
+   "description": "Conventional type of flanger.",
+   "side_chain": false,
+   "assignable": {
+    "single": true,
+    "send": false,
+    "master1": true,
+    "master2": false,
+    "master3": false,
+    "master4": false
+   },
+   "page": 62
+  },
+  {
+   "category": "MODULATION",
+   "name": "TEMPO FLANGER",
+   "msb": 4,
+   "lsb": 32,
+   "description": "Tempo-synchronized flanger.",
+   "side_chain": false,
+   "assignable": {
+    "single": true,
+    "send": false,
+    "master1": true,
+    "master2": true,
+    "master3": true,
+    "master4": false
+   },
+   "page": 62
+  },
+  {
+   "category": "MODULATION",
+   "name": "DYNAMIC FLANGER",
+   "msb": 4,
+   "lsb": 48,
+   "description": "Dynamically controlled flanger.",
+   "side_chain": true,
+   "assignable": {
+    "single": true,
+    "send": false,
+    "master1": true,
+    "master2": false,
+    "master3": false,
+    "master4": false
+   },
+   "page": 62
+  },
+  {
+   "category": "MODULATION",
+   "name": "CONTROL FLANGER",
+   "msb": 4,
+   "lsb": 8,
+   "description": "Manually controlled flanger.",
+   "side_chain": false,
+   "assignable": {
+    "single": true,
+    "send": false,
+    "master1": true,
+    "master2": false,
+    "master3": false,
+    "master4": false
+   },
+   "page": 62
+  },
+  {
+   "category": "MODULATION",
+   "name": "VCM PHASER MONO",
+   "msb": 5,
+   "lsb": 0,
+   "description": "This effect emulates the characteristics of analog phasers used in the 1970s, recreating a warm, high-quality phaser effect. This is a mono phaser with VCM technology for producing a vintage sound.",
+   "side_chain": false,
+   "assignable": {
+    "single": true,
+    "send": false,
+    "master1": true,
+    "master2": false,
+    "master3": false,
+    "master4": false
+   },
+   "page": 62
+  },
+  {
+   "category": "MODULATION",
+   "name": "VCM PHASER STEREO",
+   "msb": 5,
+   "lsb": 16,
+   "description": "This effect emulates the characteristics of analog phasers used in the 1970s, recreating a warm, high-quality phaser effect. This is a stereo phaser with VCM technology for producing a vintage sound.",
+   "side_chain": false,
+   "assignable": {
+    "single": true,
+    "send": false,
+    "master1": true,
+    "master2": false,
+    "master3": false,
+    "master4": false
+   },
+   "page": 62
+  },
+  {
+   "category": "MODULATION",
+   "name": "TEMPO PHASER",
+   "msb": 5,
+   "lsb": 32,
+   "description": "Tempo-synchronized phaser.",
+   "side_chain": false,
+   "assignable": {
+    "single": true,
+    "send": false,
+    "master1": true,
+    "master2": true,
+    "master3": true,
+    "master4": false
+   },
+   "page": 62
+  },
+  {
+   "category": "MODULATION",
+   "name": "DYNAMIC PHASER",
+   "msb": 5,
+   "lsb": 48,
+   "description": "Dynamically controlled phase shifter.",
+   "side_chain": true,
+   "assignable": {
+    "single": true,
+    "send": false,
+    "master1": true,
+    "master2": false,
+    "master3": false,
+    "master4": false
+   },
+   "page": 62
+  },
+  {
+   "category": "MODULATION",
+   "name": "CONTROL PHASER",
+   "msb": 5,
+   "lsb": 24,
+   "description": "Manually controlled phaser.",
+   "side_chain": false,
+   "assignable": {
+    "single": true,
+    "send": false,
+    "master1": true,
+    "master2": false,
+    "master3": false,
+    "master4": false
+   },
+   "page": 62
+  },
+  {
+   "category": "MODULATION",
+   "name": "AUTO PAN",
+   "msb": 6,
+   "lsb": 0,
+   "description": "An effect which cyclically moves the sound left/right and front/back.",
+   "side_chain": false,
+   "assignable": {
+    "single": true,
+    "send": false,
+    "master1": true,
+    "master2": false,
+    "master3": false,
+    "master4": false
+   },
+   "page": 62
+  },
+  {
+   "category": "MODULATION",
+   "name": "TREMOLO",
+   "msb": 6,
+   "lsb": 16,
+   "description": "An effect which cyclically modulates the volume.",
+   "side_chain": false,
+   "assignable": {
+    "single": true,
+    "send": false,
+    "master1": true,
+    "master2": false,
+    "master3": false,
+    "master4": false
+   },
+   "page": 62
+  },
+  {
+   "category": "MODULATION",
+   "name": "VCM AUTO WAH",
+   "msb": 10,
+   "lsb": 0,
+   "description": "Modulates the tone via LFO.",
+   "side_chain": false,
+   "assignable": {
+    "single": true,
+    "send": false,
+    "master1": true,
+    "master2": false,
+    "master3": false,
+    "master4": false
+   },
+   "page": 62
+  },
+  {
+   "category": "MODULATION",
+   "name": "VCM TOUCH WAH",
+   "msb": 10,
+   "lsb": 16,
+   "description": "Modulates the tone via Amplitude.",
+   "side_chain": false,
+   "assignable": {
+    "single": true,
+    "send": false,
+    "master1": true,
+    "master2": false,
+    "master3": false,
+    "master4": false
+   },
+   "page": 62
+  },
+  {
+   "category": "MODULATION",
+   "name": "VCM PEDAL WAH",
+   "msb": 10,
+   "lsb": 32,
+   "description": "Modulates the tone via pedal control.",
+   "side_chain": false,
+   "assignable": {
+    "single": true,
+    "send": false,
+    "master1": true,
+    "master2": false,
+    "master3": false,
+    "master4": false
+   },
+   "page": 62
+  },
+  {
+   "category": "MODULATION",
+   "name": "RING MODULATOR",
+   "msb": 12,
+   "lsb": 0,
+   "description": "An effect that modifies the pitch by applying Amplitude Modulation to the frequency of the input.",
+   "side_chain": false,
+   "assignable": {
+    "single": true,
+    "send": false,
+    "master1": true,
+    "master2": false,
+    "master3": false,
+    "master4": false
+   },
+   "page": 62
+  },
+  {
+   "category": "MODULATION",
+   "name": "DYNAMIC RING MODULATOR",
+   "msb": 12,
+   "lsb": 16,
+   "description": "Dynamically controlled Ring Modulator.",
+   "side_chain": true,
+   "assignable": {
+    "single": true,
+    "send": false,
+    "master1": true,
+    "master2": false,
+    "master3": false,
+    "master4": false
+   },
+   "page": 62
+  },
+  {
+   "category": "MODULATION",
+   "name": "S PIRALIZER P",
+   "msb": 12,
+   "lsb": 56,
+   "description": "Unique filter applying Phaser processing with seemingly endless up/down pitch change.",
+   "side_chain": false,
+   "assignable": {
+    "single": true,
+    "send": false,
+    "master1": true,
+    "master2": false,
+    "master3": false,
+    "master4": false
+   },
+   "page": 62
+  },
+  {
+   "category": "MODULATION",
+   "name": "TEMPO SPIRALIZER P",
+   "msb": 12,
+   "lsb": 57,
+   "description": "Spiralizer with tempo-synchronized LFO.",
+   "side_chain": false,
+   "assignable": {
+    "single": true,
+    "send": false,
+    "master1": true,
+    "master2": false,
+    "master3": false,
+    "master4": false
+   },
+   "page": 62
+  },
+  {
+   "category": "MODULATION",
+   "name": "SPIRALIZER F",
+   "msb": 12,
+   "lsb": 58,
+   "description": "Unique filter applying Flanger processing with seemingly endless up/down pitch change.",
+   "side_chain": false,
+   "assignable": {
+    "single": true,
+    "send": false,
+    "master1": true,
+    "master2": false,
+    "master3": false,
+    "master4": false
+   },
+   "page": 62
+  },
+  {
+   "category": "MODULATION",
+   "name": "TEMPO SPIRALIZER F",
+   "msb": 12,
+   "lsb": 59,
+   "description": "Spiralizer with tempo-synchronized LFO.",
+   "side_chain": false,
+   "assignable": {
+    "single": true,
+    "send": false,
+    "master1": true,
+    "master2": false,
+    "master3": false,
+    "master4": false
+   },
+   "page": 62
+  },
+  {
+   "category": "MODULATION",
+   "name": "TECH MODULATION",
+   "msb": 12,
+   "lsb": 96,
+   "description": "Adds a unique feeling of modulation similar to ring modulation.",
+   "side_chain": false,
+   "assignable": {
+    "single": true,
+    "send": false,
+    "master1": true,
+    "master2": false,
+    "master3": false,
+    "master4": false
+   },
+   "page": 62
+  },
+  {
+   "category": "OTHER",
+   "name": "ROTARY SPEAKER 1",
+   "msb": 6,
+   "lsb": 32,
+   "description": "Simulation of a rotary speaker.",
+   "side_chain": false,
+   "assignable": {
+    "single": true,
+    "send": false,
+    "master1": true,
+    "master2": false,
+    "master3": false,
+    "master4": false
+   },
+   "page": 63
+  },
+  {
+   "category": "OTHER",
+   "name": "ROTARY SPEAKER 2",
+   "msb": 6,
+   "lsb": 48,
+   "description": "Simulator of a rotary speaker including the amp block.",
+   "side_chain": false,
+   "assignable": {
+    "single": true,
+    "send": false,
+    "master1": true,
+    "master2": false,
+    "master3": false,
+    "master4": false
+   },
+   "page": 63
+  },
+  {
+   "category": "OTHER",
+   "name": "DYNAMIC FILTER",
+   "msb": 12,
+   "lsb": 32,
+   "description": "Dynamically controlled filter.",
+   "side_chain": true,
+   "assignable": {
+    "single": true,
+    "send": false,
+    "master1": true,
+    "master2": false,
+    "master3": false,
+    "master4": false
+   },
+   "page": 63
+  },
+  {
+   "category": "OTHER",
+   "name": "AUTO SYNTH",
+   "msb": 12,
+   "lsb": 48,
+   "description": "Processes the input signal into a synthesizer-type sound.",
+   "side_chain": false,
+   "assignable": {
+    "single": true,
+    "send": false,
+    "master1": true,
+    "master2": false,
+    "master3": false,
+    "master4": false
+   },
+   "page": 63
+  },
+  {
+   "category": "OTHER",
+   "name": "ISOLATOR",
+   "msb": 12,
+   "lsb": 64,
+   "description": "Controls the level of a specified frequency band of the input signal.",
+   "side_chain": false,
+   "assignable": {
+    "single": true,
+    "send": false,
+    "master1": true,
+    "master2": false,
+    "master3": false,
+    "master4": false
+   },
+   "page": 63
+  },
+  {
+   "category": "OTHER",
+   "name": "SLICE",
+   "msb": 12,
+   "lsb": 80,
+   "description": "Slices the Amplitude EG of the Voice sound.",
+   "side_chain": false,
+   "assignable": {
+    "single": true,
+    "send": false,
+    "master1": true,
+    "master2": false,
+    "master3": false,
+    "master4": false
+   },
+   "page": 63
+  },
+  {
+   "category": "OTHER",
+   "name": "VINYL BREAK",
+   "msb": 12,
+   "lsb": 112,
+   "description": "Simulates how a turntable slows down gradually (this causes the pitch to drop) before stopping.",
+   "side_chain": false,
+   "assignable": {
+    "single": true,
+    "send": false,
+    "master1": true,
+    "master2": true,
+    "master3": true,
+    "master4": false
+   },
+   "page": 63
+  },
+  {
+   "category": "OTHER",
+   "name": "BEAT REPEAT",
+   "msb": 12,
+   "lsb": 124,
+   "description": "Adds a mechanical beat by repeatedly playing sampled sounds.",
+   "side_chain": false,
+   "assignable": {
+    "single": true,
+    "send": false,
+    "master1": true,
+    "master2": true,
+    "master3": true,
+    "master4": false
+   },
+   "page": 63
+  },
+  {
+   "category": "OTHER",
+   "name": "VCM EQ 501",
+   "msb": 13,
+   "lsb": 0,
+   "description": "This effect emulates the characteristics of analog equalizers used in the 1970s, recreating warm, high-quality equalization.",
+   "side_chain": false,
+   "assignable": {
+    "single": true,
+    "send": false,
+    "master1": true,
+    "master2": false,
+    "master3": false,
+    "master4": false
+   },
+   "page": 63
+  },
+  {
+   "category": "OTHER",
+   "name": "PRESENCE",
+   "msb": 13,
+   "lsb": 8,
+   "description": "Effect for bringing out the hidden presence in the input sounds.",
+   "side_chain": false,
+   "assignable": {
+    "single": true,
+    "send": false,
+    "master1": true,
+    "master2": false,
+    "master3": false,
+    "master4": false
+   },
+   "page": 63
+  },
+  {
+   "category": "OTHER",
+   "name": "HARMONIC ENHANCER",
+   "msb": 13,
+   "lsb": 16,
+   "description": "Layers additional harmonics to the input signal to make the sound stand out.",
+   "side_chain": false,
+   "assignable": {
+    "single": true,
+    "send": false,
+    "master1": true,
+    "master2": false,
+    "master3": false,
+    "master4": false
+   },
+   "page": 63
+  },
+  {
+   "category": "OTHER",
+   "name": "STEREOPHONIC OPTIMIZER",
+   "msb": 13,
+   "lsb": 24,
+   "description": "Adjusts the spacing of the sound and reproduces natural sound distance.",
+   "side_chain": false,
+   "assignable": {
+    "single": true,
+    "send": false,
+    "master1": true,
+    "master2": false,
+    "master3": false,
+    "master4": false
+   },
+   "page": 63
+  },
+  {
+   "category": "OTHER",
+   "name": "TALKING MODULATOR",
+   "msb": 13,
+   "lsb": 32,
+   "description": "Adds a vowel sound to the input signal.",
+   "side_chain": false,
+   "assignable": {
+    "single": true,
+    "send": false,
+    "master1": true,
+    "master2": false,
+    "master3": false,
+    "master4": false
+   },
+   "page": 63
+  },
+  {
+   "category": "OTHER",
+   "name": "VCM MINI BOOSTER",
+   "msb": 13,
+   "lsb": 42,
+   "description": "Creates a unique sonic texture. This effect emulates the characteristics of analog synthesizers.",
+   "side_chain": false,
+   "assignable": {
+    "single": true,
+    "send": false,
+    "master1": true,
+    "master2": false,
+    "master3": false,
+    "master4": false
+   },
+   "page": 63
+  },
+  {
+   "category": "OTHER",
+   "name": "DAMPER RESONANCE",
+   "msb": 13,
+   "lsb": 48,
+   "description": "Simulates the Resonance produced when the damper pedal of a piano is pressed.",
+   "side_chain": false,
+   "assignable": {
+    "single": true,
+    "send": false,
+    "master1": true,
+    "master2": false,
+    "master3": false,
+    "master4": false
+   },
+   "page": 63
+  },
+  {
+   "category": "OTHER",
+   "name": "PITCH CHANGE",
+   "msb": 13,
+   "lsb": 64,
+   "description": "Changes the pitch of the input signal.",
+   "side_chain": false,
+   "assignable": {
+    "single": true,
+    "send": false,
+    "master1": true,
+    "master2": false,
+    "master3": false,
+    "master4": false
+   },
+   "page": 63
+  },
+  {
+   "category": "OTHER",
+   "name": "NOISE GATE+COMP+EQ",
+   "msb": 13,
+   "lsb": 112,
+   "description": "This effect combines Noise Gate, Compressor and 3-Band EQ, to provide optimum processing of the microphone input, especially vocals.",
+   "side_chain": false,
+   "assignable": {
+    "single": true,
+    "send": false,
+    "master1": true,
+    "master2": false,
+    "master3": false,
+    "master4": false
+   },
+   "page": 63
+  }
+ ]
+}

@@ -1,0 +1,347 @@
+{
+ "source": "SEQTRAK Data List, OS V2.00 (SEQTRAK_data_list_En_D0.pdf, published 01/2026)",
+ "manufacturer_id": 67,
+ "group_id": [
+  127,
+  28
+ ],
+ "model_id": 12,
+ "device_number": {
+  "description": "Low nibble n of the 3rd byte (0x1n, 0x0n, 0x2n, 0x3n). The Data List does not say which value the SEQTRAK answers to; see GAPS.",
+  "range": [
+   0,
+   15
+  ]
+ },
+ "identity": {
+  "request": {
+   "bytes": "F0 7E 0n 06 01 F7",
+   "note": "n ignored"
+  },
+  "reply": {
+   "bytes": "F0 7E 7F 06 02 43 00 41 64 06 mm 00 00 7F F7",
+   "family_code": [
+    100,
+    6
+   ],
+   "version_byte": "mm = (version - 1.0) * 10, e.g. 1.5 -> 5"
+  }
+ },
+ "messages": {
+  "parameter_change": {
+   "direction": "both",
+   "template": "F0 43 1n 7F 1C 0C ah am al dd... F7",
+   "note": "Parameters of size > 1 send all of their data bytes in one message."
+  },
+  "parameter_request": {
+   "direction": "receive",
+   "template": "F0 43 3n 7F 1C 0C ah am al F7",
+   "reply": "parameter_change"
+  },
+  "bulk_dump": {
+   "direction": "both",
+   "template": "F0 43 0n 7F 1C bh bl 0C ah am al dd... cc F7",
+   "byte_count": "bh,bl: 7-bit each, count = (bh<<7)|bl = number of bytes from Model ID up to (not including) the checksum = block size + 4",
+   "checksum": "cc = (-(sum of bh, bl, 0C, ah, am, al and all dd)) & 0x7F, so the 7-bit sum of those bytes plus cc is 0"
+  },
+  "dump_request": {
+   "direction": "receive",
+   "template": "F0 43 2n 7F 1C 0C ah am al F7",
+   "note": "To dump one whole Project, Sound or Sampler Element, request its Bulk Header address (11 mm nn)."
+  }
+ },
+ "transmit_switches": "SysEx is only transmitted when the System switch for that port is on: Legacy 00 00 0C, USB 00 00 10, Bluetooth 00 00 14 (all default Off). Receiving is not affected.",
+ "bulk": {
+  "header": {
+   "address": "11 mm nn",
+   "size": 0,
+   "note": "Bulk Header and Footer frame a set of blocks. Blocks between them may arrive in any order and may be partial; an unrelated block makes the set invalid."
+  },
+  "footer": {
+   "address": "12 mm nn"
+  },
+  "targets": [
+   {
+    "mm": 0,
+    "target": "project_edit_buffer",
+    "nn": [
+     0,
+     0
+    ]
+   },
+   {
+    "mm": 1,
+    "target": "project_user",
+    "nn": [
+     0,
+     7
+    ],
+    "label": "Project User 1, nn = project 0-7"
+   },
+   {
+    "mm": 2,
+    "target": "sound_edit_buffer",
+    "nn": [
+     0,
+     10
+    ],
+    "label": "Sound Edit Buffer, nn = part 0-10; only blocks of part p == nn are valid"
+   },
+   {
+    "mm": 3,
+    "target": "sound_user",
+    "bank": 1,
+    "nn": [
+     0,
+     127
+    ],
+    "label": "Sound User 1, nn = program 0-127; blocks use part p = 0"
+   },
+   {
+    "mm": 4,
+    "target": "sound_user",
+    "bank": 2,
+    "nn": [
+     0,
+     127
+    ],
+    "label": "Sound User 2, nn = program 0-127; blocks use part p = 0"
+   },
+   {
+    "mm": 5,
+    "target": "sound_user",
+    "bank": 3,
+    "nn": [
+     0,
+     127
+    ],
+    "label": "Sound User 3, nn = program 0-127; blocks use part p = 0"
+   },
+   {
+    "mm": 6,
+    "target": "sound_user",
+    "bank": 4,
+    "nn": [
+     0,
+     127
+    ],
+    "label": "Sound User 4, nn = program 0-127; blocks use part p = 0"
+   },
+   {
+    "mm": 7,
+    "target": "sound_user",
+    "bank": 5,
+    "nn": [
+     0,
+     127
+    ],
+    "label": "Sound User 5, nn = program 0-127; blocks use part p = 0"
+   },
+   {
+    "mm": 8,
+    "target": "sound_user",
+    "bank": 6,
+    "nn": [
+     0,
+     127
+    ],
+    "label": "Sound User 6, nn = program 0-127; blocks use part p = 0"
+   },
+   {
+    "mm": 9,
+    "target": "sound_user",
+    "bank": 7,
+    "nn": [
+     0,
+     127
+    ],
+    "label": "Sound User 7, nn = program 0-127; blocks use part p = 0"
+   },
+   {
+    "mm": 10,
+    "target": "sound_user",
+    "bank": 8,
+    "nn": [
+     0,
+     127
+    ],
+    "label": "Sound User 8, nn = program 0-127; blocks use part p = 0"
+   },
+   {
+    "mm": 11,
+    "target": "sound_user",
+    "bank": 9,
+    "nn": [
+     0,
+     127
+    ],
+    "label": "Sound User 9, nn = program 0-127; blocks use part p = 0"
+   },
+   {
+    "mm": 12,
+    "target": "sound_user",
+    "bank": 10,
+    "nn": [
+     0,
+     127
+    ],
+    "label": "Sound User 10, nn = program 0-127; blocks use part p = 0"
+   },
+   {
+    "mm": 13,
+    "target": "sound_user",
+    "bank": 11,
+    "nn": [
+     0,
+     127
+    ],
+    "label": "Sound User 11, nn = program 0-127; blocks use part p = 0"
+   },
+   {
+    "mm": 14,
+    "target": "sound_user",
+    "bank": 12,
+    "nn": [
+     0,
+     127
+    ],
+    "label": "Sound User 12, nn = program 0-127; blocks use part p = 0"
+   },
+   {
+    "mm": 15,
+    "target": "sound_user",
+    "bank": 13,
+    "nn": [
+     0,
+     127
+    ],
+    "label": "Sound User 13, nn = program 0-127; blocks use part p = 0"
+   },
+   {
+    "mm": 16,
+    "target": "sound_user",
+    "bank": 14,
+    "nn": [
+     0,
+     127
+    ],
+    "label": "Sound User 14, nn = program 0-127; blocks use part p = 0"
+   },
+   {
+    "mm": 17,
+    "target": "sound_user",
+    "bank": 15,
+    "nn": [
+     0,
+     127
+    ],
+    "label": "Sound User 15, nn = program 0-127; blocks use part p = 0"
+   },
+   {
+    "mm": 18,
+    "target": "sound_user",
+    "bank": 16,
+    "nn": [
+     0,
+     127
+    ],
+    "label": "Sound User 16, nn = program 0-127; blocks use part p = 0"
+   },
+   {
+    "mm": 19,
+    "target": "sampler_element_edit_buffer",
+    "nn": [
+     0,
+     6
+    ],
+    "label": "Sampler Element Edit Buffer, nn = element 0-6"
+   },
+   {
+    "mm": 20,
+    "target": "sampler_element_user",
+    "bank": 1,
+    "nn": [
+     0,
+     127
+    ],
+    "label": "Sampler Element User 1; blocks use element 0"
+   },
+   {
+    "mm": 21,
+    "target": "sampler_element_user",
+    "bank": 2,
+    "nn": [
+     0,
+     127
+    ],
+    "label": "Sampler Element User 2; blocks use element 0"
+   },
+   {
+    "mm": 22,
+    "target": "sampler_element_user",
+    "bank": 3,
+    "nn": [
+     0,
+     127
+    ],
+    "label": "Sampler Element User 3; blocks use element 0"
+   },
+   {
+    "mm": 23,
+    "target": "sampler_element_user",
+    "bank": 4,
+    "nn": [
+     0,
+     127
+    ],
+    "label": "Sampler Element User 4; blocks use element 0"
+   },
+   {
+    "mm": 24,
+    "target": "sampler_element_user",
+    "bank": 5,
+    "nn": [
+     0,
+     127
+    ],
+    "label": "Sampler Element User 5; blocks use element 0"
+   },
+   {
+    "mm": 25,
+    "target": "sampler_element_user",
+    "bank": 6,
+    "nn": [
+     0,
+     127
+    ],
+    "label": "Sampler Element User 6; blocks use element 0"
+   },
+   {
+    "mm": 26,
+    "target": "sampler_element_user",
+    "bank": 7,
+    "nn": [
+     0,
+     127
+    ],
+    "label": "Sampler Element User 7; blocks use element 0"
+   },
+   {
+    "mm": 27,
+    "target": "sampler_element_user",
+    "bank": 8,
+    "nn": [
+     0,
+     127
+    ],
+    "label": "Sampler Element User 8; blocks use element 0"
+   }
+  ],
+  "format_version_block": {
+   "address": "00 7F 00",
+   "byte_count": 8,
+   "size": 4,
+   "note": "Sent in every bulk set; contents not documented (see GAPS)."
+  }
+ }
+}
