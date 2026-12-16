@@ -115,3 +115,8 @@ where the two differ. `protocol.json`, `encodings.json`, `docs/flows.md` (1.4 an
     `49 o9 00` in a user-memory set. An FM sound stored that way dumped back with the same data.
 44. **sound_name byte 0x65 looks like a sound-type marker (#40):** 1 on a drum sound, 2 on a synth sound, 4 on a DX
     sound. Unconfirmed.
+45. **Unsolicited bulks at high address `0C` (undocumented).** After an init FM sound was sent to the DX track, and
+    before the reply to its dump request, the device sent valid bulk dumps at `0C 12 00` and several at `0C 02 0F`
+    (data starting `00 03 00 nn`, nn = chunk index). The payload looks like a list of sound entries with packed
+    names and tags. Neither the Data List nor the User Guide mentions high byte `0C`: programs should ignore these
+    messages.

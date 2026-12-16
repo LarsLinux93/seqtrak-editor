@@ -130,6 +130,8 @@ Note: `dx_common` and `dx_operator` have a fixed part `9` in their address. The 
    2. Find the block by `high` and by `mid` with its variables removed. Recover `e`/`o`/`p` from `mid`
       (`mid >> 4` and `mid AND 0F` for two-variable blocks).
    3. Store the data bytes as that block's current image.
+   Ignore bulks whose address high byte is `0C`: the SEQTRAK can send these unasked, and they are undocumented
+   (GAPS.md #45).
 4. For each parameter of each received block, decode its bytes (1.2) and show its display value (1.3).
 5. Keep the images: they are the editor's copy of the sound.
 
