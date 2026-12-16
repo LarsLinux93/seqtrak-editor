@@ -97,7 +97,13 @@ where the two differ. `protocol.json`, `encodings.json`, `docs/flows.md` (1.4 an
     bits of the next 7 bytes, then 7 bytes. Which bit belongs to which byte is still unknown, because ASCII leaves
     them all 0.
 37. **Format Version (#2)** read from a SEQTRAK: `01 01 00 00`.
-38. **A Sound User dump has no arpeggiator block.** User 16 slot 128 returned the header (`11 12 7F`), Format Version,
-    `31 00`/`10`/`20`/`30`/`40`, `41 e0`, `42 e0` (e 0-7) and the footer. This settles #7 for user memory: no
-    `31 5p` block there.
+38. **The arpeggiator block in user memory depends on the sound.** User 16 slot 128 holding a drum sound ("kicks04")
+    returned the header (`11 12 7F`), Format Version, `31 00`/`10`/`20`/`30`/`40`, `41 e0`, `42 e0` (e 0-7) and the
+    footer, with no `31 5p` block. After a synth sound (BASS) was stored to the same slot, its dump did contain the
+    arpeggiator block at part 0 (`31 50 00`). So: include `sound_arpeggiator` (part 0) for SYNTH and DX sounds, leave
+    it out for drum sounds.
+40. **Byte 0x65 of sound_name** (documented as reserved) is set by the device: 2 on SYNTH 1 sounds, 1 after a store
+    into a slot that had held a drum sound. Possibly a sound-type marker; unconfirmed.
+41. **Some reserved bytes stay 0.** The device keeps sound_lfo 0D/10/13 and awm_element_filter 04/09 at 0, even when
+    the Data List defaults (0F, 02, 40) are sent.
 39. **Device number (#1):** `n = 0` works for dump requests and parameter changes.

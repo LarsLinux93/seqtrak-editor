@@ -482,7 +482,7 @@ SOUND_PATCH = OrderedDict([
    ("sampler", {"parts": [10], "label": "SAMPLER track (AWM2 elements on user waves)",
                 "blocks": ["sound_name", "sound_general", "sound_insertion_a", "sound_insertion_b", "sound_lfo", "awm_element_osc[e=0..6]", "awm_element_filter[e=0..6]", "sampler_sample[e=0..6]"]}),
  ])),
- ("user_memory", "A Sound User dump read from a SEQTRAK contained no sound_arpeggiator block (GAPS #38): leave it out when storing to user memory."),
+ ("user_memory", "A Sound User dump contains sound_arpeggiator (at part 0) for SYNTH and DX sounds and none for drum sounds (GAPS #38): store it the same way."),
  ("block_order", ["format_version", "sound_name", "sound_general", "sound_insertion_a", "sound_insertion_b", "sound_lfo", "sound_arpeggiator",
                   "awm_element_osc", "awm_element_filter", "dx_common", "dx_operator", "sampler_sample"]),
  ("notes", ["sound_arpeggiator exists only for parts 7-9 (Data List p.119); its own table says part 0-9 (see GAPS).",

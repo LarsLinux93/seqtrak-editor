@@ -69,8 +69,8 @@ and use parameter `n`'s `raw_range` and `values`.
 4. **Create an init sound:** every block has `default_image`, its full byte image with all documented defaults
    (reserved bytes included). Send Header `11 02 pp`, the default image of each block of that engine, Footer `12 02 pp`.
 5. **Store to user memory:** send the same set with header `11 mm nn` where `mm = 0x03..0x12` (Sound User 1-16) and
-   `nn` = program 0-127; inside a user-memory set the blocks are addressed as part 0. A user-memory dump has no arpeggiator block
-   (hardware finding, GAPS #38).
+   `nn` = program 0-127; inside a user-memory set the blocks are addressed as part 0. A user-memory dump holds the arpeggiator block
+   (part 0) only for SYNTH and DX sounds (hardware finding, GAPS #38).
 
 Bulk dump frame: `F0 43 0n 7F 1C bh bl 0C ah am al data... cc F7`, with byte count `(bh<<7)|bl = size + 4` and
 checksum `cc = (-(0x0C + ah + am + al + sum(data))) & 0x7F`. The byte count is not summed: that is what the

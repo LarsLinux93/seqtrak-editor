@@ -189,11 +189,12 @@ F0 43 00 7F 1C 00 1C 0C 48 09 00
    confirm first.
 2. Choose a user bank `1-16` and program `0-127`: `mm = 02 + bank`, `nn = program`.
 3. Send the bulk set as in flow 5, but with header `11 mm nn`, footer `12 mm nn` and **part 0** in every
-   block address. Leave out `sound_arpeggiator`: a Sound User dump from a SEQTRAK has no arpeggiator block
-   (GAPS.md #38). The DX blocks have `09` fixed in their address, so it is unclear how they are addressed
+   block address. Include `sound_arpeggiator` (at part 0) for SYNTH and DX sounds and leave it out for
+   drum sounds: that is what the SEQTRAK's own user-memory dumps contain (GAPS.md #38). The DX blocks have `09` fixed in their address, so it is unclear how they are addressed
    in a user-memory set (GAPS.md #34).
    Example header for User 1, program 5: `F0 43 00 7F 1C 00 04 0C 11 03 05 5B F7`.
-4. Confirm by Dump Request to `11 mm nn` and comparing the result.
+4. Confirm by Dump Request to `11 mm nn` and comparing the result. Ignore reserved bytes when comparing: the device sets
+   sound_name byte 0x65 itself and keeps some reserved bytes at 0 (GAPS.md #40, #41).
 
 Whether this writes to permanent memory at once is not documented (GAPS.md #5).
 

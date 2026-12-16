@@ -57,7 +57,7 @@
    ]
   }
  },
- "user_memory": "A Sound User dump read from a SEQTRAK contained no sound_arpeggiator block (GAPS #38): leave it out when storing to user memory.",
+ "user_memory": "A Sound User dump contains sound_arpeggiator (at part 0) for SYNTH and DX sounds and none for drum sounds (GAPS #38): store it the same way.",
  "block_order": [
   "format_version",
   "sound_name",
