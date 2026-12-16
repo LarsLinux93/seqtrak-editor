@@ -166,7 +166,10 @@ Parameters that depend on others:
    - `dx_operator` `level_output_level` (offset `13`): `00` for operators 2 and 3 (o 1, 2)
      ("Init value for Operator2/3 is 0", p.152).
 4. Optional: set a name. Encode the text with `packed_8to7` (1.2) into `sound_name` from offset 0 and pad with
-   `00`. Use plain ASCII until the bit order is known (GAPS.md #36).
+   `00`. Use plain ASCII until the bit order is known (GAPS.md #36). Set `sound_group` (offset `66`: 0 Drum,
+   1 Synth, 2 DX) and `sound_category` (offset `67`: Sound List category No. − 1) so that the SEQTRAK app files the
+   sound in the right category; left at `00 00` it is filed as Drum / Kick. The device sets `sound_type` (`65`)
+   itself (GAPS.md #50).
 5. Optional: change any parameter in the images (1.2).
 6. Send the bulk set to the edit buffer of track `p`:
    1. Bulk Header `11 02 pp`.
@@ -199,8 +202,10 @@ F0 43 00 7F 1C 00 1C 0C 48 09 00
    drum sounds: that is what the SEQTRAK's own user-memory dumps contain (GAPS.md #38). The DX blocks `dx_common` and `dx_operator` keep their
    fixed addresses (`48 09 00`, `49 o9 00`) in a user-memory set (GAPS.md #43).
    Example header for User 1, program 5: `F0 43 00 7F 1C 00 04 0C 11 03 05 5B F7`.
-4. Confirm by Dump Request to `11 mm nn` and comparing the result. Ignore reserved bytes when comparing: the device sets
-   sound_name byte 0x65 itself and keeps some reserved bytes at 0 (GAPS.md #40, #41).
+4. Confirm by Dump Request to `11 mm nn` and comparing the result.
+   Caution: a dump request for an empty user slot returns the blocks of the user slot read just before, under the
+   requested header, so a reply alone does not show whether a slot is empty (GAPS.md #51). Ignore reserved bytes when comparing: the device sets
+   `sound_type` (sound_name byte 65) itself and keeps some reserved bytes at 0 (GAPS.md #40, #41).
 
 Whether this writes to permanent memory at once is not documented (GAPS.md #5).
 

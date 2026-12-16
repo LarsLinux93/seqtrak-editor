@@ -127,7 +127,8 @@ where the two differ. `protocol.json`, `encodings.json`, `docs/flows.md` (1.4 an
 45. **Unsolicited bulks at high address `0C` (undocumented).** After an init FM sound was sent to the DX track, and
     before the reply to its dump request, the device sent valid bulk dumps at `0C 12 00` and several at `0C 02 0F`
     (data starting `00 03 00 nn`, nn = chunk index). The payload looks like a list of sound entries with packed
-    names and tags. Neither the Data List nor the User Guide mentions high byte `0C`: programs should ignore these
+    names and tags. The same happened after an init AWM2 sound was sent to SYNTH 1 (`0C 11 00`, `0C 01 0F`), so it
+    is not DX-only. Neither the Data List nor the User Guide mentions high byte `0C`: programs should ignore these
     messages.
 46. **Receipt after a bulk set (undocumented).** After the footer `12 02 09`, the SEQTRAK sent a bulk at `01 20 00`
     with 6 data bytes `00 12 02 09 00 00`: `F0 43 00 7F 1C 00 0A 0C 01 20 00 00 12 02 09 00 00 36 F7`. It repeats
@@ -140,3 +141,14 @@ where the two differ. `protocol.json`, `encodings.json`, `docs/flows.md` (1.4 an
     with the previous sound's LFO (`31 49 00`), not the default image. An init sound must include every block.
 49. **DX LFO Wave labels** (DL p.152 lists only Sin/Tri/Saw-Up for 0-6): values 3-6 are Saw Down, Square, S&H 8, S&H
     (reface DX Data List p.9). **Confirmed on hardware (T1, T3).**
+50. **sound_name bytes 0x65-0x67 (documented as reserved) are identified** (tests P1, P4, P5, P6):
+    `0x66` = sound group (0 Drum, 1 Synth, 2 DX), `0x67` = Sound List category No. − 1 in that group's list,
+    `0x65` = type set by the device (1 Drum, 2 Synth, 3 Drum Kit on the edit buffer, 4 DX; values sent are ignored).
+    The SEQTRAK app files a stored sound by `0x66`/`0x67` (group 1, category 5 = Synth 1 / Pad); with `00 00` it is
+    filed as Drum / Kick. A Drum Kit sound stores to a user slot and reads back unchanged, filed as drum. This
+    settles #40 and #44. They are now the parameters `sound_type`, `sound_group` and `sound_category`.
+51. **A dump request for an empty user slot is not empty** (test P7). The SEQTRAK replies with a complete bulk set
+    whose header and footer carry the requested slot (e.g. `11 12 31` for User 16 slot 50), but whose blocks are
+    those of the user slot read or written just before. Reading slot 120 then empty slot 50 returned slot 120's
+    sound; reading slot 121 then slot 50 returned slot 121's sound. A program cannot tell an empty slot from its
+    reply alone. How to detect one is open.

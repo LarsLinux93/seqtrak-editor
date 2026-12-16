@@ -317,6 +317,22 @@ OVERRIDES.update({
                              "confirmed": _hw("SEQTRAK Data List p.148", "T8")},
 })
 
+# Bytes documented as "reserved" whose meaning a SEQTRAK hardware test established (Chris, 2026-12-16).
+HW_PARAMS = {
+ ("sound_name", 0x65): {"id": "sound_type", "name": "Sound Type (device-set)", "encoding": "u7", "range": [0, 127], "default": 0,
+                        "values": {"kind": "enum", "map": {"0": "(not set)", "1": "Drum", "2": "Synth", "3": "Drum Kit", "4": "DX"},
+                                   "note": "Set by the SEQTRAK itself from sound_group and the track; a value sent here is ignored. 3 was seen on a drum kit edit buffer.",
+                                   "confirmed": {"test": "P1, P4, P6", "on": "SEQTRAK, 2026-12-16"}}},
+ ("sound_name", 0x66): {"id": "sound_group", "name": "Sound Group", "encoding": "u7", "range": [0, 2], "default": 0,
+                        "values": {"kind": "enum", "labels": ["Drum", "Synth", "DX"],
+                                   "note": "Selects which category list sound_category refers to (tables/sounds.json categories drum / synth / dx).",
+                                   "confirmed": {"test": "P1, P4, P6: the SEQTRAK app files the sound by this byte", "on": "SEQTRAK, 2026-12-16"}}},
+ ("sound_name", 0x67): {"id": "sound_category", "name": "Sound Category", "encoding": "u7", "range": [0, 127], "default": 0,
+                        "values": {"kind": "number", "scale": 1, "offset": 1,
+                                   "text": "Category No. in the Sound List minus 1, within the list chosen by sound_group (raw 5 with group Synth = Pad).",
+                                   "confirmed": {"test": "P6: group 01, category 05 shown as Synth 1 / Pad in the SEQTRAK app", "on": "SEQTRAK, 2026-12-16"}}},
+}
+
 RANGE_OVERRIDES = {
  ("system_general", 0x02): [0, 2047], ("project_general", 0x76): [5, 300], ("project_general", 0x7A): [1, 128],
  ("project_general", 0x7C): [70, 186], ("sound_arpeggiator", 0x12): [0, 200], ("sound_arpeggiator", 0x14): [0, 200],
@@ -361,6 +377,9 @@ def build_address_map(rows):
                                "source": {"page": r['page']}})
                 i = j; continue
             i += 1
+            if name.lower() == 'reserved' and (bid, off) in HW_PARAMS:
+                params.append(dict(HW_PARAMS[(bid, off)], offset=off, size=r['size'], source={"page": r['page'], "documented_as": "reserved"}))
+                continue
             if name.lower() == 'reserved':
                 db = [int(x, 16) for x in re.findall(r'\b[0-9A-F]{2}\b', clean(r['default']))]
                 reserved.append({"offset": off, "size": r['size'], "default_bytes": (db + [0] * r['size'])[:r['size']]})
