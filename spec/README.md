@@ -6,6 +6,8 @@ EQ frequencies in Hz, effect types and their parameters, and so on.
 
 **Source rule:** everything here comes from Yamaha's own *SEQTRAK Data List (OS V2.00)* and *User Guide*. No
 third-party reverse-engineering. Every parameter carries the Data List page it came from (`source.page`).
+A few value meanings come from other official Yamaha documents (reface DX, MODX/MODX+) and are used only after a
+test on a SEQTRAK confirmed them: those values carry `confirmed` with the source document and the test.
 What the documents leave open is listed in [GAPS.md](GAPS.md).
 
 ## Files

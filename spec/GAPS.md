@@ -29,8 +29,10 @@ or User Guide (UG).
 8. **LFO Box 2/3 destination.** Range printed as `00 - 45` (0-69) but described as 0-68 (DL p.146). The LFO
    destination table (DL p.155-156) has entries 0-23, 32-55 and 64-68 only.
 9. **XA Control.** Range `00 - 07`, five labels (DL p.148). Values 5-7 undefined.
+   **Resolved on hardware (T6):** 5-7 are accepted; MODX meaning A.SW Off / A.SW1 On / A.SW2 On, no audible function.
 10. **Wave Number.** "1 - 4096" stored in 2 bytes with range `00 00 - 1F 7F` and default `00 01` (DL p.148).
     Whether raw value = Wave List No. or No. − 1 is not stated. **(assumed: raw = No.)** User waves: 1-2048.
+    **Confirmed on hardware (T8):** raw = Wave List No.; the device changes raw 0 to 1.
 11. **Sound number → Bank/Program.** The Sound List numbers Drum, Synth and DX sounds 1-2032 continuously
     (DL p.4-28) and Preset banks are MSB 63 / LSB 0-31. The mapping `lsb = (no-1)//128, program = (no-1)%128`
     is **(assumed)**. DrumKit banks (MSB 0x20+p) have no name list at all.
@@ -48,12 +50,18 @@ or User Guide (UG).
 17. **FM operator parameters** (DL p.152): EG Rate 1-4, EG Level 1-4, Keyboard Rate Scaling, Keyboard Level
     Scaling depths, LFO AMD, Level Velocity Sensitivity, Output Level, Feedback Level, **Freq. Coarse (0-31) and
     Fine (0-99)**: no ratio/Hz tables. Marked `"undocumented": true`. Fixed-mode frequency is not documented at all.
+    **Partly resolved (T4, T5; reface DX Reference Manual p.3-4):** Coarse 0/1/2 = ratio 0.50/1.00/2.00, ratio range
+    0.50-31.99, fixed range 1-9772 Hz (fixed ignores the key); level scaling break point is C3; feedback type 0 = saw,
+    1 = square. The coarse/fine step formula is still unknown.
 18. **DX PEG Level** "-48 - 0 - 48 ... +/- 4Oct" (DL p.152): step size between the two is unclear.
+    **Resolved on hardware (T2; reface DX DL p.9):** 1 semitone per step, raw 64 = 0, 76 = +12, 88 = +24.
 19. **DX algorithm diagrams** (DL p.161) are images; the spec has only "Algorithm 1-12".
 20. **AWM filter**: Cutoff 0-255, HPF Cutoff 0-255, Filter Gain 0-255 have no Hz/dB mapping (DL p.150).
 21. **Key-follow percentages**: "Pitch Key Follow Sensitivity", "Filter Cutoff Key Follow", "HPF Cutoff Key Follow"
     are 0-127 for "-200 - +200[%]" (DL p.149-151). The step is not stated (default 0x40 vs 0x60/0x4A suggests a
     non-linear or offset mapping).
+    **Pitch Key Follow resolved (T7, on SYNTH 1; MODX+ Synthesizer Parameter Manual p.10):** linear, 32 steps per
+    100 %, 64 = 0 %, 96 = +100 %. The two filter key follows are still untested.
 22. **Q tables**: "0 - 31 (0.7 - 10.3)" for 3-band Mid Q and element EQ Q; per-step values not listed.
 23. **Curves** "0-4" (Level Sens Key Curve, PEG/FEG Depth Velocity Sensitivity Curve) have no shape description.
 24. **LFO / EG times** (0-127) have no millisecond tables.
@@ -129,3 +137,5 @@ where the two differ. `protocol.json`, `encodings.json`, `docs/flows.md` (1.4 an
     (`01 19 33`, `01 19 30`, `01 10 20`).
 48. **A block left out of a bulk set keeps its old values.** An init FM sound sent without `sound_lfo` read back
     with the previous sound's LFO (`31 49 00`), not the default image. An init sound must include every block.
+49. **DX LFO Wave labels** (DL p.152 lists only Sin/Tri/Saw-Up for 0-6): values 3-6 are Saw Down, Square, S&H 8, S&H
+    (reface DX Data List p.9). **Confirmed on hardware (T1, T3).**

@@ -18363,7 +18363,12 @@
      "values": {
       "kind": "table",
       "table": "waves",
-      "note": "Wave Number 1-4096 (User Wave 1-2048). Whether raw = No. or No. - 1 is not stated; see GAPS."
+      "note": "raw = Wave List No. (1-based, 1-4096; User Wave 1-2048). The device changes raw 0 to 1.",
+      "confirmed": {
+       "source_doc": "SEQTRAK Data List p.148",
+       "test": "T8",
+       "on": "SEQTRAK, 2026-12-16"
+      }
      },
      "source": {
       "page": 148
@@ -18515,9 +18520,17 @@
        "1": "Legato",
        "2": "Key Off",
        "3": "Cycle",
-       "4": "Random"
+       "4": "Random",
+       "5": "A.SW Off",
+       "6": "A.SW1 On",
+       "7": "A.SW2 On"
       },
-      "note": "Range is 00-07 but only five labels are given."
+      "note": "5-7 are accepted and read back, with their MODX meaning; they have no audible function on SEQTRAK.",
+      "confirmed": {
+       "source_doc": "MODX/MODX+ Data List (XA Control)",
+       "test": "T6",
+       "on": "SEQTRAK, 2026-12-16"
+      }
      },
      "source": {
       "page": 148
@@ -19473,9 +19486,15 @@
      "default": 96,
      "values": {
       "kind": "number",
-      "scale": 1,
-      "offset": -64,
-      "text": "-200 - +200[%]: mapping from raw not documented; offset shown is the raw step"
+      "scale": 3.125,
+      "offset": -200,
+      "unit": "%",
+      "text": "Linear, 32 steps per 100 %: 64 = 0 % (every key the same pitch), 96 = +100 %",
+      "confirmed": {
+       "source_doc": "MODX+ Data List and Synthesizer Parameter Manual p.10",
+       "test": "T7 on SYNTH 1",
+       "on": "SEQTRAK, 2026-12-16"
+      }
      },
      "source": {
       "page": 149
@@ -21138,10 +21157,19 @@
      "default": 0,
      "values": {
       "kind": "enum",
-      "map": {
-       "0": "Sin",
-       "1": "Tri",
-       "2": "Saw-Up"
+      "labels": [
+       "Sine",
+       "Triangle",
+       "Saw Up",
+       "Saw Down",
+       "Square",
+       "S&H 8",
+       "S&H"
+      ],
+      "confirmed": {
+       "source_doc": "reface DX Data List p.9",
+       "test": "T1, T3: values 3-6 accepted and audibly correct",
+       "on": "SEQTRAK, 2026-12-16"
       }
      },
      "source": {
@@ -21303,7 +21331,13 @@
       "kind": "number",
       "scale": 1,
       "offset": -64,
-      "text": "-48..+48 = +/- 4 octaves (2 semitones/step? not stated)"
+      "unit": "semitones",
+      "text": "-48..+48 semitones = +/- 4 octaves, 1 semitone per step",
+      "confirmed": {
+       "source_doc": "reface DX Data List p.9, Reference Manual p.9",
+       "test": "T2: raw 76 = +1 octave, 88 = +2 octaves",
+       "on": "SEQTRAK, 2026-12-16"
+      }
      },
      "source": {
       "page": 152
@@ -21323,7 +21357,14 @@
      "values": {
       "kind": "number",
       "scale": 1,
-      "offset": -64
+      "offset": -64,
+      "unit": "semitones",
+      "text": "-48..+48 semitones = +/- 4 octaves, 1 semitone per step",
+      "confirmed": {
+       "source_doc": "reface DX Data List p.9, Reference Manual p.9",
+       "test": "T2: raw 76 = +1 octave, 88 = +2 octaves",
+       "on": "SEQTRAK, 2026-12-16"
+      }
      },
      "source": {
       "page": 152
@@ -21343,7 +21384,14 @@
      "values": {
       "kind": "number",
       "scale": 1,
-      "offset": -64
+      "offset": -64,
+      "unit": "semitones",
+      "text": "-48..+48 semitones = +/- 4 octaves, 1 semitone per step",
+      "confirmed": {
+       "source_doc": "reface DX Data List p.9, Reference Manual p.9",
+       "test": "T2: raw 76 = +1 octave, 88 = +2 octaves",
+       "on": "SEQTRAK, 2026-12-16"
+      }
      },
      "source": {
       "page": 152
@@ -21363,7 +21411,14 @@
      "values": {
       "kind": "number",
       "scale": 1,
-      "offset": -64
+      "offset": -64,
+      "unit": "semitones",
+      "text": "-48..+48 semitones = +/- 4 octaves, 1 semitone per step",
+      "confirmed": {
+       "source_doc": "reface DX Data List p.9, Reference Manual p.9",
+       "test": "T2: raw 76 = +1 octave, 88 = +2 octaves",
+       "on": "SEQTRAK, 2026-12-16"
+      }
      },
      "source": {
       "page": 152
@@ -21644,7 +21699,12 @@
       "scale": 1,
       "offset": 0,
       "undocumented": true,
-      "note": "Data List gives range and default only; no display value or curve."
+      "note": "Depth below the break point C3; with -LIN, notes below C3 fade. No curve values.",
+      "confirmed": {
+       "source_doc": "reface DX Reference Manual p.4",
+       "test": "T5",
+       "on": "SEQTRAK, 2026-12-16"
+      }
      },
      "source": {
       "page": 152
@@ -21666,7 +21726,12 @@
       "scale": 1,
       "offset": 0,
       "undocumented": true,
-      "note": "Data List gives range and default only; no display value or curve."
+      "note": "Depth above the break point C3. No curve values.",
+      "confirmed": {
+       "source_doc": "reface DX Reference Manual p.4",
+       "test": "T5 (break point)",
+       "on": "SEQTRAK, 2026-12-16"
+      }
      },
      "source": {
       "page": 152
@@ -21825,6 +21890,11 @@
       "map": {
        "0": "SAW",
        "1": "SQUARE"
+      },
+      "confirmed": {
+       "source_doc": "SEQTRAK Data List p.152",
+       "test": "T5: 0 = saw, 1 = square by ear",
+       "on": "SEQTRAK, 2026-12-16"
       }
      },
      "source": {
@@ -21913,7 +21983,12 @@
       "scale": 1,
       "offset": 0,
       "undocumented": true,
-      "note": "Freq. Coarse 0-31. Ratio/fixed frequency per value is not documented."
+      "note": "Ratio mode: 0 = 0.50, 1 = 1.00, 2 = 2.00 (confirmed); range 0.50-31.99. Fixed mode: 1-9772 Hz and the pitch ignores the key. The step formula is not documented.",
+      "confirmed": {
+       "source_doc": "reface DX Reference Manual p.3",
+       "test": "T4",
+       "on": "SEQTRAK, 2026-12-16"
+      }
      },
      "source": {
       "page": 152

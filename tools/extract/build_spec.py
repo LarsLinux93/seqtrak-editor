@@ -284,6 +284,39 @@ for blk in ("master_effect", "ad_insertion_a", "sound_insertion_a"):
     OVERRIDES[(blk, 0x43)] = SIDE_CHAIN
 
 # Raw ranges that the byte-wise Range column states too loosely (the Description gives the real limits).
+# Readings from other official Yamaha documents, applied only after a SEQTRAK hardware test confirmed them
+# (Chris, 2026-12-16, tests T1-T8). Each carries "confirmed" with the source document and the test.
+def _hw(source, test):
+    return {"source_doc": source, "test": test, "on": "SEQTRAK, 2026-12-16"}
+OVERRIDES.update({
+ ("dx_common", 0x04): {"kind": "enum", "labels": ["Sine", "Triangle", "Saw Up", "Saw Down", "Square", "S&H 8", "S&H"],
+                       "confirmed": _hw("reface DX Data List p.9", "T1, T3: values 3-6 accepted and audibly correct")},
+ **{("dx_common", o): {"kind": "number", "scale": 1, "offset": -64, "unit": "semitones",
+                        "text": "-48..+48 semitones = +/- 4 octaves, 1 semitone per step",
+                        "confirmed": _hw("reface DX Data List p.9, Reference Manual p.9", "T2: raw 76 = +1 octave, 88 = +2 octaves")}
+    for o in (0x0E, 0x0F, 0x10, 0x11)},
+ ("dx_operator", 0x1A): {"kind": "number", "scale": 1, "offset": 0, "undocumented": True,
+                         "note": "Ratio mode: 0 = 0.50, 1 = 1.00, 2 = 2.00 (confirmed); range 0.50-31.99. Fixed mode: 1-9772 Hz and the pitch ignores the key. The step formula is not documented.",
+                         "confirmed": _hw("reface DX Reference Manual p.3", "T4")},
+ ("dx_operator", 0x0C): {"kind": "number", "scale": 1, "offset": 0, "undocumented": True,
+                         "note": "Depth below the break point C3; with -LIN, notes below C3 fade. No curve values.",
+                         "confirmed": _hw("reface DX Reference Manual p.4", "T5")},
+ ("dx_operator", 0x0D): {"kind": "number", "scale": 1, "offset": 0, "undocumented": True,
+                         "note": "Depth above the break point C3. No curve values.",
+                         "confirmed": _hw("reface DX Reference Manual p.4", "T5 (break point)")},
+ ("dx_operator", 0x15): {"kind": "enum", "map": {"0": "SAW", "1": "SQUARE"},
+                         "confirmed": _hw("SEQTRAK Data List p.152", "T5: 0 = saw, 1 = square by ear")},
+ ("awm_element_osc", 0x0F): {"kind": "enum", "map": {"0": "Normal", "1": "Legato", "2": "Key Off", "3": "Cycle", "4": "Random",
+                             "5": "A.SW Off", "6": "A.SW1 On", "7": "A.SW2 On"},
+                             "note": "5-7 are accepted and read back, with their MODX meaning; they have no audible function on SEQTRAK.",
+                             "confirmed": _hw("MODX/MODX+ Data List (XA Control)", "T6")},
+ ("awm_element_osc", 0x54): {"kind": "number", "scale": 3.125, "offset": -200, "unit": "%",
+                             "text": "Linear, 32 steps per 100 %: 64 = 0 % (every key the same pitch), 96 = +100 %",
+                             "confirmed": _hw("MODX+ Data List and Synthesizer Parameter Manual p.10", "T7 on SYNTH 1")},
+ ("awm_element_osc", 0x03): {"kind": "table", "table": "waves", "note": "raw = Wave List No. (1-based, 1-4096; User Wave 1-2048). The device changes raw 0 to 1.",
+                             "confirmed": _hw("SEQTRAK Data List p.148", "T8")},
+})
+
 RANGE_OVERRIDES = {
  ("system_general", 0x02): [0, 2047], ("project_general", 0x76): [5, 300], ("project_general", 0x7A): [1, 128],
  ("project_general", 0x7C): [70, 186], ("sound_arpeggiator", 0x12): [0, 200], ("sound_arpeggiator", 0x14): [0, 200],
