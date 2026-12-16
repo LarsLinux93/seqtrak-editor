@@ -120,3 +120,12 @@ where the two differ. `protocol.json`, `encodings.json`, `docs/flows.md` (1.4 an
     (data starting `00 03 00 nn`, nn = chunk index). The payload looks like a list of sound entries with packed
     names and tags. Neither the Data List nor the User Guide mentions high byte `0C`: programs should ignore these
     messages.
+46. **Receipt after a bulk set (undocumented).** After the footer `12 02 09`, the SEQTRAK sent a bulk at `01 20 00`
+    with 6 data bytes `00 12 02 09 00 00`: `F0 43 00 7F 1C 00 0A 0C 01 20 00 00 12 02 09 00 00 36 F7`. It repeats
+    the footer address, so it looks like a receipt with a status byte (`00` probably means OK). The checksum
+    follows #35. The meaning of the bytes is a guess.
+47. **Parameter Change echoes after a bulk set.** With SysEx transmit On, the SEQTRAK then sent many Parameter
+    Changes for the received values, including addresses with high byte `01` that are not documented
+    (`01 19 33`, `01 19 30`, `01 10 20`).
+48. **A block left out of a bulk set keeps its old values.** An init FM sound sent without `sound_lfo` read back
+    with the previous sound's LFO (`31 49 00`), not the default image. An init sound must include every block.

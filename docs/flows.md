@@ -173,8 +173,12 @@ Parameters that depend on others:
    2. Format Version `00 7F 00` with 4 data bytes. Their meaning is undocumented; a SEQTRAK sends `01 01 00 00`
       (GAPS.md #37). Prefer the bytes received from the same SEQTRAK (flow 3):
       `F0 43 00 7F 1C 00 08 0C 00 7F 00 01 01 00 00 73 F7`.
-   3. One Bulk Dump per block and element/operator, addressed with part `p`.
+   3. One Bulk Dump per block and element/operator, addressed with part `p`. Send every block of the engine,
+      `sound_lfo` included: a block left out keeps the previous sound's values (GAPS.md #48).
    4. Bulk Footer `12 02 pp`.
+   5. The SEQTRAK answers with an undocumented bulk at `01 20 00` that repeats the footer address, for example
+      `F0 43 00 7F 1C 00 0A 0C 01 20 00 00 12 02 09 00 00 36 F7` (GAPS.md #46). Treat it as a receipt, not
+      as part of the sound. With SysEx transmit On, Parameter Changes for the new values may follow (GAPS.md #47).
 7. Read the sound back (flow 3) and compare it with what was sent.
 
 Example dump (FM `dx_common` at defaults, block address `48 09 00`, 24 data bytes):
