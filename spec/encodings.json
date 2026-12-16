@@ -1,0 +1,36 @@
+{
+ "encodings": {
+  "u7": {
+   "bytes": 1,
+   "description": "One data byte, value 0-127."
+  },
+  "u14_7bit": {
+   "bytes": 2,
+   "description": "Two data bytes, 7 bits each, most significant first: value = (b0 << 7) | b1. Data List wording: '1st bit6-0 -> bit13-7, 2nd bit6-0 -> bit6-0'."
+  },
+  "pair_msb_lsb": {
+   "bytes": 2,
+   "description": "Two independent 7-bit bytes (MSB, LSB) that together name an item, e.g. an effect type. Not combined arithmetically."
+  },
+  "u8_nibbles": {
+   "bytes": 2,
+   "description": "Two bytes carrying 4 bits each, most significant first: value = (b0 << 4) | b1 (8-bit result)."
+  },
+  "u16_nibbles": {
+   "bytes": 4,
+   "description": "Four bytes carrying 4 bits each, most significant first: value = (b0<<12)|(b1<<8)|(b2<<4)|b3."
+  },
+  "u24_7bit": {
+   "bytes": 4,
+   "description": "Four bytes: b0 carries bits 23-21 (3 bits), b1..b3 carry 7 bits each: value = (b0<<21)|(b1<<14)|(b2<<7)|b3."
+  },
+  "bitfield7": {
+   "bytes": 1,
+   "description": "One data byte whose bits are independent flags; see 'values.bits'."
+  },
+  "ascii7_char": {
+   "bytes": 1,
+   "description": "One character of a name. The Data List says 'UTF8 (7-bit encoded)' without further detail; see GAPS.md."
+  }
+ }
+}

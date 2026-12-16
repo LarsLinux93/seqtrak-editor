@@ -1,0 +1,79 @@
+{
+ "description": "A Sound is everything a track's sound consists of. Read it with a Dump Request to 11 02 p (edit buffer of part p); store it with a bulk set Header 11 mm nn ... Footer 12 mm nn.",
+ "engines": {
+  "awm2": {
+   "parts": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "label": "Drum tracks 1-7 and SYNTH 1/2 (AWM2 sample playback, up to 8 elements)",
+   "blocks": [
+    "sound_name",
+    "sound_general",
+    "sound_insertion_a",
+    "sound_insertion_b",
+    "sound_lfo",
+    "sound_arpeggiator*",
+    "awm_element_osc[e=0..7]",
+    "awm_element_filter[e=0..7]"
+   ]
+  },
+  "fm": {
+   "parts": [
+    9
+   ],
+   "label": "DX track (4-operator FM)",
+   "blocks": [
+    "sound_name",
+    "sound_general",
+    "sound_insertion_a",
+    "sound_insertion_b",
+    "sound_arpeggiator",
+    "dx_common",
+    "dx_operator[o=0..3]"
+   ]
+  },
+  "sampler": {
+   "parts": [
+    10
+   ],
+   "label": "SAMPLER track (AWM2 elements on user waves)",
+   "blocks": [
+    "sound_name",
+    "sound_general",
+    "sound_insertion_a",
+    "sound_insertion_b",
+    "sound_lfo",
+    "awm_element_osc[e=0..6]",
+    "awm_element_filter[e=0..6]",
+    "sampler_sample[e=0..6]"
+   ]
+  }
+ },
+ "block_order": [
+  "format_version",
+  "sound_name",
+  "sound_general",
+  "sound_insertion_a",
+  "sound_insertion_b",
+  "sound_lfo",
+  "sound_arpeggiator",
+  "awm_element_osc",
+  "awm_element_filter",
+  "dx_common",
+  "dx_operator",
+  "sampler_sample"
+ ],
+ "notes": [
+  "sound_arpeggiator exists only for parts 7-9 (Data List p.119); its own table says part 0-9 (see GAPS).",
+  "Edit buffer: only blocks for part p == nn are accepted. User memory: blocks are addressed as part 0.",
+  "An init patch is built from each parameter's 'default' in address_map.json."
+ ]
+}

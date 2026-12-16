@@ -1,0 +1,133 @@
+{
+ "source": "Data List p.59",
+ "presets": [
+  {
+   "no": 1,
+   "name": "Off",
+   "type": "-",
+   "key_mode": "-",
+   "octave": "-",
+   "page": 59
+  },
+  {
+   "no": 2,
+   "name": "Up",
+   "type": "Up",
+   "key_mode": "Sort",
+   "octave": "0",
+   "page": 59
+  },
+  {
+   "no": 3,
+   "name": "Up 2Octave",
+   "type": "Up",
+   "key_mode": "Sort",
+   "octave": "+1",
+   "page": 59
+  },
+  {
+   "no": 4,
+   "name": "Down",
+   "type": "Down",
+   "key_mode": "Sort",
+   "octave": "0",
+   "page": 59
+  },
+  {
+   "no": 5,
+   "name": "Down 2Octave",
+   "type": "Down",
+   "key_mode": "Sort",
+   "octave": "+1",
+   "page": 59
+  },
+  {
+   "no": 6,
+   "name": "Random",
+   "type": "Random",
+   "key_mode": "Sort",
+   "octave": "0",
+   "page": 59
+  },
+  {
+   "no": 7,
+   "name": "Random 2Octave",
+   "type": "Random",
+   "key_mode": "Sort",
+   "octave": "+1",
+   "page": 59
+  },
+  {
+   "no": 8,
+   "name": "Up / Down A",
+   "type": "Up Down 1",
+   "key_mode": "Sort",
+   "octave": "0",
+   "page": 59
+  },
+  {
+   "no": 9,
+   "name": "Up / Down A 2Octave",
+   "type": "Up Down 1",
+   "key_mode": "Sort",
+   "octave": "+1",
+   "page": 59
+  },
+  {
+   "no": 10,
+   "name": "Up / Down B",
+   "type": "Up Down 2",
+   "key_mode": "Sort",
+   "octave": "0",
+   "page": 59
+  },
+  {
+   "no": 11,
+   "name": "Up / Down B 2Octave",
+   "type": "Up Down 2",
+   "key_mode": "Sort",
+   "octave": "+1",
+   "page": 59
+  },
+  {
+   "no": 12,
+   "name": "Thumb Up",
+   "type": "Slap & Pop",
+   "key_mode": "Sort",
+   "octave": "0",
+   "page": 59
+  },
+  {
+   "no": 13,
+   "name": "Unison",
+   "type": "Unison",
+   "key_mode": "Sort",
+   "octave": "0",
+   "page": 59
+  },
+  {
+   "no": 14,
+   "name": "Chord 1",
+   "type": "Rhythm 1",
+   "key_mode": "Sort",
+   "octave": "0",
+   "page": 59
+  },
+  {
+   "no": 15,
+   "name": "Chord 2",
+   "type": "Rhythm 2",
+   "key_mode": "Sort",
+   "octave": "0",
+   "page": 59
+  },
+  {
+   "no": 16,
+   "name": "As Played",
+   "type": "Up",
+   "key_mode": "Thru",
+   "octave": "0",
+   "page": 59
+  }
+ ]
+}

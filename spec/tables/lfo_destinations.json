@@ -1,0 +1,557 @@
+{
+ "source": "Data List pp.155-156",
+ "destinations": [
+  {
+   "no": 0,
+   "name": "Insertion Effect A Parameter 1",
+   "group": "Common Parameter",
+   "awm_part": true,
+   "dx_part": true,
+   "page": 155
+  },
+  {
+   "no": 1,
+   "name": "Insertion Effect A Parameter 2",
+   "group": "Common Parameter",
+   "awm_part": true,
+   "dx_part": true,
+   "page": 155
+  },
+  {
+   "no": 2,
+   "name": "Insertion Effect A Parameter 3",
+   "group": "Common Parameter",
+   "awm_part": true,
+   "dx_part": true,
+   "page": 155
+  },
+  {
+   "no": 3,
+   "name": "Insertion Effect A Parameter 4",
+   "group": "Common Parameter",
+   "awm_part": true,
+   "dx_part": true,
+   "page": 155
+  },
+  {
+   "no": 4,
+   "name": "Insertion Effect A Parameter 5",
+   "group": "Common Parameter",
+   "awm_part": true,
+   "dx_part": true,
+   "page": 155
+  },
+  {
+   "no": 5,
+   "name": "Insertion Effect A Parameter 6",
+   "group": "Common Parameter",
+   "awm_part": true,
+   "dx_part": true,
+   "page": 155
+  },
+  {
+   "no": 6,
+   "name": "Insertion Effect A Parameter 7",
+   "group": "Common Parameter",
+   "awm_part": true,
+   "dx_part": true,
+   "page": 155
+  },
+  {
+   "no": 7,
+   "name": "Insertion Effect A Parameter 8",
+   "group": "Common Parameter",
+   "awm_part": true,
+   "dx_part": true,
+   "page": 155
+  },
+  {
+   "no": 8,
+   "name": "Insertion Effect A Parameter 9",
+   "group": "Common Parameter",
+   "awm_part": true,
+   "dx_part": true,
+   "page": 155
+  },
+  {
+   "no": 9,
+   "name": "Insertion Effect A Parameter 10",
+   "group": "Common Parameter",
+   "awm_part": true,
+   "dx_part": true,
+   "page": 155
+  },
+  {
+   "no": 10,
+   "name": "Insertion Effect A Parameter 11",
+   "group": "Common Parameter",
+   "awm_part": true,
+   "dx_part": true,
+   "page": 155
+  },
+  {
+   "no": 11,
+   "name": "Insertion Effect A Parameter 12",
+   "group": "Common Parameter",
+   "awm_part": true,
+   "dx_part": true,
+   "page": 155
+  },
+  {
+   "no": 12,
+   "name": "Insertion Effect A Parameter 13",
+   "group": "Common Parameter",
+   "awm_part": true,
+   "dx_part": true,
+   "page": 155
+  },
+  {
+   "no": 13,
+   "name": "Insertion Effect A Parameter 14",
+   "group": "Common Parameter",
+   "awm_part": true,
+   "dx_part": true,
+   "page": 155
+  },
+  {
+   "no": 14,
+   "name": "Insertion Effect A Parameter 15",
+   "group": "Common Parameter",
+   "awm_part": true,
+   "dx_part": true,
+   "page": 155
+  },
+  {
+   "no": 15,
+   "name": "Insertion Effect A Parameter 16",
+   "group": "Common Parameter",
+   "awm_part": true,
+   "dx_part": true,
+   "page": 155
+  },
+  {
+   "no": 16,
+   "name": "Insertion Effect A Parameter 17",
+   "group": "Common Parameter",
+   "awm_part": true,
+   "dx_part": true,
+   "page": 155
+  },
+  {
+   "no": 17,
+   "name": "Insertion Effect A Parameter 18",
+   "group": "Common Parameter",
+   "awm_part": true,
+   "dx_part": true,
+   "page": 155
+  },
+  {
+   "no": 18,
+   "name": "Insertion Effect A Parameter 19",
+   "group": "Common Parameter",
+   "awm_part": true,
+   "dx_part": true,
+   "page": 155
+  },
+  {
+   "no": 19,
+   "name": "Insertion Effect A Parameter 20",
+   "group": "Common Parameter",
+   "awm_part": true,
+   "dx_part": true,
+   "page": 155
+  },
+  {
+   "no": 20,
+   "name": "Insertion Effect A Parameter 21",
+   "group": "Common Parameter",
+   "awm_part": true,
+   "dx_part": true,
+   "page": 155
+  },
+  {
+   "no": 21,
+   "name": "Insertion Effect A Parameter 22",
+   "group": "Common Parameter",
+   "awm_part": true,
+   "dx_part": true,
+   "page": 155
+  },
+  {
+   "no": 22,
+   "name": "Insertion Effect A Parameter 23",
+   "group": "Common Parameter",
+   "awm_part": true,
+   "dx_part": true,
+   "page": 155
+  },
+  {
+   "no": 23,
+   "name": "Insertion Effect A Parameter 24",
+   "group": "Common Parameter",
+   "awm_part": true,
+   "dx_part": true,
+   "page": 155
+  },
+  {
+   "no": 24,
+   "name": "reserved",
+   "group": "Common Parameter",
+   "awm_part": false,
+   "dx_part": false,
+   "page": 155
+  },
+  {
+   "no": 25,
+   "name": "reserved",
+   "group": "Common Parameter",
+   "awm_part": false,
+   "dx_part": false,
+   "page": 155
+  },
+  {
+   "no": 26,
+   "name": "reserved",
+   "group": "Common Parameter",
+   "awm_part": false,
+   "dx_part": false,
+   "page": 155
+  },
+  {
+   "no": 27,
+   "name": "reserved",
+   "group": "Common Parameter",
+   "awm_part": false,
+   "dx_part": false,
+   "page": 155
+  },
+  {
+   "no": 28,
+   "name": "reserved",
+   "group": "Common Parameter",
+   "awm_part": false,
+   "dx_part": false,
+   "page": 155
+  },
+  {
+   "no": 29,
+   "name": "reserved",
+   "group": "Common Parameter",
+   "awm_part": false,
+   "dx_part": false,
+   "page": 155
+  },
+  {
+   "no": 30,
+   "name": "reserved",
+   "group": "Common Parameter",
+   "awm_part": false,
+   "dx_part": false,
+   "page": 155
+  },
+  {
+   "no": 31,
+   "name": "reserved",
+   "group": "Common Parameter",
+   "awm_part": false,
+   "dx_part": false,
+   "page": 155
+  },
+  {
+   "no": 32,
+   "name": "Insertion Effect B Parameter 1",
+   "group": "Common Parameter",
+   "awm_part": true,
+   "dx_part": true,
+   "page": 155
+  },
+  {
+   "no": 33,
+   "name": "Insertion Effect B Parameter 2",
+   "group": "Common Parameter",
+   "awm_part": true,
+   "dx_part": true,
+   "page": 155
+  },
+  {
+   "no": 34,
+   "name": "Insertion Effect B Parameter 3",
+   "group": "Common Parameter",
+   "awm_part": true,
+   "dx_part": true,
+   "page": 155
+  },
+  {
+   "no": 35,
+   "name": "Insertion Effect B Parameter 4",
+   "group": "Common Parameter",
+   "awm_part": true,
+   "dx_part": true,
+   "page": 155
+  },
+  {
+   "no": 36,
+   "name": "Insertion Effect B Parameter 5",
+   "group": "Common Parameter",
+   "awm_part": true,
+   "dx_part": true,
+   "page": 155
+  },
+  {
+   "no": 37,
+   "name": "Insertion Effect B Parameter 6",
+   "group": "Common Parameter",
+   "awm_part": true,
+   "dx_part": true,
+   "page": 155
+  },
+  {
+   "no": 38,
+   "name": "Insertion Effect B Parameter 7",
+   "group": "Common Parameter",
+   "awm_part": true,
+   "dx_part": true,
+   "page": 155
+  },
+  {
+   "no": 39,
+   "name": "Insertion Effect B Parameter 8",
+   "group": "Common Parameter",
+   "awm_part": true,
+   "dx_part": true,
+   "page": 155
+  },
+  {
+   "no": 40,
+   "name": "Insertion Effect B Parameter 9",
+   "group": "Common Parameter",
+   "awm_part": true,
+   "dx_part": true,
+   "page": 155
+  },
+  {
+   "no": 41,
+   "name": "Insertion Effect B Parameter 10",
+   "group": "Common Parameter",
+   "awm_part": true,
+   "dx_part": true,
+   "page": 155
+  },
+  {
+   "no": 42,
+   "name": "Insertion Effect B Parameter 11",
+   "group": "Common Parameter",
+   "awm_part": true,
+   "dx_part": true,
+   "page": 155
+  },
+  {
+   "no": 43,
+   "name": "Insertion Effect B Parameter 12",
+   "group": "Common Parameter",
+   "awm_part": true,
+   "dx_part": true,
+   "page": 155
+  },
+  {
+   "no": 44,
+   "name": "Insertion Effect B Parameter 13",
+   "group": "Common Parameter",
+   "awm_part": true,
+   "dx_part": true,
+   "page": 155
+  },
+  {
+   "no": 45,
+   "name": "Insertion Effect B Parameter 14",
+   "group": "Common Parameter",
+   "awm_part": true,
+   "dx_part": true,
+   "page": 155
+  },
+  {
+   "no": 46,
+   "name": "Insertion Effect B Parameter 15",
+   "group": "Common Parameter",
+   "awm_part": true,
+   "dx_part": true,
+   "page": 155
+  },
+  {
+   "no": 47,
+   "name": "Insertion Effect B Parameter 16",
+   "group": "Common Parameter",
+   "awm_part": true,
+   "dx_part": true,
+   "page": 155
+  },
+  {
+   "no": 48,
+   "name": "Insertion Effect B Parameter 17",
+   "group": "Common Parameter",
+   "awm_part": true,
+   "dx_part": true,
+   "page": 155
+  },
+  {
+   "no": 49,
+   "name": "Insertion Effect B Parameter 18",
+   "group": "Common Parameter",
+   "awm_part": true,
+   "dx_part": true,
+   "page": 155
+  },
+  {
+   "no": 50,
+   "name": "Insertion Effect B Parameter 19",
+   "group": "Common Parameter",
+   "awm_part": true,
+   "dx_part": true,
+   "page": 155
+  },
+  {
+   "no": 51,
+   "name": "Insertion Effect B Parameter 20",
+   "group": "Common Parameter",
+   "awm_part": true,
+   "dx_part": true,
+   "page": 155
+  },
+  {
+   "no": 52,
+   "name": "Insertion Effect B Parameter 21",
+   "group": "Common Parameter",
+   "awm_part": true,
+   "dx_part": true,
+   "page": 155
+  },
+  {
+   "no": 53,
+   "name": "Insertion Effect B Parameter 22",
+   "group": "Common Parameter",
+   "awm_part": true,
+   "dx_part": true,
+   "page": 155
+  },
+  {
+   "no": 54,
+   "name": "Insertion Effect B Parameter 23",
+   "group": "Common Parameter",
+   "awm_part": true,
+   "dx_part": true,
+   "page": 155
+  },
+  {
+   "no": 55,
+   "name": "Insertion Effect B Parameter 24",
+   "group": "Common Parameter",
+   "awm_part": true,
+   "dx_part": true,
+   "page": 155
+  },
+  {
+   "no": 56,
+   "name": "reserved",
+   "group": "Common Parameter",
+   "awm_part": false,
+   "dx_part": false,
+   "page": 155
+  },
+  {
+   "no": 57,
+   "name": "reserved",
+   "group": "Common Parameter",
+   "awm_part": false,
+   "dx_part": false,
+   "page": 155
+  },
+  {
+   "no": 58,
+   "name": "reserved",
+   "group": "Common Parameter",
+   "awm_part": false,
+   "dx_part": false,
+   "page": 155
+  },
+  {
+   "no": 59,
+   "name": "reserved",
+   "group": "Common Parameter",
+   "awm_part": false,
+   "dx_part": false,
+   "page": 155
+  },
+  {
+   "no": 60,
+   "name": "reserved",
+   "group": "Common Parameter",
+   "awm_part": false,
+   "dx_part": false,
+   "page": 155
+  },
+  {
+   "no": 61,
+   "name": "reserved",
+   "group": "Common Parameter",
+   "awm_part": false,
+   "dx_part": false,
+   "page": 155
+  },
+  {
+   "no": 62,
+   "name": "reserved",
+   "group": "Common Parameter",
+   "awm_part": false,
+   "dx_part": false,
+   "page": 155
+  },
+  {
+   "no": 63,
+   "name": "reserved",
+   "group": "Common Parameter",
+   "awm_part": false,
+   "dx_part": false,
+   "page": 155
+  },
+  {
+   "no": 64,
+   "name": "Element Level",
+   "group": "Drum/Synth/SAMPLER Parameter",
+   "awm_part": true,
+   "dx_part": false,
+   "page": 156
+  },
+  {
+   "no": 65,
+   "name": "Element Pitch",
+   "group": "Drum/Synth/SAMPLER Parameter",
+   "awm_part": true,
+   "dx_part": false,
+   "page": 156
+  },
+  {
+   "no": 66,
+   "name": "Element Filter Cutoff",
+   "group": "Drum/Synth/SAMPLER Parameter",
+   "awm_part": true,
+   "dx_part": false,
+   "page": 156
+  },
+  {
+   "no": 67,
+   "name": "Element Filter Resonance/Width",
+   "group": "Drum/Synth/SAMPLER Parameter",
+   "awm_part": true,
+   "dx_part": false,
+   "page": 156
+  },
+  {
+   "no": 68,
+   "name": "Element Pan",
+   "group": "Drum/Synth/SAMPLER Parameter",
+   "awm_part": true,
+   "dx_part": false,
+   "page": 156
+  }
+ ]
+}
