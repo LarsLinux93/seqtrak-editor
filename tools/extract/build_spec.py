@@ -62,8 +62,9 @@ def mid_expr(tmpl):
     a, va = part(hi, 4); b, vb = part(lo, 0)
     const = a | b
     terms = [t for t in (va, vb) if t]
-    if not terms: return {"const": const, "expr": f"0x{const:02X}"}
-    return {"const": const, "expr": ' | '.join(([f"0x{const:02X}"] if const else []) + terms)}
+    vars_ = [{"name": c, "shift": sh} for c, sh in ((hi, 4), (lo, 0)) if not re.fullmatch(r'[0-9A-F]', c)]
+    expr = f"0x{const:02X}" if not terms else ' | '.join(([f"0x{const:02X}"] if const else []) + terms)
+    return {"const": const, "vars": vars_, "expr": expr}
 
 # ---------------------------------------------------------------- encodings
 ENCODINGS = OrderedDict([
@@ -409,7 +410,7 @@ def build_address_map(rows):
             seen[p['id']] = 1
         mx = mid_expr(m)
         blocks_out.append(OrderedDict([("id", bid), ("title", title), ("group", group),
-            ("address", {"high": int(h, 16), "mid": mx["expr"], "mid_const": mx["const"], "low_base": 0}),
+            ("address", {"high": int(h, 16), "mid": {"const": mx["const"], "vars": mx["vars"], "expr": mx["expr"]}, "low": 0}),
             ("index", idx), ("size", size), ("bulk_byte_count", size + 4),
             ("pages", sorted({x['page'] for x in rs})), ("params", params)]))
     return blocks_out, unresolved
@@ -477,7 +478,7 @@ def main():
     blocks, unresolved = build_address_map(rows)
     os.makedirs(out, exist_ok=True)
     am = OrderedDict([("$schema", "./schema/address_map.schema.json"), ("spec_version", "0.1.0"), ("source", SRC),
-                      ("address_rule", "address = [high, mid, low_base + offset]; mid is computed from 'address.mid' with the block's index variables"),
+                      ("address_rule", "SysEx address of a parameter = [address.high, mid, address.low + offset], where mid = address.mid.const OR'ed with each index variable shifted left by its 'shift'."),
                       ("blocks", blocks)])
     with open(os.path.join(out, "address_map.json"), "w") as f: json.dump(am, f, ensure_ascii=False, indent=1); f.write("\n")
     with open(os.path.join(out, "encodings.json"), "w") as f: json.dump({"encodings": ENCODINGS}, f, ensure_ascii=False, indent=1); f.write("\n")

@@ -2,7 +2,7 @@
  "$schema": "./schema/address_map.schema.json",
  "spec_version": "0.1.0",
  "source": "SEQTRAK Data List, OS V2.00 (SEQTRAK_data_list_En_D0.pdf, published 01/2026)",
- "address_rule": "address = [high, mid, low_base + offset]; mid is computed from 'address.mid' with the block's index variables",
+ "address_rule": "SysEx address of a parameter = [address.high, mid, address.low + offset], where mid = address.mid.const OR'ed with each index variable shifted left by its 'shift'.",
  "blocks": [
   {
    "id": "system_general",
@@ -10,9 +10,12 @@
    "group": "System",
    "address": {
     "high": 0,
-    "mid": "0x00",
-    "mid_const": 0,
-    "low_base": 0
+    "mid": {
+     "const": 0,
+     "vars": [],
+     "expr": "0x00"
+    },
+    "low": 0
    },
    "index": {},
    "size": 48,
@@ -939,9 +942,12 @@
    "group": "Project",
    "address": {
     "high": 48,
-    "mid": "0x40",
-    "mid_const": 64,
-    "low_base": 0
+    "mid": {
+     "const": 64,
+     "vars": [],
+     "expr": "0x40"
+    },
+    "low": 0
    },
    "index": {},
    "size": 128,
@@ -1236,9 +1242,12 @@
    "group": "Project",
    "address": {
     "high": 48,
-    "mid": "0x41",
-    "mid_const": 65,
-    "low_base": 0
+    "mid": {
+     "const": 65,
+     "vars": [],
+     "expr": "0x41"
+    },
+    "low": 0
    },
    "index": {},
    "size": 71,
@@ -1861,9 +1870,12 @@
    "group": "Project",
    "address": {
     "high": 48,
-    "mid": "0x42",
-    "mid_const": 66,
-    "low_base": 0
+    "mid": {
+     "const": 66,
+     "vars": [],
+     "expr": "0x42"
+    },
+    "low": 0
    },
    "index": {},
    "size": 72,
@@ -2504,9 +2516,17 @@
    "group": "Project",
    "address": {
     "high": 48,
-    "mid": "0x40 | n",
-    "mid_const": 64,
-    "low_base": 0
+    "mid": {
+     "const": 64,
+     "vars": [
+      {
+       "name": "n",
+       "shift": 0
+      }
+     ],
+     "expr": "0x40 | n"
+    },
+    "low": 0
    },
    "index": {
     "n": {
@@ -3146,9 +3166,12 @@
    "group": "Project",
    "address": {
     "high": 48,
-    "mid": "0x47",
-    "mid_const": 71,
-    "low_base": 0
+    "mid": {
+     "const": 71,
+     "vars": [],
+     "expr": "0x47"
+    },
+    "low": 0
    },
    "index": {},
    "size": 21,
@@ -3538,9 +3561,12 @@
    "group": "Project",
    "address": {
     "high": 48,
-    "mid": "0x49",
-    "mid_const": 73,
-    "low_base": 0
+    "mid": {
+     "const": 73,
+     "vars": [],
+     "expr": "0x49"
+    },
+    "low": 0
    },
    "index": {},
    "size": 68,
@@ -4144,9 +4170,12 @@
    "group": "Project",
    "address": {
     "high": 48,
-    "mid": "0x4A",
-    "mid_const": 74,
-    "low_base": 0
+    "mid": {
+     "const": 74,
+     "vars": [],
+     "expr": "0x4A"
+    },
+    "low": 0
    },
    "index": {},
    "size": 68,
@@ -4706,9 +4735,12 @@
    "group": "Project",
    "address": {
     "high": 48,
-    "mid": "0x4B",
-    "mid_const": 75,
-    "low_base": 0
+    "mid": {
+     "const": 75,
+     "vars": [],
+     "expr": "0x4B"
+    },
+    "low": 0
    },
    "index": {},
    "size": 24,
@@ -5119,9 +5151,12 @@
    "group": "Project",
    "address": {
     "high": 48,
-    "mid": "0x4C",
-    "mid_const": 76,
-    "low_base": 0
+    "mid": {
+     "const": 76,
+     "vars": [],
+     "expr": "0x4C"
+    },
+    "low": 0
    },
    "index": {},
    "size": 24,
@@ -5295,9 +5330,12 @@
    "group": "Project",
    "address": {
     "high": 48,
-    "mid": "0x4D",
-    "mid_const": 77,
-    "low_base": 0
+    "mid": {
+     "const": 77,
+     "vars": [],
+     "expr": "0x4D"
+    },
+    "low": 0
    },
    "index": {},
    "size": 128,
@@ -6379,9 +6417,17 @@
    "group": "Project",
    "address": {
     "high": 48,
-    "mid": "0x50 | p",
-    "mid_const": 80,
-    "low_base": 0
+    "mid": {
+     "const": 80,
+     "vars": [
+      {
+       "name": "p",
+       "shift": 0
+      }
+     ],
+     "expr": "0x50 | p"
+    },
+    "low": 0
    },
    "index": {
     "p": {
@@ -6900,9 +6946,17 @@
    "group": "Project",
    "address": {
     "high": 48,
-    "mid": "0x60 | p",
-    "mid_const": 96,
-    "low_base": 0
+    "mid": {
+     "const": 96,
+     "vars": [
+      {
+       "name": "p",
+       "shift": 0
+      }
+     ],
+     "expr": "0x60 | p"
+    },
+    "low": 0
    },
    "index": {
     "p": {
@@ -10513,9 +10567,17 @@
    "group": "Project",
    "address": {
     "high": 48,
-    "mid": "0x70 | p",
-    "mid_const": 112,
-    "low_base": 0
+    "mid": {
+     "const": 112,
+     "vars": [
+      {
+       "name": "p",
+       "shift": 0
+      }
+     ],
+     "expr": "0x70 | p"
+    },
+    "low": 0
    },
    "index": {
     "p": {
@@ -14126,9 +14188,17 @@
    "group": "Sound",
    "address": {
     "high": 49,
-    "mid": "p",
-    "mid_const": 0,
-    "low_base": 0
+    "mid": {
+     "const": 0,
+     "vars": [
+      {
+       "name": "p",
+       "shift": 0
+      }
+     ],
+     "expr": "p"
+    },
+    "low": 0
    },
    "index": {
     "p": {
@@ -14183,9 +14253,17 @@
    "group": "Sound",
    "address": {
     "high": 49,
-    "mid": "0x10 | p",
-    "mid_const": 16,
-    "low_base": 0
+    "mid": {
+     "const": 16,
+     "vars": [
+      {
+       "name": "p",
+       "shift": 0
+      }
+     ],
+     "expr": "0x10 | p"
+    },
+    "low": 0
    },
    "index": {
     "p": {
@@ -15640,9 +15718,17 @@
    "group": "Sound",
    "address": {
     "high": 49,
-    "mid": "0x20 | p",
-    "mid_const": 32,
-    "low_base": 0
+    "mid": {
+     "const": 32,
+     "vars": [
+      {
+       "name": "p",
+       "shift": 0
+      }
+     ],
+     "expr": "0x20 | p"
+    },
+    "low": 0
    },
    "index": {
     "p": {
@@ -16245,9 +16331,17 @@
    "group": "Sound",
    "address": {
     "high": 49,
-    "mid": "0x30 | p",
-    "mid_const": 48,
-    "low_base": 0
+    "mid": {
+     "const": 48,
+     "vars": [
+      {
+       "name": "p",
+       "shift": 0
+      }
+     ],
+     "expr": "0x30 | p"
+    },
+    "low": 0
    },
    "index": {
     "p": {
@@ -16799,9 +16893,17 @@
    "group": "Sound",
    "address": {
     "high": 49,
-    "mid": "0x40 | p",
-    "mid_const": 64,
-    "low_base": 0
+    "mid": {
+     "const": 64,
+     "vars": [
+      {
+       "name": "p",
+       "shift": 0
+      }
+     ],
+     "expr": "0x40 | p"
+    },
+    "low": 0
    },
    "index": {
     "p": {
@@ -17616,9 +17718,17 @@
    "group": "Sound",
    "address": {
     "high": 49,
-    "mid": "0x50 | p",
-    "mid_const": 80,
-    "low_base": 0
+    "mid": {
+     "const": 80,
+     "vars": [
+      {
+       "name": "p",
+       "shift": 0
+      }
+     ],
+     "expr": "0x50 | p"
+    },
+    "low": 0
    },
    "index": {
     "p": {
@@ -18044,9 +18154,21 @@
    "group": "Sound",
    "address": {
     "high": 65,
-    "mid": "(e << 4) | p",
-    "mid_const": 0,
-    "low_base": 0
+    "mid": {
+     "const": 0,
+     "vars": [
+      {
+       "name": "e",
+       "shift": 4
+      },
+      {
+       "name": "p",
+       "shift": 0
+      }
+     ],
+     "expr": "(e << 4) | p"
+    },
+    "low": 0
    },
    "index": {
     "e": {
@@ -19675,9 +19797,21 @@
    "group": "Sound",
    "address": {
     "high": 66,
-    "mid": "(e << 4) | p",
-    "mid_const": 0,
-    "low_base": 0
+    "mid": {
+     "const": 0,
+     "vars": [
+      {
+       "name": "e",
+       "shift": 4
+      },
+      {
+       "name": "p",
+       "shift": 0
+      }
+     ],
+     "expr": "(e << 4) | p"
+    },
+    "low": 0
    },
    "index": {
     "e": {
@@ -20838,9 +20972,12 @@
    "group": "Sound",
    "address": {
     "high": 72,
-    "mid": "0x09",
-    "mid_const": 9,
-    "low_base": 0
+    "mid": {
+     "const": 9,
+     "vars": [],
+     "expr": "0x09"
+    },
+    "low": 0
    },
    "index": {},
    "size": 24,
@@ -21143,9 +21280,17 @@
    "group": "Sound",
    "address": {
     "high": 73,
-    "mid": "0x09 | (o << 4)",
-    "mid_const": 9,
-    "low_base": 0
+    "mid": {
+     "const": 9,
+     "vars": [
+      {
+       "name": "o",
+       "shift": 4
+      }
+     ],
+     "expr": "0x09 | (o << 4)"
+    },
+    "low": 0
    },
    "index": {
     "o": {
@@ -21725,9 +21870,17 @@
    "group": "Sampler",
    "address": {
     "high": 80,
-    "mid": "0x0A | (e << 4)",
-    "mid_const": 10,
-    "low_base": 0
+    "mid": {
+     "const": 10,
+     "vars": [
+      {
+       "name": "e",
+       "shift": 4
+      }
+     ],
+     "expr": "0x0A | (e << 4)"
+    },
+    "low": 0
    },
    "index": {
     "e": {
