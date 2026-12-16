@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SEQTRAK sound test page</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <header>
+    <h1>SEQTRAK sound test page</h1>
+    <p class="sub">AWM2 and FM sound parameters over SysEx, driven by <code>/spec</code>. A test tool, not the editor.</p>
+  </header>
+
+  <section class="panel" id="connection">
+    <h2>1. Connect</h2>
+    <div class="row">
+      <button id="btn-midi">Enable MIDI</button>
+      <label>In <select id="sel-in"></select></label>
+      <label>Out <select id="sel-out"></select></label>
+      <label title="Low nibble of the 3rd SysEx byte. The Data List does not say which one the SEQTRAK answers to; 0 is the usual Yamaha default.">Device no.
+        <input id="inp-device" type="number" min="0" max="15" value="0"></label>
+      <label title="Which bytes the bulk checksum covers. Received dumps are checked both ways and the result is shown.">Checksum
+        <select id="sel-checksum">
+          <option value="withModel">count + model + address + data</option>
+          <option value="withoutModel">count + address + data</option>
+        </select></label>
+    </div>
+    <div class="row">
+      <button id="btn-identity">Identity request</button>
+      <button id="btn-sysex-tx" title="Writes System 00 00 10 = On (USB MIDI Transmit System Exclusive). Off by default; needed for the SEQTRAK to send parameter changes when you turn its knobs.">Turn on USB SysEx transmit</button>
+      <span id="status" class="status">Not connected</span>
+    </div>
+  </section>
+
+  <section class="panel" id="source">
+    <h2>2. Load a sound</h2>
+    <div class="row">
+      <label>Track <select id="sel-part"></select></label>
+      <button id="btn-read">Read current sound from SEQTRAK</button>
+      <span class="sep">or</span>
+      <button id="btn-init">New init patch</button>
+      <span class="sep">or</span>
+      <label class="file">Import .syx <input id="inp-import" type="file" accept=".syx,application/octet-stream"></label>
+    </div>
+    <p class="hint">The engine follows the track: DX is FM, every other track is AWM2. The SAMPLER track is out of scope here.</p>
+  </section>
+
+  <section class="panel" id="patch-panel" hidden>
+    <h2>3. Patch</h2>
+    <div class="row">
+      <label>Name <input id="inp-name" maxlength="100" size="24"></label>
+      <span id="patch-info" class="status"></span>
+    </div>
+    <div id="patch-warnings" class="warnings"></div>
+    <div class="row">
+      <label><input id="chk-live" type="checkbox"> Live edit (send each change to the track's edit buffer)</label>
+    </div>
+    <div class="row">
+      <button id="btn-send">Send whole patch to track</button>
+      <span class="sep">|</span>
+      <label>User bank <select id="sel-bank"></select></label>
+      <label>Slot <input id="inp-slot" type="number" min="1" max="128" value="1"></label>
+      <button id="btn-store" class="danger">Store to user slot…</button>
+      <span class="sep">|</span>
+      <button id="btn-export">Export .syx</button>
+    </div>
+    <label class="opt"><input id="chk-fv" type="checkbox"> Include the Format Version block from the last read (its content is undocumented)</label>
+    <nav id="tabs" class="tabs"></nav>
+    <div id="editor"></div>
+  </section>
+
+  <section class="panel" id="log-panel">
+    <h2>MIDI log <button id="btn-clear" class="small">clear</button></h2>
+    <pre id="log"></pre>
+  </section>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>

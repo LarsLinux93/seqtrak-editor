@@ -1,0 +1,9 @@
+{
+  "name": "seqtrak-sound-test",
+  "private": true,
+  "type": "module",
+  "description": "Browser test page for SEQTRAK AWM2 and FM sound parameters",
+  "scripts": {
+    "test": "node --test test/"
+  }
+}
