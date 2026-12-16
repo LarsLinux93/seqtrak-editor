@@ -89,6 +89,9 @@ Bulk Footer dump. The header and footer address is `11 mm nn` / `12 mm nn`; `mm`
 
 Header and footer dumps have no data bytes (byte count 4).
 
+When sending a set, leave a short gap (about 20 ms) between dumps so the SEQTRAK's MIDI input keeps up.
+The Data List gives no timing; adjust after testing on a device.
+
 ### 1.6 Which blocks make up a sound
 
 From `spec/sound_patch.json` and the track list in `spec/midi.json`:
@@ -135,6 +138,7 @@ sound name with `spec/midi.json` → `sound_number_to_bank` and `spec/tables/sou
 
 1. Validate the new raw value against `P.range`.
 2. Encode it (1.2) and send a Parameter Change to its address (1.1). The SEQTRAK applies it at once.
+   While a slider or knob moves, send at most one Parameter Change every 30-50 ms, and always send the final value.
 3. Update the editor's block image at `P.offset`.
 4. To confirm, send a Parameter Request for the same address and compare the returned bytes.
 
@@ -149,16 +153,23 @@ Parameters that depend on others:
 
 1. Choose the target track (part `p`) and its engine (1.6).
 2. For every block of that engine, start from `B.default_image` (all documented defaults, reserved bytes included).
-3. Optional: set a name. Write the characters into `sound_name` from offset 0, one byte per character, and pad
+3. Apply the three init values that the Data List gives in its Notes column instead of the Default column.
+   `default_image` does not include them:
+   - `awm_element_osc` `element_assign` (offset `00`): `01` for element 1 (e 0), `00` for elements 2-8
+     ("Init value for Element 2 - 8 is Off", Data List p.148).
+   - `awm_element_osc` `trigger_gate_mode` (offset `08`): `01` (Gate) on SYNTH 1 and SYNTH 2 (Notes column, p.148).
+   - `dx_operator` `level_output_level` (offset `13`): `00` for operators 2 and 3 (o 1, 2)
+     ("Init value for Operator2/3 is 0", p.152).
+4. Optional: set a name. Write the characters into `sound_name` from offset 0, one byte per character, and pad
    with `00`. Use plain ASCII until GAPS.md #3 is resolved.
-4. Optional: change any parameter in the images (1.2).
-5. Send the bulk set to the edit buffer of track `p`:
+5. Optional: change any parameter in the images (1.2).
+6. Send the bulk set to the edit buffer of track `p`:
    1. Bulk Header `11 02 pp`.
    2. Format Version `00 7F 00` with 4 data bytes. Their meaning is undocumented (GAPS.md #2): send back the
       bytes received in a dump from the same SEQTRAK (flow 3).
    3. One Bulk Dump per block and element/operator, addressed with part `p`.
    4. Bulk Footer `12 02 pp`.
-6. Read the sound back (flow 3) and compare it with what was sent.
+7. Read the sound back (flow 3) and compare it with what was sent.
 
 Example dump (FM `dx_common` at defaults, block address `48 09 00`, 24 data bytes):
 
@@ -170,7 +181,8 @@ F0 43 00 7F 1C 00 1C 0C 48 09 00
 
 ## 6. Store a sound to user memory
 
-1. Have the sound's block images (from flow 3 or 5).
+1. Have the sound's block images (from flow 3 or 5). Storing overwrites the user slot, so ask the user to
+   confirm first.
 2. Choose a user bank `1-16` and program `0-127`: `mm = 02 + bank`, `nn = program`.
 3. Send the bulk set as in flow 5, but with header `11 mm nn`, footer `12 mm nn` and **part 0** in every
    block address. The DX blocks have `09` fixed in their address, so it is unclear how they are addressed
