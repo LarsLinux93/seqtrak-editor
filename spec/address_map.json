@@ -966,7 +966,7 @@
      "name": "Project Name",
      "offset": 0,
      "size": 88,
-     "encoding": "ascii7_char",
+     "encoding": "packed_8to7",
      "range": [
       0,
       127
@@ -974,8 +974,9 @@
      "default": 0,
      "values": {
       "kind": "string",
-      "length": 88,
-      "text": "UTF8 (7-bit encoded)"
+      "length": 77,
+      "bytes": 88,
+      "text": "UTF-8 text, 8-to-7 packed (GAPS #36); length = max characters if the whole field is packed, terminated/padded with 00"
      },
      "source": {
       "page": 124
@@ -14260,7 +14261,7 @@
      "name": "Sound Name",
      "offset": 0,
      "size": 100,
-     "encoding": "ascii7_char",
+     "encoding": "packed_8to7",
      "range": [
       0,
       127
@@ -14268,8 +14269,9 @@
      "default": 0,
      "values": {
       "kind": "string",
-      "length": 100,
-      "text": "UTF8 (7-bit encoded)"
+      "length": 87,
+      "bytes": 100,
+      "text": "UTF-8 text, 8-to-7 packed (GAPS #36); length = max characters if the whole field is packed, terminated/padded with 00"
      },
      "source": {
       "page": 140
@@ -22006,7 +22008,7 @@
      "name": "Sample Name",
      "offset": 0,
      "size": 88,
-     "encoding": "ascii7_char",
+     "encoding": "packed_8to7",
      "range": [
       0,
       127
@@ -22014,8 +22016,9 @@
      "default": 0,
      "values": {
       "kind": "string",
-      "length": 88,
-      "text": "UTF8 (7-bit encoded)"
+      "length": 77,
+      "bytes": 88,
+      "text": "UTF-8 text, 8-to-7 packed (GAPS #36); length = max characters if the whole field is packed, terminated/padded with 00"
      },
      "source": {
       "page": 153

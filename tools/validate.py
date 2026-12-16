@@ -40,7 +40,7 @@ for b in am['blocks']:
         where = f"{b['id']}.{p['id']} @{p['offset']:02X}"
         if p['id'] in pids: err(f"{where}: duplicate param id")
         pids.add(p['id'])
-        if p['encoding'] != 'ascii7_char' and enc[p['encoding']]['bytes'] != p['size']:
+        if p['encoding'] not in ('ascii7_char', 'packed_8to7') and enc[p['encoding']]['bytes'] != p['size']:
             err(f"{where}: size {p['size']} does not match encoding {p['encoding']}")
         for k in range(p['offset'], p['offset'] + p['size']):
             if k >= b['size']: err(f"{where}: runs past block end"); break
@@ -50,7 +50,7 @@ for b in am['blocks']:
         if r and isinstance(d, int) and not (r[0] <= d <= r[1]):
             # some documented defaults sit outside the documented range: report, do not fail
             warn(f"{where}: default {d} outside range {r}")
-        if isinstance(d, int) and p['encoding'] not in ('ascii7_char',):
+        if isinstance(d, int) and p['encoding'] not in ('ascii7_char', 'packed_8to7'):
             bs = encode(p['encoding'], d)
             if decode(p['encoding'], bs) != d: err(f"{where}: codec round trip failed for {d}")
             if any(x > 127 for x in bs): err(f"{where}: encoded byte > 127")
@@ -88,7 +88,10 @@ for t in load('tables', 'eq_frequency_tables.json')['tables']:
 # protocol test vector: checksum of a bulk dump built from a default image sums to 0 (mod 128)
 blk = next(b for b in am['blocks'] if b['id'] == 'dx_common')
 msg = bulk_dump([blk['address']['high'], blk['address']['mid']['const'], 0], bytes.fromhex(blk['default_image']))
-if sum(msg[5:-1]) & 0x7F: err("checksum test vector failed")
+if sum(msg[7:-1]) & 0x7F: err("checksum test vector failed")
+# hardware capture (GAPS #35): the SEQTRAK sent this header
+if bulk_dump([0x11, 0x02, 0x07], []) != [0xF0, 0x43, 0x00, 0x7F, 0x1C, 0x00, 0x04, 0x0C, 0x11, 0x02, 0x07, 0x5A, 0xF7]:
+    err("checksum does not reproduce the captured SEQTRAK header")
 pc = parameter_change(blk, blk['params'][0], 5)
 if pc != [0xF0, 0x43, 0x10, 0x7F, 0x1C, 0x0C, 0x48, 0x09, 0x00, 0x05, 0xF7]: err(f"parameter change test vector: {pc}")
 

@@ -28,9 +28,9 @@
    "bytes": 1,
    "description": "One data byte whose bits are independent flags; see 'values.bits'."
   },
-  "ascii7_char": {
-   "bytes": 1,
-   "description": "One character of a name. The Data List says 'UTF8 (7-bit encoded)' without further detail; see GAPS.md."
+  "packed_8to7": {
+   "bytes": null,
+   "description": "8-to-7 packing of 8-bit data (Data List: 'UTF8 (7-bit encoded)'). Each group of up to 8 data bytes is one byte holding the top bits of the following up-to-7 bytes, then those 7 bytes with bit 7 cleared. Confirmed on hardware: 'hats08' arrives as 00 68 61 74 73 30 38 00 (GAPS #36). Which bit of the first byte belongs to which following byte is not yet known; ASCII text has all top bits 0."
   }
  }
 }

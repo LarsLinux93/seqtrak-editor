@@ -78,7 +78,7 @@ ENCODINGS = OrderedDict([
  ("u16_nibbles", {"bytes": 4, "description": "Four bytes carrying 4 bits each, most significant first: value = (b0<<12)|(b1<<8)|(b2<<4)|b3."}),
  ("u24_7bit", {"bytes": 4, "description": "Four bytes: b0 carries bits 23-21 (3 bits), b1..b3 carry 7 bits each: value = (b0<<21)|(b1<<14)|(b2<<7)|b3."}),
  ("bitfield7", {"bytes": 1, "description": "One data byte whose bits are independent flags; see 'values.bits'."}),
- ("ascii7_char", {"bytes": 1, "description": "One character of a name. The Data List says 'UTF8 (7-bit encoded)' without further detail; see GAPS.md."}),
+ ("packed_8to7", {"bytes": None, "description": "8-to-7 packing of 8-bit data (Data List: 'UTF8 (7-bit encoded)'). Each group of up to 8 data bytes is one byte holding the top bits of the following up-to-7 bytes, then those 7 bytes with bit 7 cleared. Confirmed on hardware: 'hats08' arrives as 00 68 61 74 73 30 38 00 (GAPS #36). Which bit of the first byte belongs to which following byte is not yet known; ASCII text has all top bits 0."}),
 ])
 
 def decode_example(enc):
@@ -320,9 +320,11 @@ def build_address_map(rows):
             if mm and r['size'] == 1:
                 j = i
                 while j < len(rs) and re.fullmatch(re.escape(mm.group(1)) + r' \d+', clean(rs[j]['name'])): j += 1
-                params.append({"id": snake(mm.group(1)), "name": mm.group(1), "offset": off, "size": j - i,
-                               "encoding": "ascii7_char", "range": [0, 127], "default": 0,
-                               "values": {"kind": "string", "length": j - i, "text": clean(r['notes']) or "UTF8 (7-bit encoded)"},
+                n = j - i
+                params.append({"id": snake(mm.group(1)), "name": mm.group(1), "offset": off, "size": n,
+                               "encoding": "packed_8to7", "range": [0, 127], "default": 0,
+                               "values": {"kind": "string", "length": n - (n + 7) // 8, "bytes": n,
+                                          "text": "UTF-8 text, 8-to-7 packed (GAPS #36); length = max characters if the whole field is packed, terminated/padded with 00"},
                                "source": {"page": r['page']}})
                 i = j; continue
             i += 1
@@ -436,7 +438,7 @@ PROTOCOL = OrderedDict([
  ("manufacturer_id", 0x43),
  ("group_id", [0x7F, 0x1C]),
  ("model_id", 0x0C),
- ("device_number", {"description": "Low nibble n of the 3rd byte (0x1n, 0x0n, 0x2n, 0x3n). The Data List does not say which value the SEQTRAK answers to; see GAPS.", "range": [0, 15]}),
+ ("device_number", {"description": "Low nibble n of the 3rd byte (0x1n, 0x0n, 0x2n, 0x3n). The Data List does not say which value the SEQTRAK answers to; n = 0 works on hardware (GAPS #39).", "range": [0, 15], "use": 0}),
  ("identity", OrderedDict([
    ("request", {"bytes": "F0 7E 0n 06 01 F7", "note": "n ignored"}),
    ("reply", {"bytes": "F0 7E 7F 06 02 43 00 41 64 06 mm 00 00 7F F7", "family_code": [0x64, 0x06],
@@ -449,7 +451,7 @@ PROTOCOL = OrderedDict([
                           "reply": "parameter_change"}),
    ("bulk_dump", {"direction": "both", "template": "F0 43 0n 7F 1C bh bl 0C ah am al dd... cc F7",
                   "byte_count": "bh,bl: 7-bit each, count = (bh<<7)|bl = number of bytes from Model ID up to (not including) the checksum = block size + 4",
-                  "checksum": "cc = (-(sum of bh, bl, 0C, ah, am, al and all dd)) & 0x7F, so the 7-bit sum of those bytes plus cc is 0"}),
+                  "checksum": "cc = (-(sum of 0C, ah, am, al and all dd)) & 0x7F, so the 7-bit sum of those bytes plus cc is 0. The byte count is NOT included: confirmed on hardware (GAPS #35), although the Data List p.115 says it is."}),
    ("dump_request", {"direction": "receive", "template": "F0 43 2n 7F 1C 0C ah am al F7",
                      "note": "To dump one whole Project, Sound or Sampler Element, request its Bulk Header address (11 mm nn)."}),
  ])),
@@ -465,7 +467,7 @@ PROTOCOL = OrderedDict([
      {"mm": 0x13, "target": "sampler_element_edit_buffer", "nn": [0, 6], "label": "Sampler Element Edit Buffer, nn = element 0-6"},
      *[{"mm": 0x14 + i, "target": "sampler_element_user", "bank": i + 1, "nn": [0, 127], "label": f"Sampler Element User {i + 1}; blocks use element 0"} for i in range(8)],
    ]),
-   ("format_version_block", {"address": "00 7F 00", "byte_count": 8, "size": 4, "note": "Sent in every bulk set; contents not documented (see GAPS)."}),
+   ("format_version_block", {"address": "00 7F 00", "byte_count": 8, "size": 4, "observed": [1, 1, 0, 0], "note": "Sent in every bulk set. Not documented; a SEQTRAK sent 01 01 00 00 (GAPS #37)."}),
  ])),
 ])
 
@@ -480,6 +482,7 @@ SOUND_PATCH = OrderedDict([
    ("sampler", {"parts": [10], "label": "SAMPLER track (AWM2 elements on user waves)",
                 "blocks": ["sound_name", "sound_general", "sound_insertion_a", "sound_insertion_b", "sound_lfo", "awm_element_osc[e=0..6]", "awm_element_filter[e=0..6]", "sampler_sample[e=0..6]"]}),
  ])),
+ ("user_memory", "A Sound User dump read from a SEQTRAK contained no sound_arpeggiator block (GAPS #38): leave it out when storing to user memory."),
  ("block_order", ["format_version", "sound_name", "sound_general", "sound_insertion_a", "sound_insertion_b", "sound_lfo", "sound_arpeggiator",
                   "awm_element_osc", "awm_element_filter", "dx_common", "dx_operator", "sampler_sample"]),
  ("notes", ["sound_arpeggiator exists only for parts 7-9 (Data List p.119); its own table says part 0-9 (see GAPS).",
