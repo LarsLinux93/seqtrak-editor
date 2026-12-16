@@ -82,3 +82,22 @@ or User Guide (UG).
 34. **DX blocks in a user-memory set.** DL p.120 says that in a Sound User bulk set "only the Part No. 0 is
     available", but `dx_common` (`48 09 00`) and `dx_operator` (`49 o9 00`) have the DX part (9) fixed in their
     address. How an FM sound is addressed when stored to user memory is not stated.
+
+## Hardware findings (SEQTRAK, Chris, 2026-12-16)
+
+These come from the patch-synth-browser load/save checks on a real SEQTRAK. They override the readings above
+where the two differ. `protocol.json`, `encodings.json`, `docs/flows.md` (1.4 and its hex examples) and
+`spec/README.md` still describe the earlier readings and need updating.
+
+35. **Bulk checksum covers model ID + address + data, not the byte count.** Captured replies:
+    `F0 43 00 7F 1C 00 04 0C 11 02 07 5A F7` (`0C+11+02+07 = 26`, `128-26 = 5A`), and the `31 07 00` name block
+    (`cc = 1D`, which also matches only this rule). Bulk sets sent with the byte count included in the sum were
+    ignored, while Parameter Changes (no checksum) worked.
+36. **Name encoding (#3) is 8-to-7 packing.** "hats08" arrives as `00 68 61 74 73 30 38 00`: a byte holding the top
+    bits of the next 7 bytes, then 7 bytes. Which bit belongs to which byte is still unknown, because ASCII leaves
+    them all 0.
+37. **Format Version (#2)** read from a SEQTRAK: `01 01 00 00`.
+38. **A Sound User dump has no arpeggiator block.** User 16 slot 128 returned the header (`11 12 7F`), Format Version,
+    `31 00`/`10`/`20`/`30`/`40`, `41 e0`, `42 e0` (e 0-7) and the footer. This settles #7 for user memory: no
+    `31 5p` block there.
+39. **Device number (#1):** `n = 0` works for dump requests and parameter changes.
