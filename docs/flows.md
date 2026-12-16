@@ -1,0 +1,187 @@
+# Higher-level flows
+
+How a program uses the spec to load, edit, create and store a SEQTRAK sound. This file has no code in any
+programming language. It describes the steps and the exact bytes, so the flows can be implemented the same
+way in a browser, on a microcontroller, in TouchOSC or in a plugin.
+
+All byte values are hexadecimal. `n` is the device number (low nibble), shown as `0` in the examples
+(see [GAPS.md](../spec/GAPS.md) #1). The examples were computed from the spec files and can be used as test vectors.
+
+Contents:
+1. [Building blocks](#1-building-blocks)
+2. [Connect and identify](#2-connect-and-identify)
+3. [Load the current sound of a track for editing](#3-load-the-current-sound-of-a-track-for-editing)
+4. [Edit one parameter live](#4-edit-one-parameter-live)
+5. [Create a new init sound](#5-create-a-new-init-sound)
+6. [Store a sound to user memory](#6-store-a-sound-to-user-memory)
+7. [Select a stored sound](#7-select-a-stored-sound)
+
+---
+
+## 1. Building blocks
+
+### 1.1 Parameter address
+
+For a parameter `P` in block `B` (both from `spec/address_map.json`) and the block's index variables
+(`p` = part, `e` = element, `o` = operator, `n` = master effect number):
+
+| byte | value |
+|---|---|
+| high | `B.address.high` |
+| mid | `B.address.mid.const`, then for each entry `v` of `B.address.mid.vars`: OR in (value of `v.name`) shifted left by `v.shift` bits |
+| low | `B.address.low + P.offset` |
+
+Example: Filter Cutoff (`awm_element_filter`, offset `01`) of element 2 (`e = 1`) on SYNTH 1 (`p = 7`):
+high `42`, mid `(1 << 4) OR 7 = 17`, low `01`.
+
+### 1.2 Value to data bytes
+
+A raw value becomes `P.size` data bytes according to `P.encoding` (rules in `spec/encodings.json`):
+
+| encoding | bytes, most significant first |
+|---|---|
+| `u7`, `bitfield7`, `ascii7_char` | `v` |
+| `u14_7bit` | `v >> 7`, `v AND 7F` |
+| `pair_msb_lsb` | `msb`, `lsb` (two separate numbers) |
+| `u8_nibbles` | `v >> 4`, `v AND 0F` |
+| `u16_nibbles` | `(v >> 12) AND 0F`, `(v >> 8) AND 0F`, `(v >> 4) AND 0F`, `v AND 0F` |
+| `u24_7bit` | `(v >> 21) AND 07`, `(v >> 14) AND 7F`, `(v >> 7) AND 7F`, `v AND 7F` |
+
+Decoding is the reverse. Before sending, check `P.range` (and `P.allowed` where present).
+
+### 1.3 Raw value to display value
+
+Use `P.values` (see the table in [spec/README.md](../spec/README.md#core-ideas-in-5-minutes)). Example: Filter
+Cutoff Velocity Sensitivity raw `50` with `{kind: number, scale: 1, offset: -64}` shows as `+16`.
+
+### 1.4 Messages
+
+| message | bytes |
+|---|---|
+| Parameter Change | `F0 43 1n 7F 1C 0C ah am al <data bytes> F7` |
+| Parameter Request | `F0 43 3n 7F 1C 0C ah am al F7` (answered by a Parameter Change) |
+| Bulk Dump | `F0 43 0n 7F 1C bh bl 0C ah am al <data> cc F7` |
+| Dump Request | `F0 43 2n 7F 1C 0C ah am al F7` (answered by Bulk Dumps) |
+
+**Byte count:** `bh = count >> 7`, `bl = count AND 7F`, where `count` = number of data bytes + 4.
+**Checksum:** add `bh`, `bl`, `0C`, `ah`, `am`, `al` and every data byte; `cc = (128 - (sum AND 7F)) AND 7F`.
+A received dump is valid when the same sum including `cc` is a multiple of 128.
+
+Test vectors:
+
+```
+Bulk Header, sound edit buffer part 7:   F0 43 00 7F 1C 00 04 0C 11 02 07 56 F7
+Bulk Footer, sound edit buffer part 7:   F0 43 00 7F 1C 00 04 0C 12 02 07 55 F7
+Parameter Change, cutoff e=1 p=7 = 200:  F0 43 10 7F 1C 0C 42 17 01 01 48 F7
+Parameter Request, same parameter:       F0 43 30 7F 1C 0C 42 17 01 F7
+```
+
+### 1.5 Bulk sets
+
+A sound travels as a **bulk set**: a Bulk Header dump, a Format Version dump, the sound's blocks, and a
+Bulk Footer dump. The header and footer address is `11 mm nn` / `12 mm nn`; `mm`/`nn` choose the destination
+(`spec/protocol.json` → `bulk.targets`):
+
+| mm | destination | nn |
+|---|---|---|
+| `02` | Sound edit buffer (what the track plays now) | part 0-10; blocks inside must use the same part |
+| `03`-`12` | Sound User 1-16 | program 0-127; blocks inside use **part 0** |
+
+Header and footer dumps have no data bytes (byte count 4).
+
+### 1.6 Which blocks make up a sound
+
+From `spec/sound_patch.json` and the track list in `spec/midi.json`:
+
+| track | part `p` | engine | blocks (in this order) |
+|---|---|---|---|
+| KICK ... PERC 2 | 0-6 | AWM2 | sound_name, sound_general, sound_insertion_a, sound_insertion_b, sound_lfo, awm_element_osc ×8 (e 0-7), awm_element_filter ×8 |
+| SYNTH 1, SYNTH 2 | 7, 8 | AWM2 | as above, plus sound_arpeggiator |
+| DX | 9 | FM | sound_name, sound_general, sound_insertion_a, sound_insertion_b, sound_arpeggiator, dx_common, dx_operator ×4 (o 0-3) |
+| SAMPLER | 10 | AWM2 | sound_name, sound_general, sound_insertion_a, sound_insertion_b, sound_lfo, awm_element_osc ×7 (e 0-6), awm_element_filter ×7, sampler_sample ×7 |
+
+Note: `dx_common` and `dx_operator` have a fixed part `9` in their address. The sampler blocks use part `A` (10).
+
+---
+
+## 2. Connect and identify
+
+1. Open the MIDI input and output of the SEQTRAK (USB, Bluetooth or the 3.5 mm MIDI port).
+2. Send Identity Request `F0 7E 00 06 01 F7`.
+3. Expect `F0 7E 7F 06 02 43 00 41 64 06 mm 00 00 7F F7`. `64 06` identifies a SEQTRAK; firmware version =
+   `1.0 + mm / 10`.
+4. If nothing comes back to a SysEx request later on, the System switch "USB/Bluetooth/Legacy MIDI Transmit
+   System Exclusive Message" may be Off (default). It can be turned on with a Parameter Change to `00 00 10`
+   (USB), `00 00 14` (Bluetooth) or `00 00 0C` (Legacy) with data `01`. Ask the user before changing it.
+
+## 3. Load the current sound of a track for editing
+
+1. Pick the track; its part `p` is in `spec/midi.json` → `tracks`.
+2. Send Dump Request to the sound edit buffer header: `F0 43 20 7F 1C 0C 11 02 pp F7`.
+   Example for SYNTH 1: `F0 43 20 7F 1C 0C 11 02 07 F7`.
+3. Receive Bulk Dumps until the Bulk Footer `12 02 pp` arrives. For each dump:
+   1. Check the checksum (1.4). Discard the set if any dump fails.
+   2. Find the block by `high` and by `mid` with its variables removed. Recover `e`/`o`/`p` from `mid`
+      (`mid >> 4` and `mid AND 0F` for two-variable blocks).
+   3. Store the data bytes as that block's current image.
+4. For each parameter of each received block, decode its bytes (1.2) and show its display value (1.3).
+5. Keep the images: they are the editor's copy of the sound.
+
+Which sound is selected on the track is not part of the dump. If needed, listen for Bank Select and Program
+Change on the track's channel (sent when "Transmit Bank Select/Program Change" is On), and turn the numbers into a
+sound name with `spec/midi.json` → `sound_number_to_bank` and `spec/tables/sounds.json` (mapping marked as assumed).
+
+## 4. Edit one parameter live
+
+1. Validate the new raw value against `P.range`.
+2. Encode it (1.2) and send a Parameter Change to its address (1.1). The SEQTRAK applies it at once.
+3. Update the editor's block image at `P.offset`.
+4. To confirm, send a Parameter Request for the same address and compare the returned bytes.
+
+Parameters that depend on others:
+- **Effects.** An `effect_type` parameter selects the effect, then each `effect_param` slot means what
+  `spec/tables/effect_params.json` says for that type (`effect_types.json` → `param_list`). After changing the
+  type, read the block again: the SEQTRAK may reset the slots.
+- **Availability.** Hide parameters whose `availability.not_for` includes the track's group (`drum`, `synth`,
+  `dx`, `sampler`).
+
+## 5. Create a new init sound
+
+1. Choose the target track (part `p`) and its engine (1.6).
+2. For every block of that engine, start from `B.default_image` (all documented defaults, reserved bytes included).
+3. Optional: set a name. Write the characters into `sound_name` from offset 0, one byte per character, and pad
+   with `00`. Use plain ASCII until GAPS.md #3 is resolved.
+4. Optional: change any parameter in the images (1.2).
+5. Send the bulk set to the edit buffer of track `p`:
+   1. Bulk Header `11 02 pp`.
+   2. Format Version `00 7F 00` with 4 data bytes. Their meaning is undocumented (GAPS.md #2): send back the
+      bytes received in a dump from the same SEQTRAK (flow 3).
+   3. One Bulk Dump per block and element/operator, addressed with part `p`.
+   4. Bulk Footer `12 02 pp`.
+6. Read the sound back (flow 3) and compare it with what was sent.
+
+Example dump (FM `dx_common` at defaults, block address `48 09 00`, 24 data bytes):
+
+```
+F0 43 00 7F 1C 00 1C 0C 48 09 00
+   00 00 42 00 00 40 00 00 00 00 40 40 40 40 40 40 40 40 00 00 00 00 00 00
+   05 F7
+```
+
+## 6. Store a sound to user memory
+
+1. Have the sound's block images (from flow 3 or 5).
+2. Choose a user bank `1-16` and program `0-127`: `mm = 02 + bank`, `nn = program`.
+3. Send the bulk set as in flow 5, but with header `11 mm nn`, footer `12 mm nn` and **part 0** in every
+   block address. The DX blocks have `09` fixed in their address, so it is unclear how they are addressed
+   in a user-memory set (GAPS.md #34).
+   Example header for User 1, program 5: `F0 43 00 7F 1C 00 04 0C 11 03 05 57 F7`.
+4. Confirm by Dump Request to `11 mm nn` and comparing the result.
+
+Whether this writes to permanent memory at once is not documented (GAPS.md #5).
+
+## 7. Select a stored sound
+
+Send on the track's MIDI channel (`spec/midi.json` → `tracks[].channel`): Bank Select MSB `3F` (CC `00`),
+Bank Select LSB `1F + bank` (CC `20`; User 1-16 = `20`-`2F`), then Program Change `program`.
+The SEQTRAK applies the bank when the Program Change arrives.

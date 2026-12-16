@@ -76,3 +76,9 @@ or User Guide (UG).
 31. **CC 27 Arp Template**: DL 0-15, UG 0-16.
 32. **CC 29 Arp Speed**: only three points given ("0:200% - 3:100% - 9:25%").
 33. **CC 75 Decay/Release** targets different parameters per track type (DL p.108-110); there is no single SysEx equivalent.
+
+## Sound storage
+
+34. **DX blocks in a user-memory set.** DL p.120 says that in a Sound User bulk set "only the Part No. 0 is
+    available", but `dx_common` (`48 09 00`) and `dx_operator` (`49 o9 00`) have the DX part (9) fixed in their
+    address. How an FM sound is addressed when stored to user memory is not stated.
