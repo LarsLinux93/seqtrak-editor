@@ -60,7 +60,7 @@ Example: AWM element 2 (`e=1`) of SYNTH 1 (`p=7`), Filter Cutoff (`awm_element_f
 `param_list.single_master` (or `.send` for Send Reverb/Delay) as an index into `tables/effect_params.json` `lists`,
 and use parameter `n`'s `raw_range` and `values`.
 
-## Reading and writing a sound (for the test page)
+## Reading and writing a sound (summary; full steps in docs/flows.md)
 
 1. Turn on SysEx transmit in the System block if the SEQTRAK does not answer (see GAPS.md #4).
 2. **Read the sound on track `p`:** send Dump Request to the Bulk Header address of the sound edit buffer,
@@ -74,8 +74,9 @@ and use parameter `n`'s `raw_range` and `values`.
 Bulk dump frame: `F0 43 0n 7F 1C bh bl 0C ah am al data... cc F7`, with byte count `(bh<<7)|bl = size + 4` and
 checksum `cc = (-(bh + bl + 0x0C + ah + am + al + sum(data))) & 0x7F`.
 
-A reference codec in Python is in `tools/py/seqtrak_codec.py`; ports to C, JavaScript and Lua should mirror its
-functions (`encode`, `decode`, `checksum`, `parameter_change`, `bulk_dump`).
+Step-by-step flows with exact bytes and test vectors (connect, load, edit, create an init sound, store, select)
+are in [docs/flows.md](../docs/flows.md). This repository deliberately contains no editor code: implementations
+live in their own repositories and follow those flows.
 
 ## Generating code from the spec
 

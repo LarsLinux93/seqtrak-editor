@@ -10,9 +10,8 @@ Layers (kept separate on purpose):
   tables/*.json     value tables referenced by "values" (waves, sounds, effects, EQ ...)
 """
 import json, os, re, sys, copy
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'py'))
-from seqtrak_codec import encode
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from _bytes import encode
 from midi_spec import midi
 from collections import OrderedDict
 

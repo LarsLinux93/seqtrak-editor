@@ -1,8 +1,7 @@
-"""Reference codec for spec/encodings.json (Python). Ports to C/JS/Lua should match these functions.
+"""Internal helper for the build and validation scripts only (not a library for editors).
 
-encode(encoding, value) -> list of data bytes (each 0..127)
-decode(encoding, bytes) -> value
-checksum(bytes) -> Yamaha bulk checksum over byte count, model id, address and data
+Turns values into data bytes per spec/encodings.json so build_spec.py can write default images and
+validate.py can check them and the test vectors in docs/flows.md. Editors implement docs/flows.md themselves.
 """
 
 def encode(enc, v):
@@ -59,7 +58,3 @@ def bulk_dump(addr, data, device=0):
 
 def dump_request(addr, device=0):
     return [0xF0, 0x43, 0x20 | device, 0x7F, 0x1C, 0x0C] + list(addr) + [0xF7]
-
-def default_image(block):
-    """The block's bytes with every parameter at its documented default (an 'init' block)."""
-    return list(bytes.fromhex(block["default_image"]))
