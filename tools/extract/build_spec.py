@@ -484,7 +484,7 @@ PROTOCOL = OrderedDict([
                           "reply": "parameter_change"}),
    ("bulk_dump", {"direction": "both", "template": "F0 43 0n 7F 1C bh bl 0C ah am al dd... cc F7",
                   "byte_count": "bh,bl: 7-bit each, count = (bh<<7)|bl = number of bytes from Model ID up to (not including) the checksum = block size + 4",
-                  "checksum": "cc = (-(sum of 0C, ah, am, al and all dd)) & 0x7F, so the 7-bit sum of those bytes plus cc is 0. The byte count is NOT included: confirmed on hardware (GAPS #35), although the Data List p.115 says it is."}),
+                  "checksum": "cc = (-(sum of 0C, ah, am, al and all dd)) & 0x7F, so the 7-bit sum of those bytes plus cc is 0. The byte count is NOT included: confirmed on hardware (GAPS #35), although the Data List p.115 says it is. The reface DX Data List (Bulk Dump) documents the same rule."}),
    ("dump_request", {"direction": "receive", "template": "F0 43 2n 7F 1C 0C ah am al F7",
                      "note": "To dump one whole Project, Sound or Sampler Element, request its Bulk Header address (11 mm nn)."}),
  ])),

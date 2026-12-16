@@ -101,7 +101,8 @@ where the two differ. `protocol.json`, `encodings.json`, `docs/flows.md` (1.4 an
 35. **Bulk checksum covers model ID + address + data, not the byte count.** Captured replies:
     `F0 43 00 7F 1C 00 04 0C 11 02 07 5A F7` (`0C+11+02+07 = 26`, `128-26 = 5A`), and the `31 07 00` name block
     (`cc = 1D`, which also matches only this rule). Bulk sets sent with the byte count included in the sum were
-    ignored, while Parameter Changes (no checksum) worked.
+    ignored, while Parameter Changes (no checksum) worked. The reface DX Data List (same `7F 1C` group, Bulk Dump)
+    documents this rule: Model ID, Start Address, Data and checksum add up to 0 in the lower 7 bits.
 36. **Name encoding (#3) is 8-to-7 packing.** "hats08" arrives as `00 68 61 74 73 30 38 00`: a byte holding the top
     bits of the next 7 bytes, then 7 bytes. Which bit belongs to which byte is still unknown, because ASCII leaves
     them all 0.
