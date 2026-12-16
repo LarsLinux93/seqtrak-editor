@@ -82,6 +82,7 @@ or User Guide (UG).
 34. **DX blocks in a user-memory set.** DL p.120 says that in a Sound User bulk set "only the Part No. 0 is
     available", but `dx_common` (`48 09 00`) and `dx_operator` (`49 o9 00`) have the DX part (9) fixed in their
     address. How an FM sound is addressed when stored to user memory is not stated.
+    **Resolved on hardware (#43):** they keep their fixed addresses.
 
 ## Hardware findings (SEQTRAK, Chris, 2026-12-16)
 
@@ -107,3 +108,10 @@ where the two differ. `protocol.json`, `encodings.json`, `docs/flows.md` (1.4 an
 41. **Some reserved bytes stay 0.** The device keeps sound_lfo 0D/10/13 and awm_element_filter 04/09 at 0, even when
     the Data List defaults (0F, 02, 40) are sent.
 39. **Device number (#1):** `n = 0` works for dump requests and parameter changes.
+42. **The DX track has an LFO block.** DL p.119 lists sound_lfo for parts 0-8 and 10, but a dump of part 9 includes
+    `31 49 00`, and a user slot holding an FM sound returns sound_lfo at part 0. sound_lfo is now listed for part 9
+    and in the FM engine.
+43. **DX blocks in user memory (#34):** dx_common and dx_operator keep their fixed addresses `48 09 00` and
+    `49 o9 00` in a user-memory set. An FM sound stored that way dumped back with the same data.
+44. **sound_name byte 0x65 looks like a sound-type marker (#40):** 1 on a drum sound, 2 on a synth sound, 4 on a DX
+    sound. Unconfirmed.

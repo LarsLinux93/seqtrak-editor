@@ -103,7 +103,7 @@ From `spec/sound_patch.json` and the track list in `spec/midi.json`:
 |---|---|---|---|
 | KICK ... PERC 2 | 0-6 | AWM2 | sound_name, sound_general, sound_insertion_a, sound_insertion_b, sound_lfo, awm_element_osc ×8 (e 0-7), awm_element_filter ×8 |
 | SYNTH 1, SYNTH 2 | 7, 8 | AWM2 | as above, plus sound_arpeggiator |
-| DX | 9 | FM | sound_name, sound_general, sound_insertion_a, sound_insertion_b, sound_arpeggiator, dx_common, dx_operator ×4 (o 0-3) |
+| DX | 9 | FM | sound_name, sound_general, sound_insertion_a, sound_insertion_b, sound_lfo, sound_arpeggiator, dx_common, dx_operator ×4 (o 0-3) |
 | SAMPLER | 10 | AWM2 | sound_name, sound_general, sound_insertion_a, sound_insertion_b, sound_lfo, awm_element_osc ×7 (e 0-6), awm_element_filter ×7, sampler_sample ×7 |
 
 Note: `dx_common` and `dx_operator` have a fixed part `9` in their address. The sampler blocks use part `A` (10).
@@ -190,8 +190,8 @@ F0 43 00 7F 1C 00 1C 0C 48 09 00
 2. Choose a user bank `1-16` and program `0-127`: `mm = 02 + bank`, `nn = program`.
 3. Send the bulk set as in flow 5, but with header `11 mm nn`, footer `12 mm nn` and **part 0** in every
    block address. Include `sound_arpeggiator` (at part 0) for SYNTH and DX sounds and leave it out for
-   drum sounds: that is what the SEQTRAK's own user-memory dumps contain (GAPS.md #38). The DX blocks have `09` fixed in their address, so it is unclear how they are addressed
-   in a user-memory set (GAPS.md #34).
+   drum sounds: that is what the SEQTRAK's own user-memory dumps contain (GAPS.md #38). The DX blocks `dx_common` and `dx_operator` keep their
+   fixed addresses (`48 09 00`, `49 o9 00`) in a user-memory set (GAPS.md #43).
    Example header for User 1, program 5: `F0 43 00 7F 1C 00 04 0C 11 03 05 5B F7`.
 4. Confirm by Dump Request to `11 mm nn` and comparing the result. Ignore reserved bytes when comparing: the device sets
    sound_name byte 0x65 itself and keeps some reserved bytes at 0 (GAPS.md #40, #41).

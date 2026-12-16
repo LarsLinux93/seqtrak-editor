@@ -35,6 +35,7 @@
     "sound_general",
     "sound_insertion_a",
     "sound_insertion_b",
+    "sound_lfo",
     "sound_arpeggiator",
     "dx_common",
     "dx_operator[o=0..3]"
@@ -57,7 +58,7 @@
    ]
   }
  },
- "user_memory": "A Sound User dump contains sound_arpeggiator (at part 0) for SYNTH and DX sounds and none for drum sounds (GAPS #38): store it the same way.",
+ "user_memory": "A Sound User dump contains sound_arpeggiator (at part 0) for SYNTH and DX sounds and none for drum sounds (GAPS #38): store it the same way. dx_common and dx_operator keep their fixed addresses 48 09 00 and 49 o9 00 in a user-memory set (GAPS #34).",
  "block_order": [
   "format_version",
   "sound_name",
