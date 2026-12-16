@@ -1,5 +1,6 @@
 {
  "source": "Data List pp.61-63",
+ "note": "param_list gives the index into effect_params.json 'lists' for the Single/Master and Send blocks. Type is sent as the (MSB, LSB) pair.",
  "types": [
   {
    "category": "--",
@@ -16,7 +17,8 @@
     "master3": false,
     "master4": false
    },
-   "page": 61
+   "page": 61,
+   "param_list": {}
   },
   {
    "category": "REVERB",
@@ -33,7 +35,11 @@
     "master3": true,
     "master4": false
    },
-   "page": 61
+   "page": 61,
+   "param_list": {
+    "single_master": 0,
+    "send": 82
+   }
   },
   {
    "category": "REVERB",
@@ -50,7 +56,11 @@
     "master3": false,
     "master4": false
    },
-   "page": 61
+   "page": 61,
+   "param_list": {
+    "single_master": 0,
+    "send": 82
+   }
   },
   {
    "category": "REVERB",
@@ -67,7 +77,11 @@
     "master3": false,
     "master4": false
    },
-   "page": 61
+   "page": 61,
+   "param_list": {
+    "single_master": 0,
+    "send": 82
+   }
   },
   {
    "category": "REVERB",
@@ -84,7 +98,10 @@
     "master3": false,
     "master4": false
    },
-   "page": 61
+   "page": 61,
+   "param_list": {
+    "single_master": 2
+   }
   },
   {
    "category": "REVERB",
@@ -101,7 +118,10 @@
     "master3": false,
     "master4": false
    },
-   "page": 61
+   "page": 61,
+   "param_list": {
+    "single_master": 1
+   }
   },
   {
    "category": "REVERB",
@@ -118,7 +138,10 @@
     "master3": false,
     "master4": false
    },
-   "page": 61
+   "page": 61,
+   "param_list": {
+    "single_master": 1
+   }
   },
   {
    "category": "REVERB",
@@ -135,7 +158,10 @@
     "master3": false,
     "master4": false
    },
-   "page": 61
+   "page": 61,
+   "param_list": {
+    "send": 85
+   }
   },
   {
    "category": "REVERB",
@@ -152,7 +178,10 @@
     "master3": false,
     "master4": false
    },
-   "page": 61
+   "page": 61,
+   "param_list": {
+    "send": 85
+   }
   },
   {
    "category": "REVERB",
@@ -169,7 +198,10 @@
     "master3": false,
     "master4": false
    },
-   "page": 61
+   "page": 61,
+   "param_list": {
+    "send": 83
+   }
   },
   {
    "category": "REVERB",
@@ -186,7 +218,10 @@
     "master3": false,
     "master4": false
    },
-   "page": 61
+   "page": 61,
+   "param_list": {
+    "send": 84
+   }
   },
   {
    "category": "REVERB",
@@ -203,7 +238,10 @@
     "master3": false,
     "master4": false
    },
-   "page": 61
+   "page": 61,
+   "param_list": {
+    "send": 84
+   }
   },
   {
    "category": "REVERB",
@@ -220,7 +258,10 @@
     "master3": false,
     "master4": false
    },
-   "page": 61
+   "page": 61,
+   "param_list": {
+    "send": 86
+   }
   },
   {
    "category": "REVERB",
@@ -237,7 +278,10 @@
     "master3": false,
     "master4": false
    },
-   "page": 61
+   "page": 61,
+   "param_list": {
+    "send": 86
+   }
   },
   {
    "category": "REVERB",
@@ -254,7 +298,10 @@
     "master3": false,
     "master4": false
    },
-   "page": 61
+   "page": 61,
+   "param_list": {
+    "send": 86
+   }
   },
   {
    "category": "REVERB",
@@ -271,7 +318,10 @@
     "master3": false,
     "master4": false
    },
-   "page": 61
+   "page": 61,
+   "param_list": {
+    "send": 87
+   }
   },
   {
    "category": "DELAY",
@@ -288,7 +338,11 @@
     "master3": false,
     "master4": false
    },
-   "page": 61
+   "page": 61,
+   "param_list": {
+    "single_master": 3,
+    "send": 88
+   }
   },
   {
    "category": "DELAY",
@@ -305,7 +359,11 @@
     "master3": true,
     "master4": false
    },
-   "page": 61
+   "page": 61,
+   "param_list": {
+    "single_master": 6,
+    "send": 91
+   }
   },
   {
    "category": "DELAY",
@@ -322,7 +380,11 @@
     "master3": false,
     "master4": false
    },
-   "page": 61
+   "page": 61,
+   "param_list": {
+    "single_master": 8,
+    "send": 93
+   }
   },
   {
    "category": "DELAY",
@@ -339,7 +401,11 @@
     "master3": false,
     "master4": false
    },
-   "page": 61
+   "page": 61,
+   "param_list": {
+    "single_master": 4,
+    "send": 89
+   }
   },
   {
    "category": "DELAY",
@@ -356,7 +422,11 @@
     "master3": false,
     "master4": false
    },
-   "page": 61
+   "page": 61,
+   "param_list": {
+    "single_master": 5,
+    "send": 90
+   }
   },
   {
    "category": "DELAY",
@@ -373,7 +443,11 @@
     "master3": false,
     "master4": false
    },
-   "page": 61
+   "page": 61,
+   "param_list": {
+    "single_master": 7,
+    "send": 92
+   }
   },
   {
    "category": "DELAY",
@@ -390,7 +464,11 @@
     "master3": false,
     "master4": false
    },
-   "page": 61
+   "page": 61,
+   "param_list": {
+    "single_master": 9,
+    "send": 94
+   }
   },
   {
    "category": "DELAY",
@@ -407,7 +485,11 @@
     "master3": true,
     "master4": false
    },
-   "page": 61
+   "page": 61,
+   "param_list": {
+    "single_master": 10,
+    "send": 95
+   }
   },
   {
    "category": "DELAY",
@@ -424,7 +506,11 @@
     "master3": false,
     "master4": false
    },
-   "page": 61
+   "page": 61,
+   "param_list": {
+    "single_master": 11,
+    "send": 96
+   }
   },
   {
    "category": "FILTER",
@@ -441,7 +527,10 @@
     "master3": true,
     "master4": false
    },
-   "page": 61
+   "page": 61,
+   "param_list": {
+    "single_master": 12
+   }
   },
   {
    "category": "FILTER",
@@ -458,7 +547,10 @@
     "master3": true,
     "master4": false
    },
-   "page": 61
+   "page": 61,
+   "param_list": {
+    "single_master": 14
+   }
   },
   {
    "category": "FILTER",
@@ -475,7 +567,10 @@
     "master3": false,
     "master4": false
    },
-   "page": 61
+   "page": 61,
+   "param_list": {
+    "single_master": 13
+   }
   },
   {
    "category": "COMPRESSOR / DUCKER",
@@ -492,7 +587,10 @@
     "master3": false,
     "master4": true
    },
-   "page": 61
+   "page": 61,
+   "param_list": {
+    "single_master": 15
+   }
   },
   {
    "category": "COMPRESSOR / DUCKER",
@@ -509,7 +607,10 @@
     "master3": false,
     "master4": true
    },
-   "page": 61
+   "page": 61,
+   "param_list": {
+    "single_master": 17
+   }
   },
   {
    "category": "COMPRESSOR / DUCKER",
@@ -526,11 +627,14 @@
     "master3": false,
     "master4": true
    },
-   "page": 61
+   "page": 61,
+   "param_list": {
+    "single_master": 16
+   }
   },
   {
    "category": "COMPRESSOR / DUCKER",
-   "name": "UNI COMP DOWN",
+   "name": "UNIVERSAL COMPRESSOR DOWN",
    "msb": 8,
    "lsb": 48,
    "description": "Compressor using “downward” algorithm for making loud sounds quieter.",
@@ -543,11 +647,14 @@
     "master3": false,
     "master4": true
    },
-   "page": 61
+   "page": 61,
+   "param_list": {
+    "single_master": 18
+   }
   },
   {
    "category": "COMPRESSOR / DUCKER",
-   "name": "UNI COMP UP",
+   "name": "UNIVERSAL COMPRESSOR UP",
    "msb": 8,
    "lsb": 56,
    "description": "Compressor using “upward” algorithm for making quiet sounds louder.",
@@ -560,11 +667,14 @@
     "master3": false,
     "master4": true
    },
-   "page": 61
+   "page": 61,
+   "param_list": {
+    "single_master": 19
+   }
   },
   {
    "category": "COMPRESSOR / DUCKER",
-   "name": "PARALLEL COMP",
+   "name": "PARALLEL COMPRESSOR",
    "msb": 8,
    "lsb": 64,
    "description": "Compressor applying parallel processing of the compressed sounds and dry sounds.",
@@ -577,7 +687,10 @@
     "master3": false,
     "master4": true
    },
-   "page": 61
+   "page": 61,
+   "param_list": {
+    "single_master": 20
+   }
   },
   {
    "category": "DISTORTION",
@@ -594,7 +707,10 @@
     "master3": false,
     "master4": false
    },
-   "page": 62
+   "page": 62,
+   "param_list": {
+    "single_master": 21
+   }
   },
   {
    "category": "DISTORTION",
@@ -611,7 +727,10 @@
     "master3": false,
     "master4": false
    },
-   "page": 62
+   "page": 62,
+   "param_list": {
+    "single_master": 24
+   }
   },
   {
    "category": "DISTORTION",
@@ -628,7 +747,10 @@
     "master3": false,
     "master4": false
    },
-   "page": 62
+   "page": 62,
+   "param_list": {
+    "single_master": 22
+   }
   },
   {
    "category": "DISTORTION",
@@ -645,7 +767,10 @@
     "master3": false,
     "master4": false
    },
-   "page": 62
+   "page": 62,
+   "param_list": {
+    "single_master": 23
+   }
   },
   {
    "category": "DISTORTION",
@@ -662,7 +787,10 @@
     "master3": false,
     "master4": false
    },
-   "page": 62
+   "page": 62,
+   "param_list": {
+    "single_master": 25
+   }
   },
   {
    "category": "DISTORTION",
@@ -679,7 +807,10 @@
     "master3": false,
     "master4": false
    },
-   "page": 62
+   "page": 62,
+   "param_list": {
+    "single_master": 27
+   }
   },
   {
    "category": "DISTORTION",
@@ -696,7 +827,10 @@
     "master3": false,
     "master4": false
    },
-   "page": 62
+   "page": 62,
+   "param_list": {
+    "single_master": 26
+   }
   },
   {
    "category": "DISTORTION",
@@ -713,7 +847,10 @@
     "master3": false,
     "master4": false
    },
-   "page": 62
+   "page": 62,
+   "param_list": {
+    "single_master": 28
+   }
   },
   {
    "category": "DISTORTION",
@@ -730,7 +867,10 @@
     "master3": false,
     "master4": false
    },
-   "page": 62
+   "page": 62,
+   "param_list": {
+    "single_master": 29
+   }
   },
   {
    "category": "DISTORTION",
@@ -747,7 +887,10 @@
     "master3": false,
     "master4": false
    },
-   "page": 62
+   "page": 62,
+   "param_list": {
+    "single_master": 30
+   }
   },
   {
    "category": "DISTORTION",
@@ -764,7 +907,10 @@
     "master3": false,
     "master4": false
    },
-   "page": 62
+   "page": 62,
+   "param_list": {
+    "single_master": 31
+   }
   },
   {
    "category": "DISTORTION",
@@ -781,7 +927,10 @@
     "master3": false,
     "master4": false
    },
-   "page": 62
+   "page": 62,
+   "param_list": {
+    "single_master": 32
+   }
   },
   {
    "category": "DISTORTION",
@@ -798,7 +947,10 @@
     "master3": false,
     "master4": false
    },
-   "page": 62
+   "page": 62,
+   "param_list": {
+    "single_master": 35
+   }
   },
   {
    "category": "DISTORTION",
@@ -815,7 +967,10 @@
     "master3": false,
     "master4": false
    },
-   "page": 62
+   "page": 62,
+   "param_list": {
+    "single_master": 33
+   }
   },
   {
    "category": "DISTORTION",
@@ -832,7 +987,10 @@
     "master3": false,
     "master4": false
    },
-   "page": 62
+   "page": 62,
+   "param_list": {
+    "single_master": 34
+   }
   },
   {
    "category": "DISTORTION",
@@ -849,7 +1007,10 @@
     "master3": true,
     "master4": false
    },
-   "page": 62
+   "page": 62,
+   "param_list": {
+    "single_master": 36
+   }
   },
   {
    "category": "DISTORTION",
@@ -866,7 +1027,10 @@
     "master3": false,
     "master4": false
    },
-   "page": 62
+   "page": 62,
+   "param_list": {
+    "single_master": 37
+   }
   },
   {
    "category": "MODULATION",
@@ -883,7 +1047,10 @@
     "master3": false,
     "master4": false
    },
-   "page": 62
+   "page": 62,
+   "param_list": {
+    "single_master": 38
+   }
   },
   {
    "category": "MODULATION",
@@ -900,7 +1067,10 @@
     "master3": false,
     "master4": false
    },
-   "page": 62
+   "page": 62,
+   "param_list": {
+    "single_master": 40
+   }
   },
   {
    "category": "MODULATION",
@@ -917,7 +1087,10 @@
     "master3": false,
     "master4": false
    },
-   "page": 62
+   "page": 62,
+   "param_list": {
+    "single_master": 42
+   }
   },
   {
    "category": "MODULATION",
@@ -934,7 +1107,10 @@
     "master3": false,
     "master4": false
    },
-   "page": 62
+   "page": 62,
+   "param_list": {
+    "single_master": 39
+   }
   },
   {
    "category": "MODULATION",
@@ -951,7 +1127,10 @@
     "master3": false,
     "master4": false
    },
-   "page": 62
+   "page": 62,
+   "param_list": {
+    "single_master": 41
+   }
   },
   {
    "category": "MODULATION",
@@ -968,7 +1147,10 @@
     "master3": false,
     "master4": false
    },
-   "page": 62
+   "page": 62,
+   "param_list": {
+    "single_master": 43
+   }
   },
   {
    "category": "MODULATION",
@@ -985,7 +1167,10 @@
     "master3": false,
     "master4": false
    },
-   "page": 62
+   "page": 62,
+   "param_list": {
+    "single_master": 44
+   }
   },
   {
    "category": "MODULATION",
@@ -1002,7 +1187,10 @@
     "master3": true,
     "master4": false
    },
-   "page": 62
+   "page": 62,
+   "param_list": {
+    "single_master": 46
+   }
   },
   {
    "category": "MODULATION",
@@ -1019,7 +1207,10 @@
     "master3": false,
     "master4": false
    },
-   "page": 62
+   "page": 62,
+   "param_list": {
+    "single_master": 48
+   }
   },
   {
    "category": "MODULATION",
@@ -1036,7 +1227,10 @@
     "master3": false,
     "master4": false
    },
-   "page": 62
+   "page": 62,
+   "param_list": {
+    "single_master": 45
+   }
   },
   {
    "category": "MODULATION",
@@ -1053,7 +1247,10 @@
     "master3": false,
     "master4": false
    },
-   "page": 62
+   "page": 62,
+   "param_list": {
+    "single_master": 47
+   }
   },
   {
    "category": "MODULATION",
@@ -1070,7 +1267,10 @@
     "master3": false,
     "master4": false
    },
-   "page": 62
+   "page": 62,
+   "param_list": {
+    "single_master": 49
+   }
   },
   {
    "category": "MODULATION",
@@ -1087,7 +1287,10 @@
     "master3": true,
     "master4": false
    },
-   "page": 62
+   "page": 62,
+   "param_list": {
+    "single_master": 52
+   }
   },
   {
    "category": "MODULATION",
@@ -1104,7 +1307,10 @@
     "master3": false,
     "master4": false
    },
-   "page": 62
+   "page": 62,
+   "param_list": {
+    "single_master": 54
+   }
   },
   {
    "category": "MODULATION",
@@ -1121,7 +1327,10 @@
     "master3": false,
     "master4": false
    },
-   "page": 62
+   "page": 62,
+   "param_list": {
+    "single_master": 50
+   }
   },
   {
    "category": "MODULATION",
@@ -1138,7 +1347,10 @@
     "master3": false,
     "master4": false
    },
-   "page": 62
+   "page": 62,
+   "param_list": {
+    "single_master": 51
+   }
   },
   {
    "category": "MODULATION",
@@ -1155,7 +1367,10 @@
     "master3": false,
     "master4": false
    },
-   "page": 62
+   "page": 62,
+   "param_list": {
+    "single_master": 53
+   }
   },
   {
    "category": "MODULATION",
@@ -1172,7 +1387,10 @@
     "master3": false,
     "master4": false
    },
-   "page": 62
+   "page": 62,
+   "param_list": {
+    "single_master": 55
+   }
   },
   {
    "category": "MODULATION",
@@ -1189,7 +1407,10 @@
     "master3": false,
     "master4": false
    },
-   "page": 62
+   "page": 62,
+   "param_list": {
+    "single_master": 57
+   }
   },
   {
    "category": "MODULATION",
@@ -1206,7 +1427,10 @@
     "master3": false,
     "master4": false
    },
-   "page": 62
+   "page": 62,
+   "param_list": {
+    "single_master": 56
+   }
   },
   {
    "category": "MODULATION",
@@ -1223,7 +1447,10 @@
     "master3": false,
     "master4": false
    },
-   "page": 62
+   "page": 62,
+   "param_list": {
+    "single_master": 58
+   }
   },
   {
    "category": "MODULATION",
@@ -1240,11 +1467,14 @@
     "master3": false,
     "master4": false
    },
-   "page": 62
+   "page": 62,
+   "param_list": {
+    "single_master": 59
+   }
   },
   {
    "category": "MODULATION",
-   "name": "S PIRALIZER P",
+   "name": "SPIRALIZER P",
    "msb": 12,
    "lsb": 56,
    "description": "Unique filter applying Phaser processing with seemingly endless up/down pitch change.",
@@ -1257,7 +1487,10 @@
     "master3": false,
     "master4": false
    },
-   "page": 62
+   "page": 62,
+   "param_list": {
+    "single_master": 60
+   }
   },
   {
    "category": "MODULATION",
@@ -1274,7 +1507,10 @@
     "master3": false,
     "master4": false
    },
-   "page": 62
+   "page": 62,
+   "param_list": {
+    "single_master": 62
+   }
   },
   {
    "category": "MODULATION",
@@ -1291,7 +1527,10 @@
     "master3": false,
     "master4": false
    },
-   "page": 62
+   "page": 62,
+   "param_list": {
+    "single_master": 60
+   }
   },
   {
    "category": "MODULATION",
@@ -1308,7 +1547,10 @@
     "master3": false,
     "master4": false
    },
-   "page": 62
+   "page": 62,
+   "param_list": {
+    "single_master": 62
+   }
   },
   {
    "category": "MODULATION",
@@ -1325,7 +1567,10 @@
     "master3": false,
     "master4": false
    },
-   "page": 62
+   "page": 62,
+   "param_list": {
+    "single_master": 61
+   }
   },
   {
    "category": "OTHER",
@@ -1342,7 +1587,10 @@
     "master3": false,
     "master4": false
    },
-   "page": 63
+   "page": 63,
+   "param_list": {
+    "single_master": 63
+   }
   },
   {
    "category": "OTHER",
@@ -1359,7 +1607,10 @@
     "master3": false,
     "master4": false
    },
-   "page": 63
+   "page": 63,
+   "param_list": {
+    "single_master": 65
+   }
   },
   {
    "category": "OTHER",
@@ -1376,7 +1627,10 @@
     "master3": false,
     "master4": false
    },
-   "page": 63
+   "page": 63,
+   "param_list": {
+    "single_master": 64
+   }
   },
   {
    "category": "OTHER",
@@ -1393,7 +1647,10 @@
     "master3": false,
     "master4": false
    },
-   "page": 63
+   "page": 63,
+   "param_list": {
+    "single_master": 66
+   }
   },
   {
    "category": "OTHER",
@@ -1410,7 +1667,10 @@
     "master3": false,
     "master4": false
    },
-   "page": 63
+   "page": 63,
+   "param_list": {
+    "single_master": 67
+   }
   },
   {
    "category": "OTHER",
@@ -1427,7 +1687,10 @@
     "master3": false,
     "master4": false
    },
-   "page": 63
+   "page": 63,
+   "param_list": {
+    "single_master": 69
+   }
   },
   {
    "category": "OTHER",
@@ -1444,7 +1707,10 @@
     "master3": true,
     "master4": false
    },
-   "page": 63
+   "page": 63,
+   "param_list": {
+    "single_master": 68
+   }
   },
   {
    "category": "OTHER",
@@ -1461,7 +1727,10 @@
     "master3": true,
     "master4": false
    },
-   "page": 63
+   "page": 63,
+   "param_list": {
+    "single_master": 70
+   }
   },
   {
    "category": "OTHER",
@@ -1478,7 +1747,10 @@
     "master3": false,
     "master4": false
    },
-   "page": 63
+   "page": 63,
+   "param_list": {
+    "single_master": 71
+   }
   },
   {
    "category": "OTHER",
@@ -1495,7 +1767,10 @@
     "master3": false,
     "master4": false
    },
-   "page": 63
+   "page": 63,
+   "param_list": {
+    "single_master": 73
+   }
   },
   {
    "category": "OTHER",
@@ -1512,7 +1787,10 @@
     "master3": false,
     "master4": false
    },
-   "page": 63
+   "page": 63,
+   "param_list": {
+    "single_master": 72
+   }
   },
   {
    "category": "OTHER",
@@ -1529,7 +1807,10 @@
     "master3": false,
     "master4": false
    },
-   "page": 63
+   "page": 63,
+   "param_list": {
+    "single_master": 74
+   }
   },
   {
    "category": "OTHER",
@@ -1546,7 +1827,10 @@
     "master3": false,
     "master4": false
    },
-   "page": 63
+   "page": 63,
+   "param_list": {
+    "single_master": 75
+   }
   },
   {
    "category": "OTHER",
@@ -1563,7 +1847,10 @@
     "master3": false,
     "master4": false
    },
-   "page": 63
+   "page": 63,
+   "param_list": {
+    "single_master": 77
+   }
   },
   {
    "category": "OTHER",
@@ -1580,7 +1867,10 @@
     "master3": false,
     "master4": false
    },
-   "page": 63
+   "page": 63,
+   "param_list": {
+    "single_master": 76
+   }
   },
   {
    "category": "OTHER",
@@ -1597,7 +1887,10 @@
     "master3": false,
     "master4": false
    },
-   "page": 63
+   "page": 63,
+   "param_list": {
+    "single_master": 78
+   }
   },
   {
    "category": "OTHER",
@@ -1614,7 +1907,10 @@
     "master3": false,
     "master4": false
    },
-   "page": 63
+   "page": 63,
+   "param_list": {
+    "single_master": 79
+   }
   }
  ]
 }

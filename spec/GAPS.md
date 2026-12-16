@@ -1,0 +1,78 @@
+# What the official documents leave open
+
+The spec is built only from Yamaha's *SEQTRAK Data List* (OS V2.00, published 01/2026) and *SEQTRAK User Guide*.
+Below is everything those documents do not settle. Items marked **(assumed)** are encoded in the spec with a
+`note`, and must be confirmed on hardware before anyone relies on them. Page numbers refer to the Data List (DL)
+or User Guide (UG).
+
+## Protocol
+
+1. **Device number `n`.** Every SysEx message carries a device number in the low nibble of byte 3. The DL never
+   says which value the SEQTRAK answers to, or whether it ignores it. Test with `n = 0` first.
+2. **Format Version block (`00 7F 00`).** Every bulk set includes it (byte count 8, so 4 data bytes), but its
+   contents are not documented (DL p.119-120).
+3. **Name encoding.** Project, Sound and Sample names are "UTF8 (7-bit encoded)" (DL p.124, 140, 153). How
+   UTF-8 bytes of 0x80 and above are packed into 7-bit data is not described. ASCII names work as plain bytes.
+4. **SysEx transmit is off by default.** System `00 00 0C`/`10`/`14` (Legacy/USB/Bluetooth "Transmit System
+   Exclusive Message") all default to Off. Whether *replies* to dump/parameter requests are blocked by these
+   switches is not stated. Check before concluding the device is silent.
+5. **Edit buffer vs. user memory.** Writing a Sound bulk to `11 03..12 nn` (Sound User 1-16) is documented as a
+   receivable block, but not whether it is written to flash immediately, nor how it relates to the current project.
+6. **Bulk ordering.** DL p.120 says blocks between header and footer "can be received regardless of their order" and
+   "even if all of them are not transmitted". Whether a partial set leaves the rest of the sound untouched or
+   reset to defaults is not stated.
+
+## Address map
+
+7. **Which parts have chord notes and an arpeggiator.** The base-address table (DL p.119) says parts 7-9; the block
+   tables (DL p.136-139, 147) say "Part 1-10 (Drum, Synth, DX)". The spec follows p.119 (parts 7-9).
+8. **LFO Box 2/3 destination.** Range printed as `00 - 45` (0-69) but described as 0-68 (DL p.146). The LFO
+   destination table (DL p.155-156) has entries 0-23, 32-55 and 64-68 only.
+9. **XA Control.** Range `00 - 07`, five labels (DL p.148). Values 5-7 undefined.
+10. **Wave Number.** "1 - 4096" stored in 2 bytes with range `00 00 - 1F 7F` and default `00 01` (DL p.148).
+    Whether raw value = Wave List No. or No. − 1 is not stated. **(assumed: raw = No.)** User waves: 1-2048.
+11. **Sound number → Bank/Program.** The Sound List numbers Drum, Synth and DX sounds 1-2032 continuously
+    (DL p.4-28) and Preset banks are MSB 63 / LSB 0-31. The mapping `lsb = (no-1)//128, program = (no-1)%128`
+    is **(assumed)**. DrumKit banks (MSB 0x20+p) have no name list at all.
+12. **Defaults outside their range.** Sampler Loop Length default 0 vs range 0x50-0xFFFFFF (DL p.154): 0 seems to mean
+    "no sample".
+13. **Master EQ frequencies** give only the endpoints (e.g. "32 - 2000[Hz]", raw 04-28; DL p.129). The spec points them
+    at Effect Data Assign Table #3 (EQ Frequency), whose entries match those endpoints. **(assumed)**
+14. **3-band EQ Low Gain** is printed "(12.00 - +12.00[dB])" (missing minus). Taken as -12..+12 dB like Mid/High.
+15. **Master Tune unit.** "-102.4 - +102.3" with no unit (DL p.123). **(assumed: cents, 0.1 per step, centre 1024)**
+16. **Swing Offset raw limits.** Project "-58 - 0 - +58" and Arpeggiator "-60 - 0 - +60" are 2-byte values with
+    default `01 00` (=128). The spec assumes centre 128 and ±58/±60 steps. **(assumed)**
+
+## Values documented as a range only (no real-world meaning)
+
+17. **FM operator parameters** (DL p.152): EG Rate 1-4, EG Level 1-4, Keyboard Rate Scaling, Keyboard Level
+    Scaling depths, LFO AMD, Level Velocity Sensitivity, Output Level, Feedback Level, **Freq. Coarse (0-31) and
+    Fine (0-99)**: no ratio/Hz tables. Marked `"undocumented": true`. Fixed-mode frequency is not documented at all.
+18. **DX PEG Level** "-48 - 0 - 48 ... +/- 4Oct" (DL p.152): step size between the two is unclear.
+19. **DX algorithm diagrams** (DL p.161) are images; the spec has only "Algorithm 1-12".
+20. **AWM filter**: Cutoff 0-255, HPF Cutoff 0-255, Filter Gain 0-255 have no Hz/dB mapping (DL p.150).
+21. **Key-follow percentages**: "Pitch Key Follow Sensitivity", "Filter Cutoff Key Follow", "HPF Cutoff Key Follow"
+    are 0-127 for "-200 - +200[%]" (DL p.149-151). The step is not stated (default 0x40 vs 0x60/0x4A suggests a
+    non-linear or offset mapping).
+22. **Q tables**: "0 - 31 (0.7 - 10.3)" for 3-band Mid Q and element EQ Q; per-step values not listed.
+23. **Curves** "0-4" (Level Sens Key Curve, PEG/FEG Depth Velocity Sensitivity Curve) have no shape description.
+24. **LFO / EG times** (0-127) have no millisecond tables.
+
+## Effects
+
+25. **Effect parameter slots**: SysEx has 24 parameter slots per effect; the Effect Parameter List documents 16
+    (a few go to 17, 18 or 20). Slots above that are assumed unused.
+26. **Effect Template Number** (`... Template Number`, 1 byte) is "Refer to Effect Parameter List", which has no
+    template numbers. The Effect Preset List numbers presets per category, not per type. Relationship unknown.
+27. **Uninterpreted effect values** (range text kept in `range_text`): LP-HP FILTER Cutoff (0-256-512) and Resonance,
+    BIT CRUSHER Sample Rate (0-16383 → 0-100.00), BEAT REPEAT Play Speed, NOISE GATE+COMP+EQ attack/release,
+    2 Band EQ "EQ2 Q" (printed "0.1 - -12.0").
+28. **Table #23/#24** (Rev Hall/Room Time) are both listed for one parameter; which applies to which type is not stated.
+29. **Table #40** is "(reserved)".
+
+## MIDI channel messages (DL vs UG)
+
+30. **CC 116 FM Algorithm**: DL 0-11, UG 0-127.
+31. **CC 27 Arp Template**: DL 0-15, UG 0-16.
+32. **CC 29 Arp Speed**: only three points given ("0:200% - 3:100% - 9:25%").
+33. **CC 75 Decay/Release** targets different parameters per track type (DL p.108-110); there is no single SysEx equivalent.

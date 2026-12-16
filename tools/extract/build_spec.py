@@ -10,6 +10,10 @@ Layers (kept separate on purpose):
   tables/*.json     value tables referenced by "values" (waves, sounds, effects, EQ ...)
 """
 import json, os, re, sys, copy
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'py'))
+from seqtrak_codec import encode
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from midi_spec import midi
 from collections import OrderedDict
 
 SRC = "SEQTRAK Data List, OS V2.00 (SEQTRAK_data_list_En_D0.pdf, published 01/2026)"
@@ -213,7 +217,7 @@ OVERRIDES = {
  ("sound_general", 0x3D): {"kind": "table", "table": "eq3band_freq", "note": "Range 139.7 Hz - 10.1 kHz"},
  ("sound_general", 0x41): {"kind": "table", "table": "eq3band_freq", "note": "Range 503.8 Hz - 14.0 kHz"},
  ("sound_general", 0x40): {"kind": "number", "scale": 1, "offset": 0, "text": "0 - 31 (Q 0.7 - 10.3); Q per step not documented"},
- ("sound_general", 0x3B): {"kind": "number", "scale": 1, "offset": -64, "text": "-32..+32 = -12.00..+12.00 dB (0.375 dB/step)", "unit": "step"},
+ ("sound_general", 0x3B): {"kind": "number", "scale": 0.375, "offset": -24, "unit": "dB", "steps_text": "-32 - +32", "note": "Data List prints '(12.00 - +12.00[dB])'; the minus sign is taken to be missing."},
  ("sound_general", 0x45): enum_list(EQ2_TYPES), ("sound_general", 0x4A): enum_list(EQ2_TYPES),
  ("sound_general", 0x46): {"kind": "table", "table": "eq2band_freq", "note": "Range 63.0 Hz - 18.0 kHz"},
  ("sound_general", 0x4B): {"kind": "table", "table": "eq2band_freq", "note": "Range 63.0 Hz - 18.0 kHz"},
@@ -262,8 +266,8 @@ OVERRIDES = {
  ("awm_element_filter", 0x33): {"kind": "number", "scale": 1, "offset": 0, "text": "0 - 31 (Q 0.7 - 10.3)"},
  ("awm_element_filter", 0x34): {"kind": "table", "table": "eq3band_freq", "note": "50.1 Hz - 2.00 kHz (2-band) / 139.7 Hz - 12.9 kHz (P.EQ)"},
  ("awm_element_filter", 0x37): {"kind": "table", "table": "eq3band_freq", "note": "503.8 Hz - 10.1 kHz"},
- ("awm_element_filter", 0x36): {"kind": "number", "scale": 1, "offset": -64, "text": "-32..+32 = -12..+12 dB"},
- ("awm_element_filter", 0x39): {"kind": "number", "scale": 1, "offset": -64, "text": "-32..+32 = -12..+12 dB"},
+ ("awm_element_filter", 0x36): {"kind": "number", "scale": 0.375, "offset": -24, "unit": "dB", "steps_text": "-32 - +32"},
+ ("awm_element_filter", 0x39): {"kind": "number", "scale": 0.375, "offset": -24, "unit": "dB", "steps_text": "-32 - +32"},
  ("awm_element_filter", 0x43): enum_list(["+0", "+90", "+120", "+180", "+240", "+270"]),
  ("dx_common", 0x00): {"kind": "number", "scale": 1, "offset": 1, "note": "Algorithm 1-12; diagrams are images on Data List p.161."},
  ("dx_common", 0x0E): {"kind": "number", "scale": 1, "offset": -64, "text": "-48..+48 = +/- 4 octaves (2 semitones/step? not stated)"},
@@ -309,7 +313,7 @@ def build_address_map(rows):
     unresolved = []
     for key, rs in by.items():
         bid, title, h, m, idx, group = keymap[key]
-        params, i, prev_desc = [], 0, None
+        params, i, prev_desc, reserved = [], 0, None, []
         while i < len(rs):
             r = rs[i]; off = int(r['l'], 16); name = clean(r['name'])
             # name strings: consecutive "<X> Name N" one-byte rows -> one string field
@@ -324,6 +328,8 @@ def build_address_map(rows):
                 i = j; continue
             i += 1
             if name.lower() == 'reserved':
+                db = [int(x, 16) for x in re.findall(r'\b[0-9A-F]{2}\b', clean(r['default']))]
+                reserved.append({"offset": off, "size": r['size'], "default_bytes": (db + [0] * r['size'])[:r['size']]})
                 continue
             lines = [clean(x) for x in r['name'].split('\n') if clean(x)]
             base = re.sub(r'\s+(MSB|LSB)$', '', lines[0]) if lines else name
@@ -408,11 +414,20 @@ def build_address_map(rows):
         for p in params:
             if p['id'] in seen: p['id'] = f"{p['id']}_{p['offset']:02x}"
             seen[p['id']] = 1
+        img = [0] * size
+        for rv in reserved: img[rv['offset']:rv['offset'] + rv['size']] = rv['default_bytes']
+        for p in params:
+            if p['default'] is None: continue
+            try: bs = encode(p['encoding'], p['default'])
+            except Exception: continue
+            if len(bs) == p['size']: img[p['offset']:p['offset'] + p['size']] = bs
         mx = mid_expr(m)
         blocks_out.append(OrderedDict([("id", bid), ("title", title), ("group", group),
             ("address", {"high": int(h, 16), "mid": {"const": mx["const"], "vars": mx["vars"], "expr": mx["expr"]}, "low": 0}),
             ("index", idx), ("size", size), ("bulk_byte_count", size + 4),
-            ("pages", sorted({x['page'] for x in rs})), ("params", params)]))
+            ("pages", sorted({x['page'] for x in rs})),
+            ("default_image", bytes(img).hex(' ').upper()),
+            ("reserved", [r for r in reserved if any(r['default_bytes'])]), ("params", params)]))
     return blocks_out, unresolved
 
 # ---------------------------------------------------------------- protocol (Data List pp.111-121)
@@ -473,6 +488,87 @@ SOUND_PATCH = OrderedDict([
             "An init patch is built from each parameter's 'default' in address_map.json."]),
 ])
 
+# ---------------------------------------------------------------- effects
+TYPE_ALIASES = {"UNI COMP DOWN": "UNIVERSAL COMPRESSOR DOWN", "UNI COMP UP": "UNIVERSAL COMPRESSOR UP",
+                "PARALLEL COMP": "PARALLEL COMPRESSOR", "S PIRALIZER P": "SPIRALIZER P"}
+
+def effect_param_values(p):
+    """Interpret one effect parameter row: raw range from the 'Value' column plus a display rule."""
+    v = p["value"].replace('–', '-')
+    nums = [int(x) for x in re.findall(r'\d+', v)]
+    out = {"raw_range": [nums[0], nums[-1]] if nums else None}
+    if p["data_assign_table"]:
+        ids = [int(x) for x in re.findall(r'\d+', p["data_assign_table"])]
+        out["values"] = {"kind": "table", "table": "effect_data_assign/" + str(ids[0])}
+        if len(ids) > 1: out["values"]["alternatives"] = ["effect_data_assign/" + str(i) for i in ids[1:]]
+        return out
+    if not nums: return out
+    lo, hi = nums[0], nums[-1]
+    rt = p["range"].replace('–', '-').replace('= ', '=')
+    mb = re.fullmatch(r'([A-Z])63>([A-Z]) - \1=\2 - \1<\2(63)', rt)
+    if mb and (lo, hi) == (1, 127):
+        out["values"] = {"kind": "balance", "center": 64, "left": mb.group(1), "right": mb.group(2),
+                         "text": "1 = " + mb.group(1) + "63>" + mb.group(2) + ", 64 = " + mb.group(1) + "=" + mb.group(2) + ", 127 = " + mb.group(1) + "<" + mb.group(2) + "63"}
+        return out
+    mo = re.fullmatch(r'Off, (\d+(?:\.\d+)?) - (\d+(?:\.\d+)?)', rt)
+    if mo and lo == 0 and hi > 1:
+        a, b = float(mo.group(1)), float(mo.group(2)); sc = (b - a) / (hi - 1)
+        out["values"] = {"kind": "number", "scale": nice(round(sc, 6)), "offset": nice(round(a - sc, 6)), "special": {"0": "Off"}}
+        return out
+    mn = re.fullmatch(r'([A-G]#?-?\d) - ([A-G]#?-?\d)', rt)
+    if mn and note_num(mn.group(1)) == lo and note_num(mn.group(2)) == hi:
+        out["values"] = {"kind": "note", "convention": "C-2 = 0, C3 = 60"}; return out
+    if rt == 'L63 - C - R63' and (lo, hi) == (1, 127):
+        out["values"] = {"kind": "pan", "center": 64, "text": "L63 ... C ... R63"}; return out
+    if rt == 'Off - On' and (lo, hi) == (0, 1):
+        out["values"] = {"kind": "enum", "map": {"0": "Off", "1": "On"}}; return out
+    ml = re.fullmatch(r'([A-Z]) - ([A-Z])', rt)
+    if ml and ord(ml.group(2)) - ord(ml.group(1)) == hi - lo:
+        out["values"] = {"kind": "enum", "map": {str(lo + i): chr(ord(ml.group(1)) + i) for i in range(hi - lo + 1)}}; return out
+    labels = [x.strip() for x in rt.split(',')]
+    if len(labels) == hi - lo + 1 and len(labels) > 1 and ' - ' not in rt:
+        out["values"] = {"kind": "enum", "map": {str(lo + i): l for i, l in enumerate(labels)}}; return out
+    rt = re.sub(r'(-?\d+(?:\.\d+)?)\s?(semitones|cent|deg)', r'\1[\2]', rt)
+    vi = interpret(rt.replace('dB', '[dB]').replace('ms', '[ms]').replace('%', '[%]'), lo, hi)
+    if vi and vi.get("kind") == "number": out["values"] = vi
+    return out
+
+def build_effects(lists_dir):
+    E = json.load(open(os.path.join(lists_dir, "effect_params.json")))["effects"]
+    T = json.load(open(os.path.join(lists_dir, "effect_types.json")))["types"]
+    for t in T: t["name"] = TYPE_ALIASES.get(t["name"], t["name"])
+    # resolve "n - m Same as the parameters shaded in gray in CROSS DELAY" (the shaded rows are CROSS DELAY 13-16, Data List p.65/87)
+    cross = {e["block"]: e for e in E if e["title"] == "CROSS DELAY"}
+    lists = []
+    for e in E:
+        params = {p["no"]: p for p in e["params"]}
+        notes = []
+        for n in e["notes"]:
+            if "params" in n and "CROSS DELAY" in n["text"]:
+                a, b = n["params"]; src = cross[e["block"] if e["block"] in cross else "single_master"]
+                shaded = [q for q in src["params"] if 13 <= q["no"] <= 16]
+                for k, q in zip(range(a, b + 1), shaded): params[k] = dict(q, no=k, inherited_from="CROSS DELAY #" + str(q["no"]))
+            else:
+                notes.append(n["text"])
+        rows = []
+        for k in sorted(params):
+            q = params[k]
+            if q["name"] in ("---", ""): continue
+            row = OrderedDict([("no", k), ("name", clean(q["name"])), ("range_text", clean(q["range"])), ("value_text", q["value"])])
+            row.update(effect_param_values(q))
+            if q.get("default_slider"): row["default_slider"] = [int(x) for x in re.findall(r'\d+', q["default_slider"])]
+            if q.get("inherited_from"): row["inherited_from"] = q["inherited_from"]
+            row["page"] = e["page"]
+            rows.append(row)
+        names = [TYPE_ALIASES.get(n.strip(), n.strip()) for n in re.split(r', | / ', e["title"])]
+        lists.append(OrderedDict([("block", e["block"]), ("types", names), ("page", e["page"]), ("notes", notes), ("params", rows)]))
+    index = {(l["block"], n): i for i, l in enumerate(lists) for n in l["types"]}
+    for t in T:
+        t["param_list"] = {}
+        if (("single_master", t["name"])) in index: t["param_list"]["single_master"] = index[("single_master", t["name"])]
+        if (("send", t["name"])) in index: t["param_list"]["send"] = index[("send", t["name"])]
+    return T, lists
+
 def main():
     rows = json.load(open(sys.argv[1])); lists = sys.argv[2]; out = sys.argv[3]
     blocks, unresolved = build_address_map(rows)
@@ -484,6 +580,13 @@ def main():
     with open(os.path.join(out, "encodings.json"), "w") as f: json.dump({"encodings": ENCODINGS}, f, ensure_ascii=False, indent=1); f.write("\n")
     with open(os.path.join(out, "protocol.json"), "w") as f: json.dump(PROTOCOL, f, ensure_ascii=False, indent=1); f.write("\n")
     with open(os.path.join(out, "sound_patch.json"), "w") as f: json.dump(SOUND_PATCH, f, ensure_ascii=False, indent=1); f.write("\n")
+    with open(os.path.join(out, "midi.json"), "w") as f: json.dump(midi(), f, ensure_ascii=False, indent=1); f.write("\n")
+    T, L = build_effects(lists)
+    tdir = os.path.join(out, "tables"); os.makedirs(tdir, exist_ok=True)
+    with open(os.path.join(tdir, "effect_types.json"), "w") as f:
+        json.dump({"source": "Data List pp.61-63", "note": "param_list gives the index into effect_params.json 'lists' for the Single/Master and Send blocks. Type is sent as the (MSB, LSB) pair.", "types": T}, f, ensure_ascii=False, indent=1); f.write("\n")
+    with open(os.path.join(tdir, "effect_params.json"), "w") as f:
+        json.dump({"source": "Data List pp.64-88", "note": "Parameter n of an effect is written to '<slot> Parameter n' (2 bytes, u14_7bit). raw_range comes from the Value column.", "lists": L}, f, ensure_ascii=False, indent=1); f.write("\n")
     for u in unresolved: print("UNRESOLVED", u)
     print(len(blocks), "blocks", sum(len(b['params']) for b in blocks), "params")
 

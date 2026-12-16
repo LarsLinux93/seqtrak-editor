@@ -1,0 +1,888 @@
+{
+ "source": "Data List pp.2, 111-117, 162; User Guide ch.18.3",
+ "tracks": [
+  {
+   "track": 1,
+   "name": "KICK",
+   "group": "drum",
+   "channel": 1,
+   "part": 0,
+   "engine": "awm2"
+  },
+  {
+   "track": 2,
+   "name": "SNARE",
+   "group": "drum",
+   "channel": 2,
+   "part": 1,
+   "engine": "awm2"
+  },
+  {
+   "track": 3,
+   "name": "CLAP",
+   "group": "drum",
+   "channel": 3,
+   "part": 2,
+   "engine": "awm2"
+  },
+  {
+   "track": 4,
+   "name": "HAT 1",
+   "group": "drum",
+   "channel": 4,
+   "part": 3,
+   "engine": "awm2"
+  },
+  {
+   "track": 5,
+   "name": "HAT 2",
+   "group": "drum",
+   "channel": 5,
+   "part": 4,
+   "engine": "awm2"
+  },
+  {
+   "track": 6,
+   "name": "PERC 1",
+   "group": "drum",
+   "channel": 6,
+   "part": 5,
+   "engine": "awm2"
+  },
+  {
+   "track": 7,
+   "name": "PERC 2",
+   "group": "drum",
+   "channel": 7,
+   "part": 6,
+   "engine": "awm2"
+  },
+  {
+   "track": 8,
+   "name": "SYNTH 1",
+   "group": "synth",
+   "channel": 8,
+   "part": 7,
+   "engine": "awm2"
+  },
+  {
+   "track": 9,
+   "name": "SYNTH 2",
+   "group": "synth",
+   "channel": 9,
+   "part": 8,
+   "engine": "awm2"
+  },
+  {
+   "track": 10,
+   "name": "DX",
+   "group": "dx",
+   "channel": 10,
+   "part": 9,
+   "engine": "fm"
+  },
+  {
+   "track": 11,
+   "name": "SAMPLER",
+   "group": "sampler",
+   "channel": 11,
+   "part": 10,
+   "engine": "awm2_sampler"
+  }
+ ],
+ "note_range": [
+  0,
+  127
+ ],
+ "note_convention": "0 = C-2, 60 = C3, 127 = G8",
+ "control_changes": [
+  {
+   "cc": 0,
+   "name": "Bank Select MSB",
+   "range": [
+    0,
+    127
+   ],
+   "transmit": true,
+   "receive": true,
+   "tracks": "all",
+   "note": "Executed when the following Program Change arrives."
+  },
+  {
+   "cc": 5,
+   "name": "Portamento Time",
+   "range": [
+    0,
+    127
+   ],
+   "transmit": true,
+   "receive": true,
+   "tracks": [
+    "synth",
+    "dx"
+   ],
+   "sysex_equivalent": "sound_general.portamento_time"
+  },
+  {
+   "cc": 6,
+   "name": "Data Entry MSB",
+   "range": [
+    0,
+    127
+   ],
+   "transmit": false,
+   "receive": true,
+   "tracks": "all",
+   "note": "RPN only"
+  },
+  {
+   "cc": 7,
+   "name": "Track Volume",
+   "range": [
+    0,
+    127
+   ],
+   "transmit": true,
+   "receive": true,
+   "tracks": "all",
+   "sysex_equivalent": "track_general.volume"
+  },
+  {
+   "cc": 10,
+   "name": "Pan",
+   "range": [
+    0,
+    127
+   ],
+   "transmit": true,
+   "receive": true,
+   "tracks": "all",
+   "values": {
+    "kind": "pan",
+    "center": 64
+   },
+   "sysex_equivalent": "track_general.pan"
+  },
+  {
+   "cc": 11,
+   "name": "Expression",
+   "range": [
+    0,
+    127
+   ],
+   "transmit": false,
+   "receive": true,
+   "tracks": "all"
+  },
+  {
+   "cc": 20,
+   "name": "EQ High Gain",
+   "range": [
+    40,
+    88
+   ],
+   "transmit": true,
+   "receive": true,
+   "tracks": "all",
+   "values": {
+    "kind": "number",
+    "scale": 0.5,
+    "offset": -32,
+    "unit": "dB"
+   },
+   "note": "40:-12dB - 64:0 - 88:+12dB"
+  },
+  {
+   "cc": 21,
+   "name": "EQ Low Gain",
+   "range": [
+    40,
+    88
+   ],
+   "transmit": true,
+   "receive": true,
+   "tracks": "all",
+   "values": {
+    "kind": "number",
+    "scale": 0.5,
+    "offset": -32,
+    "unit": "dB"
+   },
+   "note": "40:-12dB - 64:0 - 88:+12dB"
+  },
+  {
+   "cc": 23,
+   "name": "Mute",
+   "range": [
+    0,
+    127
+   ],
+   "transmit": false,
+   "receive": true,
+   "tracks": "all",
+   "values": {
+    "kind": "threshold",
+    "map": {
+     "0-63": "Off",
+     "64-127": "On"
+    }
+   }
+  },
+  {
+   "cc": 24,
+   "name": "Solo",
+   "range": [
+    0,
+    11
+   ],
+   "transmit": false,
+   "receive": true,
+   "tracks": "all",
+   "values": {
+    "kind": "enum",
+    "map": {
+     "0": "Off",
+     "1": "Track 1",
+     "2": "Track 2",
+     "3": "Track 3",
+     "4": "Track 4",
+     "5": "Track 5",
+     "6": "Track 6",
+     "7": "Track 7",
+     "8": "Track 8",
+     "9": "Track 9",
+     "10": "Track 10",
+     "11": "Track 11"
+    }
+   }
+  },
+  {
+   "cc": 25,
+   "name": "Drum Pitch",
+   "range": [
+    40,
+    88
+   ],
+   "transmit": true,
+   "receive": true,
+   "tracks": [
+    "drum"
+   ],
+   "values": {
+    "kind": "number",
+    "scale": 1,
+    "offset": -64,
+    "unit": "semitones"
+   }
+  },
+  {
+   "cc": 26,
+   "name": "Mono/Poly/Chord",
+   "range": [
+    0,
+    2
+   ],
+   "transmit": true,
+   "receive": true,
+   "tracks": [
+    "synth",
+    "dx"
+   ],
+   "values": {
+    "kind": "enum",
+    "map": {
+     "0": "Mono",
+     "1": "Poly",
+     "2": "Chord"
+    }
+   },
+   "sysex_equivalent": "sound_general.mono_poly_mode"
+  },
+  {
+   "cc": 27,
+   "name": "Arp Template",
+   "range": [
+    0,
+    15
+   ],
+   "transmit": true,
+   "receive": true,
+   "tracks": [
+    "synth",
+    "dx"
+   ],
+   "values": {
+    "kind": "table",
+    "table": "arp_presets",
+    "note": "0 = Off"
+   },
+   "note": "User Guide says 0-16 (see GAPS)",
+   "sysex_equivalent": "sound_arpeggiator.arp_template"
+  },
+  {
+   "cc": 28,
+   "name": "Arp Gate",
+   "range": [
+    0,
+    127
+   ],
+   "transmit": true,
+   "receive": true,
+   "tracks": [
+    "synth",
+    "dx"
+   ],
+   "note": "0:0% - 127:200%"
+  },
+  {
+   "cc": 29,
+   "name": "Arp Speed",
+   "range": [
+    0,
+    9
+   ],
+   "transmit": true,
+   "receive": true,
+   "tracks": [
+    "synth",
+    "dx"
+   ],
+   "note": "0:200% - 3:100% - 9:25%; matches ARP Unit Multiply order reversed? not stated (see GAPS)"
+  },
+  {
+   "cc": 32,
+   "name": "Bank Select LSB",
+   "range": [
+    0,
+    127
+   ],
+   "transmit": true,
+   "receive": true,
+   "tracks": "all"
+  },
+  {
+   "cc": 38,
+   "name": "Data Entry LSB",
+   "range": [
+    0,
+    127
+   ],
+   "transmit": false,
+   "receive": true,
+   "tracks": "all",
+   "note": "RPN only"
+  },
+  {
+   "cc": 64,
+   "name": "Sustain Switch",
+   "range": [
+    0,
+    127
+   ],
+   "transmit": false,
+   "receive": true,
+   "tracks": "all"
+  },
+  {
+   "cc": 65,
+   "name": "Portamento Switch",
+   "range": [
+    0,
+    1
+   ],
+   "transmit": true,
+   "receive": true,
+   "tracks": "all",
+   "values": {
+    "kind": "enum",
+    "map": {
+     "0": "Off",
+     "1": "On"
+    }
+   },
+   "sysex_equivalent": "sound_general.portamento_switch"
+  },
+  {
+   "cc": 66,
+   "name": "Sostenuto",
+   "range": [
+    0,
+    127
+   ],
+   "transmit": false,
+   "receive": true,
+   "tracks": "all",
+   "values": {
+    "kind": "threshold",
+    "map": {
+     "0-63": "Off",
+     "64-127": "On"
+    }
+   }
+  },
+  {
+   "cc": 71,
+   "name": "Filter Resonance",
+   "range": [
+    0,
+    127
+   ],
+   "transmit": true,
+   "receive": true,
+   "tracks": "all",
+   "values": {
+    "kind": "number",
+    "scale": 1,
+    "offset": -64,
+    "text": "0:-64 - 64:0 - 127:+63 (relative offset)"
+   },
+   "sysex_equivalent": "sound_general.filter_resonance_width"
+  },
+  {
+   "cc": 73,
+   "name": "EG Attack Time",
+   "range": [
+    0,
+    127
+   ],
+   "transmit": true,
+   "receive": true,
+   "tracks": "all",
+   "values": {
+    "kind": "number",
+    "scale": 1,
+    "offset": -64,
+    "text": "0:-64 - 64:0 - 127:+63 (relative offset)"
+   },
+   "sysex_equivalent": "sound_general.aeg_attack_time"
+  },
+  {
+   "cc": 74,
+   "name": "Filter Cutoff",
+   "range": [
+    0,
+    127
+   ],
+   "transmit": true,
+   "receive": true,
+   "tracks": "all",
+   "values": {
+    "kind": "number",
+    "scale": 1,
+    "offset": -64,
+    "text": "0:-64 - 64:0 - 127:+63 (relative offset)"
+   },
+   "sysex_equivalent": "sound_general.filter_cutoff_frequency"
+  },
+  {
+   "cc": 75,
+   "name": "EG Decay/Release Time",
+   "range": [
+    0,
+    127
+   ],
+   "transmit": true,
+   "receive": true,
+   "tracks": "all",
+   "values": {
+    "kind": "number",
+    "scale": 1,
+    "offset": -64,
+    "text": "0:-64 - 64:0 - 127:+63 (relative offset)"
+   },
+   "note": "Synth/DX: AEG Decay/Release Offset; Drum: AEG Decay Time (Data List pp.108-109)"
+  },
+  {
+   "cc": 91,
+   "name": "Reverb Send",
+   "range": [
+    0,
+    127
+   ],
+   "transmit": true,
+   "receive": true,
+   "tracks": "all",
+   "sysex_equivalent": "sound_general.reverb_send"
+  },
+  {
+   "cc": 94,
+   "name": "Delay Send",
+   "range": [
+    0,
+    127
+   ],
+   "transmit": true,
+   "receive": true,
+   "tracks": "all",
+   "sysex_equivalent": "sound_general.variation_send"
+  },
+  {
+   "cc": 96,
+   "name": "Data Entry Increment",
+   "range": [
+    127,
+    127
+   ],
+   "transmit": false,
+   "receive": true,
+   "tracks": "all"
+  },
+  {
+   "cc": 97,
+   "name": "Data Entry Decrement",
+   "range": [
+    127,
+    127
+   ],
+   "transmit": false,
+   "receive": true,
+   "tracks": "all"
+  },
+  {
+   "cc": 102,
+   "name": "Master Effect 1 - Assigned Parameter 1",
+   "range": [
+    0,
+    127
+   ],
+   "transmit": true,
+   "receive": true,
+   "tracks": "channel 1"
+  },
+  {
+   "cc": 103,
+   "name": "Master Effect 1 - Assigned Parameter 2",
+   "range": [
+    0,
+    127
+   ],
+   "transmit": true,
+   "receive": true,
+   "tracks": "channel 1"
+  },
+  {
+   "cc": 104,
+   "name": "Master Effect 1 - Assigned Parameter 3",
+   "range": [
+    0,
+    127
+   ],
+   "transmit": true,
+   "receive": true,
+   "tracks": "channel 1"
+  },
+  {
+   "cc": 105,
+   "name": "Master Effect 2 - Assigned Parameter 1",
+   "range": [
+    0,
+    127
+   ],
+   "transmit": true,
+   "receive": true,
+   "tracks": "channel 1"
+  },
+  {
+   "cc": 106,
+   "name": "Master Effect 3 - Assigned Parameter 1",
+   "range": [
+    0,
+    127
+   ],
+   "transmit": true,
+   "receive": true,
+   "tracks": "channel 1"
+  },
+  {
+   "cc": 107,
+   "name": "Single Effect - Assigned Parameter 1",
+   "range": [
+    0,
+    127
+   ],
+   "transmit": true,
+   "receive": true,
+   "tracks": "all"
+  },
+  {
+   "cc": 108,
+   "name": "Single Effect - Assigned Parameter 2",
+   "range": [
+    0,
+    127
+   ],
+   "transmit": true,
+   "receive": true,
+   "tracks": "all"
+  },
+  {
+   "cc": 109,
+   "name": "Single Effect - Assigned Parameter 3",
+   "range": [
+    0,
+    127
+   ],
+   "transmit": true,
+   "receive": true,
+   "tracks": "all"
+  },
+  {
+   "cc": 110,
+   "name": "Send Reverb - Assigned Parameter 1",
+   "range": [
+    0,
+    127
+   ],
+   "transmit": true,
+   "receive": true,
+   "tracks": "channel 1"
+  },
+  {
+   "cc": 111,
+   "name": "Send Reverb - Assigned Parameter 2",
+   "range": [
+    0,
+    127
+   ],
+   "transmit": true,
+   "receive": true,
+   "tracks": "channel 1"
+  },
+  {
+   "cc": 112,
+   "name": "Send Reverb - Assigned Parameter 3",
+   "range": [
+    0,
+    127
+   ],
+   "transmit": true,
+   "receive": true,
+   "tracks": "channel 1"
+  },
+  {
+   "cc": 113,
+   "name": "Send Delay - Assigned Parameter 1",
+   "range": [
+    0,
+    127
+   ],
+   "transmit": true,
+   "receive": true,
+   "tracks": "channel 1"
+  },
+  {
+   "cc": 114,
+   "name": "Send Delay - Assigned Parameter 2",
+   "range": [
+    0,
+    127
+   ],
+   "transmit": true,
+   "receive": true,
+   "tracks": "channel 1"
+  },
+  {
+   "cc": 115,
+   "name": "Send Delay - Assigned Parameter 3",
+   "range": [
+    0,
+    127
+   ],
+   "transmit": true,
+   "receive": true,
+   "tracks": "channel 1"
+  },
+  {
+   "cc": 116,
+   "name": "FM Algorithm",
+   "range": [
+    0,
+    11
+   ],
+   "transmit": true,
+   "receive": true,
+   "tracks": [
+    "dx"
+   ],
+   "note": "Data List 0-11; User Guide 0-127 (see GAPS)",
+   "sysex_equivalent": "dx_common.algorithm"
+  },
+  {
+   "cc": 117,
+   "name": "FM Modulation Amount",
+   "range": [
+    0,
+    127
+   ],
+   "transmit": true,
+   "receive": true,
+   "tracks": [
+    "dx"
+   ],
+   "sysex_equivalent": "sound_general.mod_amount_offset"
+  },
+  {
+   "cc": 118,
+   "name": "FM Modulator Frequency",
+   "range": [
+    0,
+    127
+   ],
+   "transmit": true,
+   "receive": true,
+   "tracks": [
+    "dx"
+   ],
+   "sysex_equivalent": "sound_general.freq_ratio_offset"
+  },
+  {
+   "cc": 119,
+   "name": "FM Modulator Feedback",
+   "range": [
+    0,
+    127
+   ],
+   "transmit": true,
+   "receive": true,
+   "tracks": [
+    "dx"
+   ],
+   "sysex_equivalent": "sound_general.feedback_offset"
+  }
+ ],
+ "rpn": [
+  {
+   "lsb": 0,
+   "msb": 0,
+   "name": "Pitch Bend Sensitivity",
+   "data": "MSB 0x00-0x18 = 0-24 semitones"
+  },
+  {
+   "lsb": 1,
+   "msb": 0,
+   "name": "Master Fine Tune",
+   "data": "{MSB,LSB} 00,00 - 40,00 - 7F,7F = -100 - 0 - +99.99 cent"
+  },
+  {
+   "lsb": 2,
+   "msb": 0,
+   "name": "Master Coarse Tune",
+   "data": "MSB 0x28-0x40-0x58 = -24 - 0 - +24 semitones"
+  },
+  {
+   "lsb": 127,
+   "msb": 127,
+   "name": "RPN Reset"
+  }
+ ],
+ "bank_select": [
+  {
+   "msb": 64,
+   "lsb": [
+    0,
+    0
+   ],
+   "program": [
+    0,
+    8
+   ],
+   "type": "project",
+   "memory": "User 1",
+   "note": "Program 8 = temporary project; channel ignored"
+  },
+  {
+   "msb": 63,
+   "lsb": [
+    0,
+    31
+   ],
+   "program": [
+    0,
+    127
+   ],
+   "type": "drum_synth_dx_sound",
+   "memory": "Preset 1-32"
+  },
+  {
+   "msb": 63,
+   "lsb": [
+    32,
+    47
+   ],
+   "program": [
+    0,
+    127
+   ],
+   "type": "drum_synth_dx_sound",
+   "memory": "User 1-16"
+  },
+  {
+   "msb": 62,
+   "lsb": [
+    0,
+    3
+   ],
+   "program": [
+    0,
+    127
+   ],
+   "type": "sampler_element",
+   "memory": "Preset 1-4",
+   "note": "MIDI channel selects the element"
+  },
+  {
+   "msb": 62,
+   "lsb": [
+    4,
+    11
+   ],
+   "program": [
+    0,
+    127
+   ],
+   "type": "sampler_element",
+   "memory": "User 1-8",
+   "note": "Program 72-127 of User 8 are temporary areas for the sampler"
+  },
+  {
+   "msb": "0x20 | p",
+   "msb_range": [
+    32,
+    38
+   ],
+   "lsb": [
+    0,
+    31
+   ],
+   "program": [
+    0,
+    127
+   ],
+   "type": "drumkit_sound",
+   "memory": "Preset 1-32",
+   "note": "p = drum part 0-6; channel selects the element"
+  },
+  {
+   "msb": "0x20 | p",
+   "msb_range": [
+    32,
+    38
+   ],
+   "lsb": [
+    32,
+    47
+   ],
+   "program": [
+    0,
+    127
+   ],
+   "type": "drumkit_sound",
+   "memory": "User 1-16"
+  }
+ ],
+ "sound_number_to_bank": {
+  "inferred": true,
+  "rule": "msb = 63, lsb = (no - 1) // 128, program = (no - 1) % 128",
+  "note": "Sound List numbers run 1-2032 across Drum, Synth and DX (Data List pp.4-28) and Preset banks hold 32 x 128. The Data List does not state this mapping; verify on hardware."
+ }
+}
