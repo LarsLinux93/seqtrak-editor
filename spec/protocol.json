@@ -7,11 +7,12 @@
  ],
  "model_id": 12,
  "device_number": {
-  "description": "Low nibble n of the 3rd byte (0x1n, 0x0n, 0x2n, 0x3n). The Data List does not say which value the SEQTRAK answers to; see GAPS.",
+  "description": "Low nibble n of the 3rd byte (0x1n, 0x0n, 0x2n, 0x3n). The Data List does not say which value the SEQTRAK answers to; n = 0 works on hardware (GAPS #39).",
   "range": [
    0,
    15
-  ]
+  ],
+  "use": 0
  },
  "identity": {
   "request": {
@@ -42,7 +43,7 @@
    "direction": "both",
    "template": "F0 43 0n 7F 1C bh bl 0C ah am al dd... cc F7",
    "byte_count": "bh,bl: 7-bit each, count = (bh<<7)|bl = number of bytes from Model ID up to (not including) the checksum = block size + 4",
-   "checksum": "cc = (-(sum of bh, bl, 0C, ah, am, al and all dd)) & 0x7F, so the 7-bit sum of those bytes plus cc is 0"
+   "checksum": "cc = (-(sum of 0C, ah, am, al and all dd)) & 0x7F, so the 7-bit sum of those bytes plus cc is 0. The byte count is NOT included: confirmed on hardware (GAPS #35), although the Data List p.115 says it is."
   },
   "dump_request": {
    "direction": "receive",
@@ -341,7 +342,13 @@
    "address": "00 7F 00",
    "byte_count": 8,
    "size": 4,
-   "note": "Sent in every bulk set; contents not documented (see GAPS)."
+   "observed": [
+    1,
+    1,
+    0,
+    0
+   ],
+   "note": "Sent in every bulk set. Not documented; a SEQTRAK sent 01 01 00 00 (GAPS #37)."
   }
  }
 }

@@ -56,7 +56,7 @@
         "name": {"type": "string"},
         "offset": {"type": "integer", "minimum": 0, "maximum": 127},
         "size": {"type": "integer", "minimum": 1},
-        "encoding": {"enum": ["u7", "u14_7bit", "pair_msb_lsb", "u8_nibbles", "u16_nibbles", "u24_7bit", "bitfield7", "ascii7_char"]},
+        "encoding": {"enum": ["u7", "u14_7bit", "pair_msb_lsb", "u8_nibbles", "u16_nibbles", "u24_7bit", "bitfield7", "ascii7_char", "packed_8to7"]},
         "range": {"oneOf": [{"type": "null"}, {"type": "array", "items": {"type": "integer"}, "minItems": 2, "maxItems": 2}]},
         "allowed": {"type": "array", "items": {"type": "array", "items": {"type": "integer"}, "minItems": 2, "maxItems": 2}},
         "default": {"oneOf": [{"type": "null"}, {"type": "integer"}, {"type": "array", "items": {"type": "integer"}}]},

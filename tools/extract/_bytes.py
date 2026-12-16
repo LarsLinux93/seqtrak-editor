@@ -35,6 +35,7 @@ def decode(enc, b):
     raise ValueError(enc)
 
 def checksum(data):
+    """Bulk checksum over model ID, address and data (NOT the byte count; hardware finding, GAPS #35)."""
     return (-sum(data)) & 0x7F
 
 def mid_byte(block, **idx):
@@ -53,8 +54,8 @@ def parameter_request(block, param, device=0, **idx):
 
 def bulk_dump(addr, data, device=0):
     count = len(data) + 4
-    body = [(count >> 7) & 0x7F, count & 0x7F, 0x0C] + list(addr) + list(data)
-    return [0xF0, 0x43, 0x00 | device, 0x7F, 0x1C] + body + [checksum(body), 0xF7]
+    summed = [0x0C] + list(addr) + list(data)
+    return [0xF0, 0x43, 0x00 | device, 0x7F, 0x1C, (count >> 7) & 0x7F, count & 0x7F] + summed + [checksum(summed), 0xF7]
 
 def dump_request(addr, device=0):
     return [0xF0, 0x43, 0x20 | device, 0x7F, 0x1C, 0x0C] + list(addr) + [0xF7]

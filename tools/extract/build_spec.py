@@ -45,7 +45,7 @@ BLOCKS = [
  ("sound_general", "Sound Common / General", "31", "1p", {"p": {"values": list(range(11)), "label": "Part 0..10"}}, "Sound"),
  ("sound_insertion_a", "Sound Common / Insertion A", "31", "2p", {"p": {"values": list(range(11)), "label": "Part 0..10"}}, "Sound"),
  ("sound_insertion_b", "Sound Common / Insertion B", "31", "3p", {"p": {"values": list(range(11)), "label": "Part 0..10"}}, "Sound"),
- ("sound_lfo", "Sound Common / LFO", "31", "4p", {"p": {"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 10], "label": "Part 0..8, 10 (not DX)"}}, "Sound"),
+ ("sound_lfo", "Sound Common / LFO", "31", "4p", {"p": {"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], "label": "Part 0..10 (DL p.119 leaves out 9; a SEQTRAK DX dump includes 31 49 00, GAPS #42)"}}, "Sound"),
  ("sound_arpeggiator", "Sound Common / Arpeggiator", "31", "5p", {"p": {"values": [7, 8, 9], "label": "Part 7..9 (SYNTH 1, SYNTH 2, DX)"}}, "Sound"),
  ("awm_element_osc", "Sound Drum/Synth/SAMPLER (AWM element) / Oscillator, Amplitude, Pitch", "41", "ep",
   {"e": {"values": list(range(8)), "label": "Element 0..7 = Element 1..8 (SAMPLER part: element 0..6)"}, "p": {"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 10], "label": "Part 0..8, 10 (not DX)"}}, "Sound"),
@@ -78,7 +78,7 @@ ENCODINGS = OrderedDict([
  ("u16_nibbles", {"bytes": 4, "description": "Four bytes carrying 4 bits each, most significant first: value = (b0<<12)|(b1<<8)|(b2<<4)|b3."}),
  ("u24_7bit", {"bytes": 4, "description": "Four bytes: b0 carries bits 23-21 (3 bits), b1..b3 carry 7 bits each: value = (b0<<21)|(b1<<14)|(b2<<7)|b3."}),
  ("bitfield7", {"bytes": 1, "description": "One data byte whose bits are independent flags; see 'values.bits'."}),
- ("ascii7_char", {"bytes": 1, "description": "One character of a name. The Data List says 'UTF8 (7-bit encoded)' without further detail; see GAPS.md."}),
+ ("packed_8to7", {"bytes": None, "description": "8-to-7 packing of 8-bit data (Data List: 'UTF8 (7-bit encoded)'). Each group of up to 8 data bytes is one byte holding the top bits of the following up-to-7 bytes, then those 7 bytes with bit 7 cleared. Confirmed on hardware: 'hats08' arrives as 00 68 61 74 73 30 38 00 (GAPS #36). Which bit of the first byte belongs to which following byte is not yet known; ASCII text has all top bits 0."}),
 ])
 
 def decode_example(enc):
@@ -284,6 +284,39 @@ for blk in ("master_effect", "ad_insertion_a", "sound_insertion_a"):
     OVERRIDES[(blk, 0x43)] = SIDE_CHAIN
 
 # Raw ranges that the byte-wise Range column states too loosely (the Description gives the real limits).
+# Readings from other official Yamaha documents, applied only after a SEQTRAK hardware test confirmed them
+# (Chris, 2026-12-16, tests T1-T8). Each carries "confirmed" with the source document and the test.
+def _hw(source, test):
+    return {"source_doc": source, "test": test, "on": "SEQTRAK, 2026-12-16"}
+OVERRIDES.update({
+ ("dx_common", 0x04): {"kind": "enum", "labels": ["Sine", "Triangle", "Saw Up", "Saw Down", "Square", "S&H 8", "S&H"],
+                       "confirmed": _hw("reface DX Data List p.9", "T1, T3: values 3-6 accepted and audibly correct")},
+ **{("dx_common", o): {"kind": "number", "scale": 1, "offset": -64, "unit": "semitones",
+                        "text": "-48..+48 semitones = +/- 4 octaves, 1 semitone per step",
+                        "confirmed": _hw("reface DX Data List p.9, Reference Manual p.9", "T2: raw 76 = +1 octave, 88 = +2 octaves")}
+    for o in (0x0E, 0x0F, 0x10, 0x11)},
+ ("dx_operator", 0x1A): {"kind": "number", "scale": 1, "offset": 0, "undocumented": True,
+                         "note": "Ratio mode: 0 = 0.50, 1 = 1.00, 2 = 2.00 (confirmed); range 0.50-31.99. Fixed mode: 1-9772 Hz and the pitch ignores the key. The step formula is not documented.",
+                         "confirmed": _hw("reface DX Reference Manual p.3", "T4")},
+ ("dx_operator", 0x0C): {"kind": "number", "scale": 1, "offset": 0, "undocumented": True,
+                         "note": "Depth below the break point C3; with -LIN, notes below C3 fade. No curve values.",
+                         "confirmed": _hw("reface DX Reference Manual p.4", "T5")},
+ ("dx_operator", 0x0D): {"kind": "number", "scale": 1, "offset": 0, "undocumented": True,
+                         "note": "Depth above the break point C3. No curve values.",
+                         "confirmed": _hw("reface DX Reference Manual p.4", "T5 (break point)")},
+ ("dx_operator", 0x15): {"kind": "enum", "map": {"0": "SAW", "1": "SQUARE"},
+                         "confirmed": _hw("SEQTRAK Data List p.152", "T5: 0 = saw, 1 = square by ear")},
+ ("awm_element_osc", 0x0F): {"kind": "enum", "map": {"0": "Normal", "1": "Legato", "2": "Key Off", "3": "Cycle", "4": "Random",
+                             "5": "A.SW Off", "6": "A.SW1 On", "7": "A.SW2 On"},
+                             "note": "5-7 are accepted and read back, with their MODX meaning; they have no audible function on SEQTRAK.",
+                             "confirmed": _hw("MODX/MODX+ Data List (XA Control)", "T6")},
+ ("awm_element_osc", 0x54): {"kind": "number", "scale": 3.125, "offset": -200, "unit": "%",
+                             "text": "Linear, 32 steps per 100 %: 64 = 0 % (every key the same pitch), 96 = +100 %",
+                             "confirmed": _hw("MODX+ Data List and Synthesizer Parameter Manual p.10", "T7 on SYNTH 1")},
+ ("awm_element_osc", 0x03): {"kind": "table", "table": "waves", "note": "raw = Wave List No. (1-based, 1-4096; User Wave 1-2048). The device changes raw 0 to 1.",
+                             "confirmed": _hw("SEQTRAK Data List p.148", "T8")},
+})
+
 RANGE_OVERRIDES = {
  ("system_general", 0x02): [0, 2047], ("project_general", 0x76): [5, 300], ("project_general", 0x7A): [1, 128],
  ("project_general", 0x7C): [70, 186], ("sound_arpeggiator", 0x12): [0, 200], ("sound_arpeggiator", 0x14): [0, 200],
@@ -320,9 +353,11 @@ def build_address_map(rows):
             if mm and r['size'] == 1:
                 j = i
                 while j < len(rs) and re.fullmatch(re.escape(mm.group(1)) + r' \d+', clean(rs[j]['name'])): j += 1
-                params.append({"id": snake(mm.group(1)), "name": mm.group(1), "offset": off, "size": j - i,
-                               "encoding": "ascii7_char", "range": [0, 127], "default": 0,
-                               "values": {"kind": "string", "length": j - i, "text": clean(r['notes']) or "UTF8 (7-bit encoded)"},
+                n = j - i
+                params.append({"id": snake(mm.group(1)), "name": mm.group(1), "offset": off, "size": n,
+                               "encoding": "packed_8to7", "range": [0, 127], "default": 0,
+                               "values": {"kind": "string", "length": n - (n + 7) // 8, "bytes": n,
+                                          "text": "UTF-8 text, 8-to-7 packed (GAPS #36); length = max characters if the whole field is packed, terminated/padded with 00"},
                                "source": {"page": r['page']}})
                 i = j; continue
             i += 1
@@ -436,7 +471,7 @@ PROTOCOL = OrderedDict([
  ("manufacturer_id", 0x43),
  ("group_id", [0x7F, 0x1C]),
  ("model_id", 0x0C),
- ("device_number", {"description": "Low nibble n of the 3rd byte (0x1n, 0x0n, 0x2n, 0x3n). The Data List does not say which value the SEQTRAK answers to; see GAPS.", "range": [0, 15]}),
+ ("device_number", {"description": "Low nibble n of the 3rd byte (0x1n, 0x0n, 0x2n, 0x3n). The Data List does not say which value the SEQTRAK answers to; n = 0 works on hardware (GAPS #39).", "range": [0, 15], "use": 0}),
  ("identity", OrderedDict([
    ("request", {"bytes": "F0 7E 0n 06 01 F7", "note": "n ignored"}),
    ("reply", {"bytes": "F0 7E 7F 06 02 43 00 41 64 06 mm 00 00 7F F7", "family_code": [0x64, 0x06],
@@ -449,7 +484,7 @@ PROTOCOL = OrderedDict([
                           "reply": "parameter_change"}),
    ("bulk_dump", {"direction": "both", "template": "F0 43 0n 7F 1C bh bl 0C ah am al dd... cc F7",
                   "byte_count": "bh,bl: 7-bit each, count = (bh<<7)|bl = number of bytes from Model ID up to (not including) the checksum = block size + 4",
-                  "checksum": "cc = (-(sum of bh, bl, 0C, ah, am, al and all dd)) & 0x7F, so the 7-bit sum of those bytes plus cc is 0"}),
+                  "checksum": "cc = (-(sum of 0C, ah, am, al and all dd)) & 0x7F, so the 7-bit sum of those bytes plus cc is 0. The byte count is NOT included: confirmed on hardware (GAPS #35), although the Data List p.115 says it is."}),
    ("dump_request", {"direction": "receive", "template": "F0 43 2n 7F 1C 0C ah am al F7",
                      "note": "To dump one whole Project, Sound or Sampler Element, request its Bulk Header address (11 mm nn)."}),
  ])),
@@ -465,7 +500,7 @@ PROTOCOL = OrderedDict([
      {"mm": 0x13, "target": "sampler_element_edit_buffer", "nn": [0, 6], "label": "Sampler Element Edit Buffer, nn = element 0-6"},
      *[{"mm": 0x14 + i, "target": "sampler_element_user", "bank": i + 1, "nn": [0, 127], "label": f"Sampler Element User {i + 1}; blocks use element 0"} for i in range(8)],
    ]),
-   ("format_version_block", {"address": "00 7F 00", "byte_count": 8, "size": 4, "note": "Sent in every bulk set; contents not documented (see GAPS)."}),
+   ("format_version_block", {"address": "00 7F 00", "byte_count": 8, "size": 4, "observed": [1, 1, 0, 0], "note": "Sent in every bulk set. Not documented; a SEQTRAK sent 01 01 00 00 (GAPS #37)."}),
  ])),
 ])
 
@@ -476,10 +511,11 @@ SOUND_PATCH = OrderedDict([
    ("awm2", {"parts": [0, 1, 2, 3, 4, 5, 6, 7, 8], "label": "Drum tracks 1-7 and SYNTH 1/2 (AWM2 sample playback, up to 8 elements)",
              "blocks": ["sound_name", "sound_general", "sound_insertion_a", "sound_insertion_b", "sound_lfo", "sound_arpeggiator*", "awm_element_osc[e=0..7]", "awm_element_filter[e=0..7]"]}),
    ("fm", {"parts": [9], "label": "DX track (4-operator FM)",
-           "blocks": ["sound_name", "sound_general", "sound_insertion_a", "sound_insertion_b", "sound_arpeggiator", "dx_common", "dx_operator[o=0..3]"]}),
+           "blocks": ["sound_name", "sound_general", "sound_insertion_a", "sound_insertion_b", "sound_lfo", "sound_arpeggiator", "dx_common", "dx_operator[o=0..3]"]}),
    ("sampler", {"parts": [10], "label": "SAMPLER track (AWM2 elements on user waves)",
                 "blocks": ["sound_name", "sound_general", "sound_insertion_a", "sound_insertion_b", "sound_lfo", "awm_element_osc[e=0..6]", "awm_element_filter[e=0..6]", "sampler_sample[e=0..6]"]}),
  ])),
+ ("user_memory", "A Sound User dump contains sound_arpeggiator (at part 0) for SYNTH and DX sounds and none for drum sounds (GAPS #38): store it the same way. dx_common and dx_operator keep their fixed addresses 48 09 00 and 49 o9 00 in a user-memory set (GAPS #34)."),
  ("block_order", ["format_version", "sound_name", "sound_general", "sound_insertion_a", "sound_insertion_b", "sound_lfo", "sound_arpeggiator",
                   "awm_element_osc", "awm_element_filter", "dx_common", "dx_operator", "sampler_sample"]),
  ("notes", ["sound_arpeggiator exists only for parts 7-9 (Data List p.119); its own table says part 0-9 (see GAPS).",

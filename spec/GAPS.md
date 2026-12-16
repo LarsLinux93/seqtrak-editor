@@ -29,8 +29,10 @@ or User Guide (UG).
 8. **LFO Box 2/3 destination.** Range printed as `00 - 45` (0-69) but described as 0-68 (DL p.146). The LFO
    destination table (DL p.155-156) has entries 0-23, 32-55 and 64-68 only.
 9. **XA Control.** Range `00 - 07`, five labels (DL p.148). Values 5-7 undefined.
+   **Resolved on hardware (T6):** 5-7 are accepted; MODX meaning A.SW Off / A.SW1 On / A.SW2 On, no audible function.
 10. **Wave Number.** "1 - 4096" stored in 2 bytes with range `00 00 - 1F 7F` and default `00 01` (DL p.148).
     Whether raw value = Wave List No. or No. − 1 is not stated. **(assumed: raw = No.)** User waves: 1-2048.
+    **Confirmed on hardware (T8):** raw = Wave List No.; the device changes raw 0 to 1.
 11. **Sound number → Bank/Program.** The Sound List numbers Drum, Synth and DX sounds 1-2032 continuously
     (DL p.4-28) and Preset banks are MSB 63 / LSB 0-31. The mapping `lsb = (no-1)//128, program = (no-1)%128`
     is **(assumed)**. DrumKit banks (MSB 0x20+p) have no name list at all.
@@ -48,12 +50,18 @@ or User Guide (UG).
 17. **FM operator parameters** (DL p.152): EG Rate 1-4, EG Level 1-4, Keyboard Rate Scaling, Keyboard Level
     Scaling depths, LFO AMD, Level Velocity Sensitivity, Output Level, Feedback Level, **Freq. Coarse (0-31) and
     Fine (0-99)**: no ratio/Hz tables. Marked `"undocumented": true`. Fixed-mode frequency is not documented at all.
+    **Partly resolved (T4, T5; reface DX Reference Manual p.3-4):** Coarse 0/1/2 = ratio 0.50/1.00/2.00, ratio range
+    0.50-31.99, fixed range 1-9772 Hz (fixed ignores the key); level scaling break point is C3; feedback type 0 = saw,
+    1 = square. The coarse/fine step formula is still unknown.
 18. **DX PEG Level** "-48 - 0 - 48 ... +/- 4Oct" (DL p.152): step size between the two is unclear.
+    **Resolved on hardware (T2; reface DX DL p.9):** 1 semitone per step, raw 64 = 0, 76 = +12, 88 = +24.
 19. **DX algorithm diagrams** (DL p.161) are images; the spec has only "Algorithm 1-12".
 20. **AWM filter**: Cutoff 0-255, HPF Cutoff 0-255, Filter Gain 0-255 have no Hz/dB mapping (DL p.150).
 21. **Key-follow percentages**: "Pitch Key Follow Sensitivity", "Filter Cutoff Key Follow", "HPF Cutoff Key Follow"
     are 0-127 for "-200 - +200[%]" (DL p.149-151). The step is not stated (default 0x40 vs 0x60/0x4A suggests a
     non-linear or offset mapping).
+    **Pitch Key Follow resolved (T7, on SYNTH 1; MODX+ Synthesizer Parameter Manual p.10):** linear, 32 steps per
+    100 %, 64 = 0 %, 96 = +100 %. The two filter key follows are still untested.
 22. **Q tables**: "0 - 31 (0.7 - 10.3)" for 3-band Mid Q and element EQ Q; per-step values not listed.
 23. **Curves** "0-4" (Level Sens Key Curve, PEG/FEG Depth Velocity Sensitivity Curve) have no shape description.
 24. **LFO / EG times** (0-127) have no millisecond tables.
@@ -82,6 +90,7 @@ or User Guide (UG).
 34. **DX blocks in a user-memory set.** DL p.120 says that in a Sound User bulk set "only the Part No. 0 is
     available", but `dx_common` (`48 09 00`) and `dx_operator` (`49 o9 00`) have the DX part (9) fixed in their
     address. How an FM sound is addressed when stored to user memory is not stated.
+    **Resolved on hardware (#43):** they keep their fixed addresses.
 
 ## Hardware findings (SEQTRAK, Chris, 2026-12-16)
 
@@ -97,7 +106,36 @@ where the two differ. `protocol.json`, `encodings.json`, `docs/flows.md` (1.4 an
     bits of the next 7 bytes, then 7 bytes. Which bit belongs to which byte is still unknown, because ASCII leaves
     them all 0.
 37. **Format Version (#2)** read from a SEQTRAK: `01 01 00 00`.
-38. **A Sound User dump has no arpeggiator block.** User 16 slot 128 returned the header (`11 12 7F`), Format Version,
-    `31 00`/`10`/`20`/`30`/`40`, `41 e0`, `42 e0` (e 0-7) and the footer. This settles #7 for user memory: no
-    `31 5p` block there.
+38. **The arpeggiator block in user memory depends on the sound.** User 16 slot 128 holding a drum sound ("kicks04")
+    returned the header (`11 12 7F`), Format Version, `31 00`/`10`/`20`/`30`/`40`, `41 e0`, `42 e0` (e 0-7) and the
+    footer, with no `31 5p` block. After a synth sound (BASS) was stored to the same slot, its dump did contain the
+    arpeggiator block at part 0 (`31 50 00`). So: include `sound_arpeggiator` (part 0) for SYNTH and DX sounds, leave
+    it out for drum sounds.
+40. **Byte 0x65 of sound_name** (documented as reserved) is set by the device: 2 on SYNTH 1 sounds, 1 after a store
+    into a slot that had held a drum sound. Possibly a sound-type marker; unconfirmed.
+41. **Some reserved bytes stay 0.** The device keeps sound_lfo 0D/10/13 and awm_element_filter 04/09 at 0, even when
+    the Data List defaults (0F, 02, 40) are sent.
 39. **Device number (#1):** `n = 0` works for dump requests and parameter changes.
+42. **The DX track has an LFO block.** DL p.119 lists sound_lfo for parts 0-8 and 10, but a dump of part 9 includes
+    `31 49 00`, and a user slot holding an FM sound returns sound_lfo at part 0. sound_lfo is now listed for part 9
+    and in the FM engine.
+43. **DX blocks in user memory (#34):** dx_common and dx_operator keep their fixed addresses `48 09 00` and
+    `49 o9 00` in a user-memory set. An FM sound stored that way dumped back with the same data.
+44. **sound_name byte 0x65 looks like a sound-type marker (#40):** 1 on a drum sound, 2 on a synth sound, 4 on a DX
+    sound. Unconfirmed.
+45. **Unsolicited bulks at high address `0C` (undocumented).** After an init FM sound was sent to the DX track, and
+    before the reply to its dump request, the device sent valid bulk dumps at `0C 12 00` and several at `0C 02 0F`
+    (data starting `00 03 00 nn`, nn = chunk index). The payload looks like a list of sound entries with packed
+    names and tags. Neither the Data List nor the User Guide mentions high byte `0C`: programs should ignore these
+    messages.
+46. **Receipt after a bulk set (undocumented).** After the footer `12 02 09`, the SEQTRAK sent a bulk at `01 20 00`
+    with 6 data bytes `00 12 02 09 00 00`: `F0 43 00 7F 1C 00 0A 0C 01 20 00 00 12 02 09 00 00 36 F7`. It repeats
+    the footer address, so it looks like a receipt with a status byte (`00` probably means OK). The checksum
+    follows #35. The meaning of the bytes is a guess.
+47. **Parameter Change echoes after a bulk set.** With SysEx transmit On, the SEQTRAK then sent many Parameter
+    Changes for the received values, including addresses with high byte `01` that are not documented
+    (`01 19 33`, `01 19 30`, `01 10 20`).
+48. **A block left out of a bulk set keeps its old values.** An init FM sound sent without `sound_lfo` read back
+    with the previous sound's LFO (`31 49 00`), not the default image. An init sound must include every block.
+49. **DX LFO Wave labels** (DL p.152 lists only Sin/Tri/Saw-Up for 0-6): values 3-6 are Saw Down, Square, S&H 8, S&H
+    (reface DX Data List p.9). **Confirmed on hardware (T1, T3).**
